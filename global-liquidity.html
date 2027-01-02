@@ -210,7 +210,7 @@
             <div class="gl-text">
                 <div><h3>Two scales</h3><p>Liquidity is black (white in dark mode) and uses the left scale. Bitcoin or the NASDAQ is blue and uses the right. Compare when the lines turn, not how high they are. Total puts both on a log scale, or a linear one if you change it in the settings. Growth can fall below zero, so it is always linear and only the price changes.</p></div>
                 <div><h3>Growth</h3><p>The change over a year. Green is faster than the average of the last 200 weeks, and red is slower.</p></div>
-                <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). It does not show that one caused the other.</p></div>
+                <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). Positive is the share of the weeks on the chart when it was above zero. It does not show that one caused the other.</p></div>
                 <div><h3>Dollar strength</h3><p>The US part is scaled by the dollar index (DXY), because a stronger dollar tightens conditions elsewhere.</p></div>
                 <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. The dashed line adds the average change that followed to the latest figure, and the shading runs from the lowest to the highest. There have only been a few peaks, so it shows what happened before, not what will happen.</p></div>
                 <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures.</p></div>
@@ -341,8 +341,9 @@ function render(svg, w, h, rem, picture) {
     out += line(price, Yp, 'var(--price)', 1.5) + line(main, Yg, 'var(--ink)', 1.5) + tag(Yg(last(main)), latest.length > 6 ? last(main).toFixed(1) + '%' : latest, 'var(--ink)', true, true) + (last(price) ? tag(Yp(last(price)), short(last(price)), 'var(--price)') : '');
 
     // Correlation
-    const c0 = b1 + gap, c1 = h - bottom, Yc = scale(-1.05, 1.05, c0, c1);
-    out += name(c0, `Correlation with ${coin() ? 'Bitcoin' : 'the NASDAQ'}, ${settings.win} weeks`) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
+    const c0 = b1 + gap, c1 = h - bottom, Yc = scale(-1.05, 1.05, c0, c1), shown = seen(corr), small = w < 440 * rem;
+    const figure = (title, value) => `<tspan dx="${(small ? 9 : 14) * rem}" style="fill:var(--soft)">${title}</tspan> <tspan>${value}</tspan>`; // The latest, and how much of the visible period was above zero
+    out += name(c0, (small ? `${settings.win}-week correlation` : `Correlation with ${coin() ? 'Bitcoin' : 'the NASDAQ'}, ${settings.win} weeks`) + figure('Now', two(last(corr))) + (shown.length ? figure('Positive', Math.round(100 * shown.filter(v => v > 0).length / shown.length) + '%' + (small ? '' : ' of weeks')) : '')) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
     if (last(corr) != null) out += tag(Yc(last(corr)), two(last(corr)), last(corr) >= 0 ? '#0d9488' : '#dc2626');
 
     // Dates
@@ -390,7 +391,7 @@ function picture(size) {
     ctx.translate(pad, head + 2);
     for (const e of svg.children) {
         const a = name => e.getAttribute(name), v = name => +a(name); if (a('visibility') === 'hidden') continue;
-        if (a('class') === 'name') { let at = v('x'); ctx.textAlign = 'left'; for (const part of e.childNodes) at = write(part.textContent, at, v('y'), font(12, 600), part.style ? colour(part.style.fill) : ink); continue; }
+        if (a('class') === 'name') { let at = v('x'); ctx.textAlign = 'left'; for (const part of e.childNodes) at = write(part.textContent, at + (part.style ? +part.getAttribute('dx') : 0), v('y'), font(12, 600), part.style && colour(part.style.fill) || ink); continue; }
         if (e.tagName === 'text') { const tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (e.textContent === '' ? 0 : .4), font(10), tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
         const p = new Path2D(e.tagName === 'path' ? a('d') : undefined);
         if (e.tagName === 'line') { p.moveTo(v('x1'), v('y1')); p.lineTo(v('x2'), v('y2')); }
