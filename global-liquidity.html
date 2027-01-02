@@ -102,7 +102,10 @@
 /* From the homepage's footer */
 .bg-brand-50{background-color:#f9fafb}:where(.dark) .bg-brand-50{background-color:#111}.border-t{border-top-width:1px}.mt-3{margin-top:.75rem}.mt-16{margin-top:4rem}.pt-8{padding-top:2rem}.pb-12{padding-bottom:3rem}.text-xs{font-size:.75rem;line-height:1rem}.text-left{text-align:left}
 /* Where the controls drop below the title, the settings icon stays on the right */
-.gl-tools{width:100%}.gl-tools .gl-icon{margin-left:auto}
+.gl-tools{width:100%}#settingsBtn{margin-left:auto}
+/* The camera menu, the same as on taotensorlaw.com */
+.shot{position:relative}.gl-icon .done,.gl-icon.copied svg{display:none}.gl-icon.copied .done{color:#22c55e;display:block}.gl-icon.failed{color:#ef4444}#shotMenu{-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);background:rgb(250 250 250 / .8);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1),0 4px 6px -4px rgb(0 0 0 / .1);display:flex;flex-direction:column;gap:.375rem;padding:.375rem;position:absolute;right:.5rem;top:calc(100% + .25rem);z-index:60}#shotMenu[hidden]{display:none}.dark #shotMenu{background:rgb(23 23 23 / .8);border-color:#2e2e2e}#shotMenu button{align-items:center;border:1px solid var(--edge);border-radius:.5rem;color:var(--ink);display:flex;font-size:.75rem;font-weight:500;gap:.5rem;height:2.25rem;padding:0 .625rem;width:5rem}#shotMenu button:hover,#shotMenu button:active,#shotMenu button:focus-visible{border-color:#1a73ff;color:#1a73ff;outline:none}#shotMenu svg{flex:none;height:1.25rem;width:1.25rem}@media (any-pointer:coarse){#shotMenu button{height:2.75rem}}
+
     </style>
 </head>
 <body class="font-sans text-gray-800 bg-neutral-50 flex flex-col min-h-screen">
@@ -144,6 +147,13 @@
                 <div id="mode" class="seg" role="group" aria-label="Show"><button type="button" value="growth">Growth</button><button type="button" value="total">Total</button></div>
                 <div id="range" class="seg" role="group" aria-label="Period"><button type="button" value="1">1Y</button><button type="button" value="3">3Y</button><button type="button" value="5">5Y</button><button type="button" value="10">10Y</button><button type="button" value="all">All</button></div>
                 <button id="settingsBtn" type="button" class="gl-icon" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 6h9m4.5 0h3m-3 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0ZM3.75 12h3m4.5 0h9m-9 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0ZM3.75 18h9m4.5 0h3m-3 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></button>
+                <div class="shot">
+                    <button id="shotBtn" type="button" class="gl-icon" title="Copy chart image" aria-label="Copy chart image" aria-expanded="false" aria-controls="shotMenu"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.827 6.175A2.31 2.31 0 0 1 5.186 7.23c-.38.054-.757.112-1.134.175C2.999 7.58 2.25 8.507 2.25 9.574V18a2.25 2.25 0 0 0 2.25 2.25h15A2.25 2.25 0 0 0 21.75 18V9.574c0-1.067-.75-1.994-1.802-2.169a47.865 47.865 0 0 0-1.134-.175 2.31 2.31 0 0 1-1.64-1.055l-.822-1.316a2.192 2.192 0 0 0-1.736-1.039 48.774 48.774 0 0 0-5.232 0 2.192 2.192 0 0 0-1.736 1.039l-.821 1.316Z"/><path d="M16.5 12.75a4.5 4.5 0 1 1-9 0 4.5 4.5 0 0 1 9 0ZM18.75 10.5h.008v.008h-.008V10.5Z"/></svg><svg class="done" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 12.75l6 6 9-13.5"/></svg></button>
+                    <div id="shotMenu" role="group" aria-label="Copy chart image as" hidden>
+                        <button type="button" value="large" title="Copy landscape image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="6.375" width="20" height="11.25" rx="1.5"/></svg>16:9</button>
+                        <button type="button" value="small" title="Copy portrait image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="2" width="15" height="20" rx="1.5"/></svg>3:4</button>
+                    </div>
+                </div>
             </div>
             <div id="settings" role="group" aria-label="Settings" hidden>
                 <div class="set"><span>Theme</span>
@@ -242,10 +252,11 @@ function project() {
 
 function ticks(lo, hi, n) { const s = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(s)), k = [1, 2, 5, 10].find(m => m * p >= s) * p, out = []; for (let v = Math.ceil(lo / k) * k; v <= hi + 1e-9; v += k) out.push(+v.toFixed(6)); return out; }
 
-function draw() {
-    const svg = $('chart'), w = svg.clientWidth, h = svg.clientHeight, rem = parseFloat(getComputedStyle(document.documentElement).fontSize) / 16, n = rows.length;
-    if (!w) return;
-    const right = 52 * rem, bottom = 22 * rem, gap = 26 * rem, top = 20 * rem, room = h - bottom - top - 2 * gap;
+function draw() { const svg = $('chart'); if (svg.clientWidth) render(svg, svg.clientWidth, svg.clientHeight, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16); }
+
+// Also draws the copied picture, which has narrower price tags
+function render(svg, w, h, rem, picture) {
+    const n = rows.length, right = (picture ? 48 : 52) * rem, bottom = 22 * rem, gap = 26 * rem, top = (picture ? 30 : 20) * rem, label = w - right + (picture ? 6 : 8) * rem, room = h - bottom - top - 2 * gap;
     const from = settings.range === 'all' ? rows.findIndex(r => r[3] != null) : Math.max(0, n - 1 - Math.round(settings.range * 52.18)), to = n - 1;
     ahead = project(); const H = ahead ? ahead.length - 1 : 0, stop = times[to] + H * 7 * DAY, end = H ? stop + .05 * (stop - times[from]) : stop; // A little space after the projection
     const XT = t => (t - times[from]) / (end - times[from]) * (w - right), X = i => XT(times[i]);
@@ -266,8 +277,8 @@ function draw() {
     };
     const scale = (lo, hi, y0, y1) => v => y0 + (hi - v) / (hi - lo) * (y1 - y0);
     // Labels that would sit behind the latest value's tag are left out
-    const grid = (Y, list, show, now) => list.map(v => `<line x1="0" x2="${w - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>` + (now != null && Math.abs(Y(v) - Y(now)) < 16 * rem ? '' : `<text x="${w - right + 8 * rem}" y="${Y(v) + 4 * rem}">${show(v)}</text>`)).join('');
-    const tag = (y, text, colour, ink) => `<rect x="${w - right + 3 * rem}" y="${y - 9 * rem}" width="${right - 4 * rem}" height="${18 * rem}" rx="${3 * rem}" fill="${colour}"/><text class="tag${ink ? ' tag-ink' : ''}" x="${w - right + 8 * rem}" y="${y + 4 * rem}">${text}</text>`;
+    const grid = (Y, list, show, now) => list.map(v => `<line x1="0" x2="${w - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>` + (now != null && Math.abs(Y(v) - Y(now)) < (picture ? 13 : 16) * rem ? '' : `<text x="${label}" y="${Y(v) + 4 * rem}">${show(v)}</text>`)).join('');
+    const tag = (y, text, colour, ink) => (picture ? `<rect x="${w - right + 2}" y="${y - 7}" width="${picture(text) + 8}" height="14" rx="3" fill="${colour}"/>` : `<rect x="${w - right + 3 * rem}" y="${y - 9 * rem}" width="${right - 4 * rem}" height="${18 * rem}" rx="${3 * rem}" fill="${colour}"/>`) + `<text class="tag${ink ? ' tag-ink' : ''}" x="${label}" y="${y + 4 * rem}">${text}</text>`;
     const name = (y, text) => `<text class="name" x="0" y="${y - 7 * rem}">${text}</text>`;
     const last = a => a[to], grows = settings.mode === 'growth';
     let out = '';
@@ -301,7 +312,63 @@ function draw() {
     const dot = c => `<circle class="pick" r="${4.5 * rem}" fill="${c}" stroke="var(--page)" stroke-width="${2 * rem}" visibility="hidden"/>`;
     svg.innerHTML = out + `<line class="pick" y1="${a0}" y2="${c1}" stroke="var(--mid)" stroke-dasharray="3 3" visibility="hidden"/>` + dot('var(--ink)') + dot('var(--ink)') + dot('var(--mid)');
     place = [i => price[i] == null ? null : Yp(price[i]), i => main[i] == null ? null : Yg(main[i]), i => corr[i] == null ? null : Yc(corr[i])];
+    return (b0 + b1) / 2;
 }
+
+// The copied picture. Its frame, sizes and type match taotensorlaw.com's, so that the two look like a family. Change them together
+const SHOTS = { large: [1280, 720], small: [600, 800] }, SHOT_SCALE = 3, font = (size, weight = 400) => `${weight} ${size}px Inter, sans-serif`;
+function picture(size) {
+    const [w, h] = SHOTS[size], stacked = size === 'small', pad = 24, head = 64, space = stacked ? 3 : 12, foot = 56 + space, dark = document.documentElement.classList.contains('dark');
+    const css = getComputedStyle(document.documentElement), colour = c => c && c.replace(/^var\((.+)\)$/, (_, name) => css.getPropertyValue(name).trim());
+    const canvas = document.createElement('canvas'), ctx = canvas.getContext('2d'), ink = colour('var(--ink)'), soft = colour('var(--soft)');
+    canvas.width = w * SHOT_SCALE; canvas.height = h * SHOT_SCALE; ctx.scale(SHOT_SCALE, SHOT_SCALE); ctx.imageSmoothingQuality = 'high';
+    ctx.fillStyle = colour('var(--page)'); ctx.fillRect(0, 0, w, h);
+    const write = (text, x, y, f, c) => { ctx.font = f; ctx.fillStyle = c; ctx.fillText(text, x, y); return x + ctx.measureText(text).width; };
+
+    // Title, the same figures as the page, and the week. On the upright picture the figures go under the title
+    const i = rows.length - 1, above = growth[i] >= normal[i], base = head / 2 + 8.75, line = stacked ? head / 2 + .25 : base, figure = stacked ? 14 : 18, week = 'Week of ' + date(times[i]);
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '-.6px';
+    let x = write('Global Liquidity Index', pad, line, font(24, 700), ink), y = base;
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
+    ctx.font = font(figure, 500); write(week, w - pad - ctx.measureText(week).width, line, ctx.font, soft);
+    if (stacked) { x = pad; y = head / 2 + 18.5; } else x += 32;
+    x = write('Growth', x, y, font(figure, 500), soft) + figure * .35;
+    x = write(percent(growth[i]), x, y, font(stacked ? 16 : 18, 500), ink) + 14;
+    ctx.fillStyle = colour(`var(--${above ? 'up' : 'down'})`); ctx.beginPath(); ctx.arc(x + 4, y - figure * .36, 4, 0, Math.PI * 2); ctx.fill();
+    write(`${Math.abs(growth[i] - normal[i]).toFixed(2)} points ${above ? 'above' : 'below'} normal`, x + 14, y, font(figure, 500), soft);
+    ctx.fillStyle = dark ? '#2e2e2e' : '#e5e7eb'; ctx.fillRect(0, head, w, 1); ctx.fillRect(0, h - foot, w, 1);
+
+    // Decode at the foot
+    const mid = h - (foot + space) / 2 + .5, logo = document.querySelector('nav img[src="/decode-logo.png"]'), word = document.querySelector(dark ? '.wordmark-dark' : '.wordmark-light'), ready = e => e && e.complete && e.naturalWidth;
+    if (ready(logo)) { ctx.save(); ctx.beginPath(); ctx.arc(pad + 16, mid, 16, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(logo, pad, mid - 16, 32, 32); ctx.restore(); }
+    if (ready(word)) ctx.drawImage(word, pad + 43, mid - 9, 81, 18);
+
+    // The chart as it is set on the page, drawn again at the picture's size
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), kept = [view, place], width = w - pad - 12, height = h - head - 2 - foot - 6, plot = width - 48;
+    const middle = render(svg, width, height, 1, text => { ctx.font = font(10); return ctx.measureText(text).width; }); [view, place] = kept;
+    ctx.translate(pad, head + 2);
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; write('decodejar.com', plot / 2, middle, font(Math.round(Math.max(30, Math.min(120, plot / 12))), 600), dark ? 'rgba(255, 255, 255, .13)' : 'rgba(15, 23, 42, .1)'); ctx.textBaseline = 'alphabetic';
+    for (const e of svg.children) {
+        const a = name => e.getAttribute(name), v = name => +a(name); if (a('visibility') === 'hidden') continue;
+        if (e.tagName === 'text') { const named = a('class') === 'name', tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (named || e.textContent === '' ? 0 : .4), named ? font(12, 600) : font(10), named ? ink : tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
+        const p = new Path2D(e.tagName === 'path' ? a('d') : undefined);
+        if (e.tagName === 'line') { p.moveTo(v('x1'), v('y1')); p.lineTo(v('x2'), v('y2')); }
+        if (e.tagName === 'rect') p.roundRect ? p.roundRect(v('x'), v('y'), v('width'), v('height'), v('rx')) : p.rect(v('x'), v('y'), v('width'), v('height'));
+        if (e.tagName !== 'line' && a('fill') !== 'none') { ctx.globalAlpha = a('fill-opacity') || 1; ctx.fillStyle = colour(a('fill')); ctx.fill(p); ctx.globalAlpha = 1; }
+        if (a('stroke')) { ctx.strokeStyle = colour(a('stroke')); ctx.lineWidth = a('stroke-width') || 1; ctx.lineJoin = 'round'; ctx.setLineDash((a('stroke-dasharray') || '').split(' ').filter(Boolean).map(Number)); ctx.stroke(p); ctx.setLineDash([]); }
+    }
+    return canvas;
+}
+async function copy(size) {
+    const button = $('shotBtn'), show = (name, time) => { button.classList.add(name); setTimeout(() => button.classList.remove(name), time); };
+    try {
+        // Safari only allows the copy if the picture is promised at once, before it is made
+        const word = document.querySelector(document.documentElement.classList.contains('dark') ? '.wordmark-dark' : '.wordmark-light'), fonts = [font(24, 700), font(18, 500), font(12, 600), font(10)];
+        const made = Promise.all([word.decode().catch(() => {}), ...fonts.map(f => document.fonts.load(f))]).then(() => new Promise((yes, no) => picture(size).toBlob(b => b ? yes(b) : no(new Error('No picture was made')), 'image/png')));
+        await navigator.clipboard.write([new ClipboardItem({ 'image/png': made })]); show('copied', 2000);
+    } catch (error) { console.error('Copy failed:', error); show('failed', 500); }
+}
+
 
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i];
@@ -341,10 +408,12 @@ chart.addEventListener('pointermove', move); chart.addEventListener('pointerdown
 chart.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); } });
 for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
 $('win').addEventListener('change', e => { settings.win = +e.target.value; if (rows) update(); });
-const open = on => { $('settings').hidden = !on; $('settingsBtn').setAttribute('aria-expanded', on); };
-$('settingsBtn').addEventListener('click', () => open($('settings').hidden));
-document.addEventListener('pointerdown', e => { if (!e.target.closest('#settings,#settingsBtn')) open(false); });
-document.addEventListener('keydown', e => { if (e.key === 'Escape' && !$('settings').hidden) { open(false); $('settingsBtn').focus(); } });
+// Settings and the camera menu: one open at a time, closed by their button, a tap outside or Escape
+const panels = { settings: 'settingsBtn', shotMenu: 'shotBtn' }, open = id => { for (const p in panels) { $(p).hidden = p !== id; $(panels[p]).setAttribute('aria-expanded', p === id); } };
+for (const p in panels) $(panels[p]).addEventListener('click', () => open($(p).hidden ? p : ''));
+document.addEventListener('pointerdown', e => { if (!e.target.closest('#settings,#settingsBtn,.shot')) open(''); });
+document.addEventListener('keydown', e => { const p = Object.keys(panels).find(p => !$(p).hidden); if (e.key === 'Escape' && p) { open(''); $(panels[p]).focus(); } });
+$('shotMenu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { copy(b.value); open(''); $('shotBtn').focus({ preventScroll: true }); } });
 
 // The data is kept on this site and refreshed once a day. The error's words are only added if it does not load
 async function load() {
