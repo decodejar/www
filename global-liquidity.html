@@ -259,8 +259,8 @@ function render(svg, w, h, rem, picture) {
     const n = rows.length, right = (picture ? 48 : 52) * rem, bottom = 22 * rem, gap = 26 * rem, top = (picture ? 30 : 20) * rem, label = w - right + (picture ? 6 : 8) * rem, room = h - bottom - top - 2 * gap;
     const from = settings.range === 'all' ? rows.findIndex(r => r[3] != null) : Math.max(0, n - 1 - Math.round(settings.range * 52.18)), to = n - 1;
     ahead = project(); const H = ahead ? ahead.length - 1 : 0, stop = times[to] + H * 7 * DAY, end = H ? stop + .05 * (stop - times[from]) : stop; // A little space after the projection
-    const XT = t => (t - times[from]) / (end - times[from]) * (w - right), X = i => XT(times[i]);
-    view = { from, to, w, right, X, span: (end - times[from]) / (7 * DAY) };
+    const XT = t => (t - times[from]) / (end - times[from]) * (w - right), X = i => XT(i > to ? times[to] + (i - to) * 7 * DAY : times[i]);
+    view = { from, to, last: to + H, w, right, X, span: (end - times[from]) / (7 * DAY) };
     const seen = a => a.slice(from, to + 1).filter(v => v != null);
     const line = (v, Y, colour, width, dash) => { let d = '', on = 0; for (let i = from; i <= to; i++) { if (v[i] == null) { on = 0; continue; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v[i]).toFixed(1); on = 1; } return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width * rem}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${4 * rem} ${3 * rem}"` : ''}/>`; };
     // Two filled shapes between a line and its base, split exactly where they cross
@@ -311,7 +311,7 @@ function render(svg, w, h, rem, picture) {
     else { const step = Math.ceil((y1 - y0 + 1) / ((w - right) / (48 * rem))); for (let y = y0; y <= y1; y++) if ((y1 - y) % step === 0) put(Date.UTC(y, 0, 1), y); }
     const dot = c => `<circle class="pick" r="${4.5 * rem}" fill="${c}" stroke="var(--page)" stroke-width="${2 * rem}" visibility="hidden"/>`;
     svg.innerHTML = out + `<line class="pick" y1="${a0}" y2="${c1}" stroke="var(--mid)" stroke-dasharray="3 3" visibility="hidden"/>` + dot('var(--ink)') + dot('var(--ink)') + dot('var(--mid)');
-    place = [i => price[i] == null ? null : Yp(price[i]), i => main[i] == null ? null : Yg(main[i]), i => corr[i] == null ? null : Yc(corr[i])];
+    place = [i => price[i] == null ? null : Yp(price[i]), i => { const v = i > to ? ahead[i - to][1] : main[i]; return v == null ? null : Yg(v); }, i => corr[i] == null ? null : Yc(corr[i])];
 }
 
 // The copied picture. Its frame, sizes and type match taotensorlaw.com's, so that the two look like a family. Change them together
@@ -391,13 +391,15 @@ function status() {
         Object.entries(places).map(([c, n]) => `<tr><th scope="row">${n}</th>${cell([c + '_M2'])}${cell([c + '_CB'])}</tr>`).join('') + others.map(([n, s]) => `<tr><th scope="row">${n}</th>${cell(s, 2)}</tr>`).join('') + '</tbody>';
 }
 
+// Hovering past the latest week shows the past cycles projection instead
 function point(i) {
-    at = i = Math.max(view.from, Math.min(view.to, i));
+    at = i = Math.max(view.from, Math.min(view.last, i));
+    const past = i > view.to && ahead[i - view.to], show = v => settings.mode === 'growth' ? percent(v) : '$' + v.toFixed(1) + 'tn';
     const [line, ...dots] = $('chart').querySelectorAll('.pick'), x = view.X(i), box = $('readout');
     line.setAttribute('x1', x); line.setAttribute('x2', x); line.setAttribute('visibility', 'visible');
     dots.forEach((d, k) => { const y = place[k](i); d.setAttribute('visibility', y == null ? 'hidden' : 'visible'); if (y != null) { d.setAttribute('cx', x); d.setAttribute('cy', y); } });
-    box.innerHTML = [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]].map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
-    box.hidden = false; box.style.top = '1.5rem'; box.style.left = (x > view.w / 2 ? x - box.offsetWidth - 14 : x + 14) + 'px';
+    box.innerHTML = (past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Past cycles', show(past[1])], ['Highest', show(past[2])], ['Lowest', show(past[0])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]]).map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
+    box.hidden = false; box.style.top = '1.5rem'; box.style.left = Math.max(0, Math.min(view.w - box.offsetWidth, x > view.w / 2 ? x - box.offsetWidth - 14 : x + 14)) + 'px'; // kept on the chart on phones
 }
 function leave() { $('readout').hidden = true; $('chart').querySelectorAll('.pick').forEach(e => e.setAttribute('visibility', 'hidden')); }
 function update() { calculate(); leave(); draw(); words(); }
