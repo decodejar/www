@@ -59,7 +59,10 @@
 
     <!-- Fonts -->
     <link rel="preload" href="/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/inter-title.woff2" as="font" type="font/woff2" crossorigin>
     <style>
+/* The page title in the same cut of Inter as the Decode lettering. The file holds only the letters of "Global Liquidity Index" */
+@font-face{font-family:"Inter Title";font-style:normal;font-weight:701;font-display:swap;src:url(/inter-title.woff2) format("woff2")}
 @font-face{font-family:Inter;font-style:normal;font-weight:400 800;font-display:swap;src:url(/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
     </style>
 
@@ -85,7 +88,7 @@
 /* This page: the chart, its controls and the settings panel. Sizes are in rem so that they grow on very wide screens */
 :root{--price:#1a73ff;--ink:#111827;--soft:#6b7280;--rule:#e5e7eb;--edge:#d1d5db;--page:#fafafa;--up:#0d9488;--down:#dc2626;--mid:#9ca3af}.dark{--ink:#fafafa;--soft:#a3a3a3;--rule:#262626;--edge:#454545;--page:#0a0a0a;--up:#2dd4bf;--down:#f87171;--mid:#737373}
 /* Laid out like taotensorlaw.com: title and figures on the left, switches then icons on the right, all on one line of text. Below 1000px the switches have their own row. Below 768px the title comes down from the top bar, with the icons beside it */
-.gl-name{display:none}
+.gl-name{display:none;font-size:1.48125rem}.gl-name,.gl-bar h1{font-family:"Inter Title",Inter,sans-serif;font-weight:701}
 .gl-bar{align-items:baseline;display:grid;gap:0 .5rem;grid-template-columns:1fr auto;padding:.75rem 0 .5rem;position:relative}.gl-title{display:contents}.gl-bar h1{line-height:1.75rem}.gl-icons{align-self:center;display:flex;gap:.5rem;grid-column:-2;grid-row:1;margin:-.25rem 0}.gl-tools{grid-column:1/-1;justify-self:end;margin-top:.5rem}.gl-bar .gl-now{grid-column:1/-1;margin-top:0}.gl-bar #settings{top:2.75rem}.gl-now{color:var(--soft);display:flex;flex-wrap:wrap;font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:500;gap:0 .875rem;line-height:1.25rem;margin-top:.25rem;min-height:1.25rem}.gl-now b{color:var(--ink);font-weight:600}
 .gl-tools{display:flex;gap:.875rem}.dot{border-radius:50%;display:inline-block;flex:none;height:.5rem;margin-right:.375rem;width:.5rem}.dot-g{background:#22c55e}.dot-y{background:#eab308}.dot-r{background:#ef4444}
 .seg{border:1px solid var(--edge);border-radius:.5rem;display:flex;padding:.125rem}.seg button{border-radius:.375rem;color:var(--soft);font-size:.875rem;font-weight:500;line-height:1;padding:.375rem .75rem;position:relative;transition:color .15s,background-color .15s}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#1a73ff;color:#fff}.seg svg{height:.875rem;width:.875rem}
