@@ -98,7 +98,7 @@
 .set{align-items:center;display:flex;justify-content:space-between;min-height:2.25rem}.set .seg button{font-size:.75rem;padding:.375rem .5625rem}
 #feeds[hidden]{display:none}#feeds .gl-text{display:block}.gl-feeds{align-items:start;display:grid;font-size:.875rem;gap:2rem 3rem}.gl-feeds table{font-variant-numeric:tabular-nums;width:100%}.gl-feeds th{color:var(--soft);font-weight:400;padding:.25rem 0;text-align:left}.gl-feeds thead th{color:var(--ink);font-weight:700}.gl-feeds td{color:var(--ink);padding:.25rem 0;white-space:nowrap}.gl-feeds :is(th,td)+:is(th,td){padding-left:.5rem}
 @media (min-width:768px){.gl-feeds{grid-template-columns:1.6fr 1fr}}
-@media (max-width:374.98px){.gl-feeds{font-size:.75rem}}
+@media (max-width:374.98px){.gl-feeds{font-size:.75rem}.gl-feeds td{white-space:normal}}
 .gl-screen{display:flex;flex-direction:column;min-height:calc(100svh - 4rem - 1px);padding-bottom:.75rem}#stage{flex:1 0 31rem;position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;inset:0;position:absolute;touch-action:pan-y;width:100%}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}
 #readout{background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 4px 6px -1px rgb(0 0 0 / .08);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.5;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;width:12rem;z-index:20}.dark #readout{background:rgb(23 23 23 / .94)}#readout p{display:flex;justify-content:space-between}#readout b{color:var(--ink);font-weight:600}
 #message{align-items:center;color:var(--soft);display:flex;flex-direction:column;font-size:.875rem;font-weight:500;gap:.75rem;inset:0;justify-content:center;position:absolute}#message button{background:#1a73ff;border-radius:.5rem;color:#fff;padding:.5rem 1rem}
@@ -139,7 +139,7 @@
                 </a>
                 <!-- The page title, from 768px. The heading below is then hidden from view but still there for screen readers -->
                 <p class="gl-name text-2xl font-bold tracking-tight text-gray-900" aria-hidden="true">Global Liquidity Index</p>
-                <!-- Newsletter and follow buttons. The newsletter keeps its label from 375px and its full name from sm up. The follow buttons are icons only until md -->
+                <!-- Newsletter and follow buttons. The newsletter keeps its label from 375px and its full name from sm up. The follow buttons are icons only, so that it stands out -->
                 <div class="flex items-center">
                     <a href="https://newsletter.decodejar.com" target="_blank" rel="noopener noreferrer" aria-label="Decode Newsletter" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-brand-orange bg-brand-orange text-sm font-medium text-white hover:brightness-110 transition-all shadow-sm">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 0 1-2.25 2.25M16.5 7.5V18a2.25 2.25 0 0 0 2.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 0 0 2.25 2.25h13.5M6 7.5h3v3H6v-3z"/></svg>
@@ -210,23 +210,20 @@
         <section class="gl-row">
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">How to read it</h2>
             <div class="gl-text">
-                <div><h3>Two scales</h3><p>Liquidity is black (white in dark mode) and uses the left scale. Bitcoin or the NASDAQ is blue and uses the right. Compare when the lines turn, not how high they are. The settings switch both between log and linear, and show Bitcoin or the NASDAQ as a price or as growth over a year.</p></div>
-                <div><h3>Growth</h3><p>The change over a year. The dashed grey line is normal growth, the average yearly rate over the last 200 weeks. Green is faster than normal, and red is slower. Rising or falling is the change in the total over 30 days.</p></div>
-                <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). Positive is the share of the weeks on the chart when it was above zero. It does not show that one caused the other.</p></div>
-                <div><h3>Dollar strength</h3><p>The US part is scaled by the dollar index (DXY), because a stronger dollar tightens conditions elsewhere.</p></div>
-                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. The dashed line adds the average change that followed to the latest figure. The dotted lines show the same if this cycle is running three months earlier or later. The peaks go back to 1992, the oldest on fewer countries' data. They turned out very differently, and at past dates this method did no better than assuming no change, so it shows what happened before, not what will happen.</p></div>
-                <div><h3>Early years</h3><p>The NASDAQ view goes back to 1995. Some of China's, Hong Kong's and Russia's figures start between then and 2000, and each is joined on so that it does not look like a jump in growth. Before 1999, the eurozone's central bank is its five largest countries combined, at the German mark's exchange rate.</p></div>
-                <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures.</p></div>
+                <div><h3>Two scales</h3><p>Liquidity uses the left scale, and Bitcoin or the NASDAQ the right. Compare when the lines turn, not how high they are.</p></div>
+                <div><h3>Growth</h3><p>The change over a year. The dashed grey line is normal growth, the average yearly rate over the last 200 weeks. Green is faster than normal, and red is slower.</p></div>
+                <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). It does not show that one caused the other.</p></div>
+                <div><h3>Past cycles projection</h3><p>Where growth went next, on average, from this point after past peaks. The dotted lines are three months earlier and later. Tested on past dates, it did no better than assuming no change.</p></div>
             </div>
         </section>
         <section class="gl-row">
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">What is in it</h2>
             <div>
                 <div class="gl-text">
-                    <div><h3>Fourteen economies</h3><p>Money supply and central bank balance sheets for the US, China, eurozone, Japan, India, UK, Brazil, Canada, Russia, South Korea, Hong Kong, Taiwan, Australia and Switzerland, in US dollars. The two largest stablecoins are added. The US Treasury's cash balance and reverse repo are subtracted.</p></div>
-                    <div><h3>Sources</h3><p>Federal Reserve Bank of St. Louis (FRED), which also carries the older IMF and OECD figures, Bank for International Settlements, European Central Bank, Bank of Japan, Bank of England, Bank of Canada, Bank of Korea (ECOS), People's Bank of China, Reserve Bank of India, Central Bank of Brazil, Bank of Russia, Hong Kong Monetary Authority, Taiwan's central bank, Reserve Bank of Australia, Swiss National Bank, Nasdaq, DefiLlama and Coin Metrics.</p></div>
-                    <div><h3>Calculations</h3><p>Worked out by the author from those sources. India's money supply and Russia's balance sheet are estimates. Money supply is M2 (M3 for Australia), and Hong Kong's includes deposits in other currencies.</p></div>
-                    <div><h3>On TradingView</h3><p>The <a href="https://www.tradingview.com/script/1MQTgPMe-DECODE-Global-Liquidity-Index/" target="_blank" rel="noopener noreferrer">free indicator</a> works on any chart. Its readings differ, because it covers ten of these economies with TradingView's own data.</p></div>
+                    <div><h3>Fourteen economies</h3><p>Money supply (M2, or M3 for Australia) and central bank balance sheets in US dollars, plus the two largest stablecoins, less the US Treasury's cash and reverse repo. The US part is adjusted for dollar strength (DXY).</p></div>
+                    <div><h3>Estimates</h3><p>India's money supply, Russia's balance sheet and some figures before 2000. Recent weeks can change as late figures arrive.</p></div>
+                    <div><h3>Sources</h3><p>St. Louis Fed (FRED), including IMF and OECD figures, BIS, ECB, Bank of Japan, Bank of England, Bank of Canada, Bank of Korea, People's Bank of China, Reserve Bank of India, Central Bank of Brazil, Bank of Russia, Hong Kong Monetary Authority, Taiwan's central bank, Reserve Bank of Australia, Swiss National Bank, Nasdaq, DefiLlama and Coin Metrics. Calculations are the author's.</p></div>
+                    <div><h3>On TradingView</h3><p>The <a href="https://www.tradingview.com/script/1MQTgPMe-DECODE-Global-Liquidity-Index/" target="_blank" rel="noopener noreferrer">free indicator</a> works on any chart. Its readings differ, because it covers ten of these economies.</p></div>
                 </div>
             </div>
         </section>
@@ -235,7 +232,7 @@
                 <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">Latest data</h2>
                 <p>Green is on schedule, yellow is late, and red is very late or missing.</p>
             </div></div>
-            <div class="gl-feeds"><table id="sources"></table><table id="others"></table></div>
+            <div class="gl-feeds"><table id="sources" aria-label="Latest figures for each economy"></table><table id="others" aria-label="Latest figures for other data"></table></div>
         </section>
     </main>
 
@@ -439,8 +436,8 @@ function status() {
     const today = Date.now(), monthly = { month: 'short', year: 'numeric' };
     const cell = names => {
         const found = names.map(n => sources[n] || ['', 0]), worst = Math.max(...found.map(([d, wait]) => d ? (today - Date.parse(d)) / DAY / wait : 9)), first = found.map(f => f[0]).sort()[0], wait = found[0][1];
-        const colour = worst <= 1 ? 'g' : worst <= 2 ? 'y' : 'r', state = { g: 'Up to date', y: 'Late', r: 'Very late or missing' }[colour];
-        return `<td title="${state}. Expected within ${wait} days"><span class="dot dot-${colour}" role="img" aria-label="${state}"></span>${first ? date(Date.parse(first), /-01$/.test(first) && wait > 60 ? monthly : undefined) : 'None'}</td>`;
+        const colour = worst <= 1 ? 'g' : worst <= 2 ? 'y' : 'r', state = { g: 'Up to date', y: 'Late', r: 'Very late or missing' }[colour], late = !first || colour === 'g' ? '' : colour === 'y' ? ', late' : ', very late'; // in words too, so that it does not rely on colour
+        return `<td title="${state}. Expected within ${wait} days"><span class="dot dot-${colour}" ${late ? 'aria-hidden="true"' : `role="img" aria-label="${state}"`}></span>${first ? date(Date.parse(first), /-01$/.test(first) && wait > 60 ? monthly : undefined) + late : 'None'}</td>`;
     };
     const places = { US: 'US', CN: 'China', EU: 'Eurozone', JP: 'Japan', IN: 'India', GB: 'UK', BR: 'Brazil', CA: 'Canada', RU: 'Russia', KR: 'South Korea', HK: 'Hong Kong', TW: 'Taiwan', AU: 'Australia', CH: 'Switzerland' };
     const others = [['Treasury cash', ['US_TGA']], ['Reverse repo', ['US_RRP']], ['Stablecoins', ['USDT', 'USDC']], ['Exchange rates', Object.keys(sources).filter(n => n.startsWith('FX_'))], ['Bitcoin price', ['BTC']], ['NASDAQ', ['NASDAQ']]];
@@ -449,22 +446,31 @@ function status() {
     $('feeds').hidden = false;
 }
 
-// Hovering past the latest week shows the past cycles projection instead
-function point(i) {
-    at = i = Math.max(view.from, Math.min(view.last, i));
+// The figures for one week. Past the latest week they are the past cycles projection instead
+function reading(i) {
     const past = i > view.to && ahead[i - view.to], show = v => settings.mode === 'growth' ? percent(v) : '$' + v.toFixed(1) + 'tn';
+    return past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]];
+}
+// Screen readers treat the chart as a slider through the weeks, and read each week's figures aloud
+function tell(i) { for (const [k, v] of Object.entries({ role: 'slider', 'aria-valuemin': view.from, 'aria-valuemax': view.last, 'aria-valuenow': i, 'aria-valuetext': reading(i).map(r => r.join(' ')).join(', ') })) chart.setAttribute(k, v); }
+const within = i => Math.max(view.from, Math.min(view.last, i));
+function point(i) {
+    at = i = within(i); tell(i);
     const [line, ...dots] = $('chart').querySelectorAll('.pick'), x = view.X(i), box = $('readout');
     line.setAttribute('x1', x); line.setAttribute('x2', x); line.setAttribute('visibility', 'visible');
     dots.forEach((d, k) => { const y = place[k](i); d.setAttribute('visibility', y == null ? 'hidden' : 'visible'); if (y != null) { d.setAttribute('cx', x); d.setAttribute('cy', y); } });
-    box.innerHTML = (past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]]).map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
+    box.innerHTML = reading(i).map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
     box.hidden = false; box.style.top = '1.5rem'; box.style.left = Math.max(0, Math.min(view.w - box.offsetWidth, x > view.w / 2 ? x - box.offsetWidth - 14 : x + 14)) + 'px'; // kept on the chart on phones
 }
 function leave() { $('readout').hidden = true; $('chart').querySelectorAll('.pick').forEach(e => e.setAttribute('visibility', 'hidden')); }
-function update() { calculate(); leave(); draw(); words(); }
+function update() { calculate(); leave(); draw(); words(); if (view) tell(at < 0 ? view.to : within(at)); }
 
 const chart = $('chart'), move = e => { if (!view) return; const x = (e.clientX - chart.getBoundingClientRect().left - view.left) / (view.w - view.right - view.left); point(view.from + Math.round(x * view.span)); };
 chart.addEventListener('pointermove', move); chart.addEventListener('pointerdown', move); chart.addEventListener('pointerleave', leave); chart.addEventListener('blur', leave);
-chart.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); } });
+chart.addEventListener('keydown', e => {
+    const s = { ArrowLeft: -1, ArrowRight: 1, Home: -1e4, End: 1e4 }[e.key];
+    if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); }
+});
 for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; if (coin() && settings.range === '20') settings.range = 'all'; update(); } });
 // Settings and the camera menu: one open at a time, closed by their button, a tap outside or Escape
 const panels = { settings: 'settingsBtn', shotMenu: 'shotBtn' }, open = id => { for (const p in panels) { $(p).hidden = p !== id; $(panels[p]).setAttribute('aria-expanded', p === id); } };
