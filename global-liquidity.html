@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Liquidity Index | Decode</title>
-    <meta name="description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its normal rate and with Bitcoin or the NASDAQ.">
+    <meta name="description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its trend rate and with Bitcoin or the NASDAQ.">
     <link rel="canonical" href="https://decodejar.com/global-liquidity">
 
     <!-- ===== SOCIAL SHARING (Open Graph / Twitter) ===== -->
@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://decodejar.com/global-liquidity">
     <meta property="og:site_name" content="Decode">
     <meta property="og:title" content="Global Liquidity Index | Decode">
-    <meta property="og:description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its normal rate and with Bitcoin or the NASDAQ.">
+    <meta property="og:description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its trend rate and with Bitcoin or the NASDAQ.">
     <meta property="og:image" content="https://decodejar.com/decode-share.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -236,7 +236,7 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">How to read it</h2>
             <div class="gl-text">
                 <div><h3>Two scales</h3><p>Liquidity uses the left scale, and Bitcoin or the NASDAQ the right. Compare when the lines turn, not how high they are.</p></div>
-                <div><h3>Growth</h3><p>The change over a year. The dashed grey line is normal growth, the average yearly rate over the last 200 weeks. Green is faster than normal, and red is slower.</p></div>
+                <div><h3>Growth</h3><p>The change over a year. The solid grey line is the trend rate, the average yearly growth over the last 200 weeks. Green is faster than trend, and red is slower.</p></div>
                 <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). It does not show that one caused the other.</p></div>
                 <div><h3>Past cycles projection</h3><p>Where growth went next, on average, from this point after past peaks. The dotted lines are three months earlier and later. Tested on past dates, it did no better than assuming no change.</p></div>
             </div>
@@ -347,7 +347,7 @@ function render(svg, w, h, rem, picture) {
     const XT = t => left + (t - t0) / (t1 - t0) * (w - right - left), X = i => XT(times[0] + i * WEEK);
     view = { from: Math.ceil(week(t0)), to: z, last: Math.min(z + (ahead ? H : 0), Math.floor(week(t1))), w, h, left, right, bottom, X, t0, t1 };
     const seen = a => a.slice(from, to + 1).filter(v => v != null);
-    const line = (v, Y, colour, width, dash) => { let d = '', on = 0; for (let i = from; i <= to; i++) { if (v[i] == null) { on = 0; continue; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v[i]).toFixed(1); on = 1; } return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width * rem}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${4 * rem} ${3 * rem}"` : ''}${clip}/>`; };
+    const line = (v, Y, colour, width) => { let d = '', on = 0; for (let i = from; i <= to; i++) { if (v[i] == null) { on = 0; continue; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v[i]).toFixed(1); on = 1; } return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width * rem}" stroke-linejoin="round"${clip}/>`; };
     // Two filled shapes between a line and its base, split exactly where they cross
     const between = (v, base, Y) => {
         const out = { up: '', down: '' }; let run = [], sign = 0;
@@ -395,7 +395,7 @@ function render(svg, w, h, rem, picture) {
     const fitL = fit(lo, hi), [g0, g1] = stretch.L || fitL, YG = scale(g0, g1, b0, b1), Yg = v => YG(G(v)), low = Math.max(grows ? -100 : 0, unG(g0)), list = ticks(low, unG(g1), grows ? 5 : 8);
     Object.assign(view, { b0, b1, c0, fits: { L: fitL, R: fitR } }); const shownAt = (Y, v) => v != null && inside(Y(v)) ? v : null;
     out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}${rise ? ' growth' : ''}</tspan>`) + grid(Yg, filled(Yg, list, low, unG(g1), shownAt(Yg, last(main))), x => grows ? x + '%' : '$' + x, shownAt(Yg, last(main)), true) + grid(Yp, paid.length ? filled(Yp, marks, Math.max(rise ? -100 : 0, unP(l0)), unP(l1), shownAt(Yp, last(asset))) : [], short, shownAt(Yp, last(asset)), false, true);
-    if (grows) out += (settings.fill === 'on' ? between(growth, normal, Yg) : '') + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)" stroke-width="${rem}" stroke-dasharray="${2 * rem} ${2 * rem}"${clip}/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
+    if (grows) out += (settings.fill === 'on' ? between(growth, normal, Yg) : '') + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)" stroke-width="${rem}" stroke-dasharray="${2 * rem} ${2 * rem}"${clip}/>` + line(normal, Yg, 'var(--mid)', 1.25);
     if (ahead) { const p = k => ahead.map((a, j) => XT(times[z] + j * WEEK).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `${[0, 2].map(k => `<path d="M${p(k).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${rem}" stroke-dasharray="${1.5 * rem} ${3 * rem}"${clip}/>`).join('')}<path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"${clip}/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
     out += line(asset, Yp, 'var(--price)', 1.5) + line(main, Yg, 'var(--ink)', 1.5) + (inside(Yg(last(main))) ? tag(Yg(last(main)), latest.length > 6 ? last(main).toFixed(1) + '%' : latest, 'var(--ink)', true, true) : '') + (shownAt(Yp, last(asset)) != null ? tag(Yp(last(asset)), short(last(asset)), 'var(--price)') : '');
@@ -443,7 +443,7 @@ function picture(size) {
         x = write(way, x, y, small, soft) + gap; x = write(size30, x, y, big, ink) + gap; x = write(over, x, y, small, soft) + 14 * k;
         x = write('Growth', x, y, small, soft) + gap; x = write(percent(growth[i]), x, y, big, ink) + 14 * k;
         ctx.fillStyle = colour(`var(--${above ? 'up' : 'down'})`); ctx.beginPath(); ctx.arc(x + 4 * k, y - figure * .36 * k, 4 * k, 0, Math.PI * 2); ctx.fill();
-        return write(`${Math.abs(growth[i] - normal[i]).toFixed(2)} ${stacked ? 'pts' : 'points'} ${above ? 'above' : 'below'} normal`, x + 14 * k, y, small, soft);
+        return write(`${Math.abs(growth[i] - normal[i]).toFixed(2)} ${stacked ? 'pts' : 'points'} ${above ? 'above' : 'below'} trend`, x + 14 * k, y, small, soft);
     };
     // Drawn unseen first, to measure it. If the line would come within 12 of the date, it is made a little smaller
     ctx.globalAlpha = 0; const long = figures(x, 1) - x; ctx.globalAlpha = 1; figures(x, Math.min(1, (dated - 12 - x) / long));
@@ -487,7 +487,7 @@ async function copy(size) {
 
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i], [way, size, over] = month();
-    $('now').innerHTML = `<span>${way} <b>${size}</b> ${over}</span><span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span>`;
+    $('now').innerHTML = `<span>${way} <b>${size}</b> ${over}</span><span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} trend</span>`;
     $('fill').firstChild.setAttribute('aria-pressed', settings.fill === 'on');    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id] && !(id === 'range' && span));
     $('autoBtn').setAttribute('aria-pressed', !span && !stretch.L && !stretch.R);
     $('range').querySelector('[value="20"]').hidden = coin(); // Bitcoin has not had a price for that long
@@ -511,7 +511,7 @@ function status() {
 // The figures for one week. Past the latest week they are the past cycles projection instead
 function reading(i) {
     const past = i > view.to && ahead[i - view.to], show = v => settings.mode === 'growth' ? percent(v) : '$' + v.toFixed(1) + 'tn';
-    return past ? [['Week of', date(times[view.to] + (i - view.to) * WEEK)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]];
+    return past ? [['Week of', date(times[view.to] + (i - view.to) * WEEK)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Trend', percent(normal[i])], ['Correlation', two(corr[i])]];
 }
 // Screen readers treat the chart as a slider through the weeks, and read each week's figures aloud
 function tell(i) { for (const [k, v] of Object.entries({ role: 'slider', 'aria-valuemin': view.from, 'aria-valuemax': view.last, 'aria-valuenow': i, 'aria-valuetext': reading(i).map(r => r.join(' ')).join(', ') })) chart.setAttribute(k, v); }
