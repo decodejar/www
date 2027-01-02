@@ -378,7 +378,7 @@ function render(svg, w, h, rem, picture) {
     const over = .05 + Math.max(0, ...also.map(v => (v - hi) / (hi - lo))), under = .05 + Math.max(0, ...also.map(v => (lo - v) / (hi - lo))), fit = (a, z) => [a - under * (z - a), z + over * (z - a)];
 
     // The watermark, behind everything, between the 0% line and the correlation
-    const plot = w - right - left, mark = Math.min(Math.max(30, Math.min(113, (w - (picture ? 49 : 0)) / (picture && h > w ? 9.5 : 14))), plot / 8, .3 * (b1 - b0)); // the same letter size as on taotensorlaw.com. Bigger on the upright picture, where it runs close to the sides
+    const plot = w - right - left, wide = w - (picture ? 49 : 0), mark = Math.min(h > w ? wide / 9.5 : Math.max(30, Math.min(113, wide / 14)), plot / 8, .3 * (b1 - b0)); // the same letter size as on taotensorlaw.com. Bigger when the chart is taller than it is wide, so that it runs close to the sides
     out += `<text class="mark" x="${left + plot / 2}" y="${b1 - (picture ? .275 : .262) * (b1 - b0) + .35 * mark}" text-anchor="middle" data-size="${mark}" style="font-size:${mark}px">decodejar.com</text>`;
 
     // The price, or its growth
