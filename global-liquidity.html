@@ -189,6 +189,9 @@
                 <div class="set"><span>Dollar strength (DXY)</span>
                     <div id="dxy" class="seg" role="group" aria-label="Adjust the US part for dollar strength"><button type="button" value="on">On</button><button type="button" value="off">Off</button></div>
                 </div>
+                <div class="set"><span>Scale</span>
+                    <div id="scale" class="seg" role="group" aria-label="Chart scale"><button type="button" value="log">Log</button><button type="button" value="linear">Linear</button></div>
+                </div>
                 <div class="set"><span>Past cycles projection</span>
                     <div id="cycles" class="seg" role="group" aria-label="Show how growth went on from this point in past cycles"><button type="button" value="on">On</button><button type="button" value="off">Off</button></div>
                 </div>
@@ -204,7 +207,7 @@
         <section class="gl-row">
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">How to read it</h2>
             <div class="gl-text">
-                <div><h3>Two scales</h3><p>Liquidity is black (white in dark mode) and uses the left scale. Bitcoin or the NASDAQ is blue and uses the right. Compare when the lines turn, not how high they are.</p></div>
+                <div><h3>Two scales</h3><p>Liquidity is black (white in dark mode) and uses the left scale. Bitcoin or the NASDAQ is blue and uses the right. Compare when the lines turn, not how high they are. Total puts both on a log scale, or a linear one if you change it in the settings. Growth can fall below zero, so it is always linear and only the price changes.</p></div>
                 <div><h3>Growth</h3><p>The change over a year. Green is faster than the average of the last 200 weeks, and red is slower.</p></div>
                 <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). It does not show that one caused the other.</p></div>
                 <div><h3>Dollar strength</h3><p>The US part is scaled by the dollar index (DXY), because a stronger dollar tightens conditions elsewhere.</p></div>
@@ -238,7 +241,7 @@
     <script>
 {
 const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5;
-const settings = { asset: 'btc', mode: 'growth', range: 'all', dxy: 'on', cycles: 'on', win: '20' };
+const settings = { asset: 'btc', mode: 'growth', range: 'all', dxy: 'on', cycles: 'on', win: '20', scale: 'log' };
 let rows, sources, times, price, growth, normal, corr, level, ahead, view, place = {}, at = -1;
 const date = (t, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(t).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }).replace('Sept', 'Sep');
 const percent = v => v == null ? 'n/a' : v.toFixed(2) + '%', two = v => v == null ? 'n/a' : v.toFixed(2);
@@ -309,16 +312,20 @@ function render(svg, w, h, rem, picture) {
     const last = a => a[to], grows = settings.mode === 'growth';
     let out = '';
 
-    // Both share the top chart. The price is on a log scale
-    const b0 = top, b1 = top + room * .78, logs = seen(price).map(Math.log10), l0 = Math.min(...logs), l1 = Math.max(...logs), pad = (l1 - l0) * .05;
-    const YL = scale(l0 - pad, l1 + pad, b0, b1), Yp = v => YL(Math.log10(v)); let marks = [];
-    for (let e = Math.floor(l0); e <= l1 + pad; e++) for (const m of l1 - l0 > 2 ? [1] : l1 - l0 > .9 ? [1, 2, 5] : [1, 1.5, 2, 3, 4, 5, 6, 8]) { const v = Math.log10(m * 10 ** e); if (v >= l0 - pad && v <= l1 + pad) marks.push(m * 10 ** e); }
-    if (marks.length < 2) marks = ticks(10 ** (l0 - pad), 10 ** (l1 + pad), 4);
+    // Both share the top chart, and the two lines fill the same height. What else has to fit, such as the projection, gets extra room above or below them, the same for both
+    const b0 = top, b1 = top + room * .78, main = grows ? growth : level, same = v => v, power = v => 10 ** v, log = settings.scale === 'log';
+    const [G, unG] = log && !grows ? [Math.log10, power] : [same, same], [P, unP] = log ? [Math.log10, power] : [same, same]; // Growth can fall below zero, so it is always linear
+    const mine = seen(main).map(G), lo = Math.min(...mine), hi = Math.max(...mine), also = [...(grows ? [...seen(normal), 0] : []), ...(ahead || []).flat()].map(G);
+    const over = .05 + Math.max(0, ...also.map(v => (v - hi) / (hi - lo))), under = .05 + Math.max(0, ...also.map(v => (lo - v) / (hi - lo))), fit = (a, z) => [a - under * (z - a), z + over * (z - a)];
+
+    // The price
+    const paid = seen(price).map(P), [l0, l1] = fit(Math.min(...paid), Math.max(...paid)), YP = scale(l0, l1, b0, b1), Yp = v => YP(P(v)); let marks = [];
+    if (log) for (let e = Math.floor(l0); e <= l1; e++) for (const m of l1 - l0 > 2 ? [1] : l1 - l0 > .9 ? [1, 2, 5] : [1, 1.5, 2, 3, 4, 5, 6, 8]) { const v = Math.log10(m * 10 ** e); if (v >= l0 && v <= l1) marks.push(m * 10 ** e); }
+    if (marks.length < 2) marks = ticks(Math.max(0, unP(l0)), unP(l1), 5);
     const short = v => !coin() ? Math.round(v).toLocaleString('en-GB') : v >= 1e6 ? '$' + v / 1e6 + 'm' : v >= 1000 ? '$' + +(v / 1000).toFixed(1) + 'k' : '$' + +v.toFixed(2);
 
     // Liquidity
-    const v = grows ? [...seen(growth), ...seen(normal), ...(ahead || []).flat(), 0] : [...seen(level), ...(ahead || []).flat()], lo = Math.min(...v), hi = Math.max(...v), q = (hi - lo) * .05, Yg = scale(lo - q, hi + q, b0, b1);
-    const main = grows ? growth : level, list = ticks(lo - q, hi + q, 5);
+    const [g0, g1] = fit(lo, hi), YG = scale(g0, g1, b0, b1), Yg = v => YG(G(v)), list = ticks(unG(g0), unG(g1), grows ? 5 : 8);
     out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}</tspan>`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
     if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
     if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/><path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
@@ -399,7 +406,7 @@ async function copy(size) {
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i];
     $('now').innerHTML = `<span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span><span class="gl-week">Week of </span>${date(times[i])}</span>`;
-    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
+    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
 }
 
 // Each source's last figure. Green is within its normal schedule, yellow is late and red is over twice as late, or missing
@@ -432,7 +439,7 @@ function update() { calculate(); leave(); draw(); words(); }
 const chart = $('chart'), move = e => { if (!view) return; const x = (e.clientX - chart.getBoundingClientRect().left - view.left) / (view.w - view.right - view.left); point(view.from + Math.round(x * view.span)); };
 chart.addEventListener('pointermove', move); chart.addEventListener('pointerdown', move); chart.addEventListener('pointerleave', leave); chart.addEventListener('blur', leave);
 chart.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); } });
-for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
+for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
 // Settings and the camera menu: one open at a time, closed by their button, a tap outside or Escape
 const panels = { settings: 'settingsBtn', shotMenu: 'shotBtn' }, open = id => { for (const p in panels) { $(p).hidden = p !== id; $(panels[p]).setAttribute('aria-expanded', p === id); } };
 for (const p in panels) $(panels[p]).addEventListener('click', () => open($(p).hidden ? p : ''));
