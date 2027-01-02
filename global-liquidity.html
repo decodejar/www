@@ -312,7 +312,6 @@ function render(svg, w, h, rem, picture) {
     const dot = c => `<circle class="pick" r="${4.5 * rem}" fill="${c}" stroke="var(--page)" stroke-width="${2 * rem}" visibility="hidden"/>`;
     svg.innerHTML = out + `<line class="pick" y1="${a0}" y2="${c1}" stroke="var(--mid)" stroke-dasharray="3 3" visibility="hidden"/>` + dot('var(--ink)') + dot('var(--ink)') + dot('var(--mid)');
     place = [i => price[i] == null ? null : Yp(price[i]), i => main[i] == null ? null : Yg(main[i]), i => corr[i] == null ? null : Yc(corr[i])];
-    return (b0 + b1) / 2;
 }
 
 // The copied picture. Its frame, sizes and type match taotensorlaw.com's, so that the two look like a family. Change them together
@@ -345,10 +344,9 @@ function picture(size) {
     const address = 'decodejar.com/global-liquidity'; ctx.font = font(figure, 500); write(address, w - pad - ctx.measureText(address).width, mid + 8.5, ctx.font, soft); // on the same line as the lettering
 
     // The chart as it is set on the page, drawn again at the picture's size
-    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), kept = [view, place], width = w - pad - 12, height = h - head - 2 - foot - 6, plot = width - 48;
-    const middle = render(svg, width, height, 1, text => { ctx.font = font(10); return ctx.measureText(text).width; }); [view, place] = kept;
+    const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), kept = [view, place], width = w - pad - 12, height = h - head - 2 - foot - 6;
+    render(svg, width, height, 1, text => { ctx.font = font(10); return ctx.measureText(text).width; }); [view, place] = kept;
     ctx.translate(pad, head + 2);
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; write('decodejar.com', plot / 2, middle, font(Math.round(Math.max(30, Math.min(120, plot / 12))), 600), dark ? 'rgba(255, 255, 255, .13)' : 'rgba(15, 23, 42, .1)'); ctx.textBaseline = 'alphabetic';
     for (const e of svg.children) {
         const a = name => e.getAttribute(name), v = name => +a(name); if (a('visibility') === 'hidden') continue;
         if (e.tagName === 'text') { const named = a('class') === 'name', tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (named || e.textContent === '' ? 0 : .4), named ? font(12, 600) : font(10), named ? ink : tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
