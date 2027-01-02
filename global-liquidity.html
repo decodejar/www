@@ -80,35 +80,49 @@
 /* The two follow icons: plain and grey so that the newsletter button stands out, each sized to look equal. Substack turns orange when pointed at */
 .bar-icon{justify-content:center;transition:color .15s;width:2.25rem}.bar-icon:hover{color:#111827}.dark .bar-icon:hover{color:#fff}.bar-icon:nth-child(2):hover{color:#e8550f}.bar-icon:nth-child(2){margin-left:.25rem}.bar-icon:nth-child(3) svg{height:1.0625rem;width:1.0625rem}.bar-icon:last-child{margin-right:-.59375rem}@media (min-width:640px){.bar-icon{width:2.5rem}.bar-icon:nth-child(2){margin-left:.5rem}.bar-icon:last-child{margin-right:-.71875rem}}
 /* Any device with a touch screen, laptops included: invisible tap areas 44px high. Nothing looks different */
-@media (any-pointer:coarse){nav .h-16>:last-child>*,footer a{position:relative}nav .h-16>:last-child>::before,footer a::before{content:"";height:44px;left:-5px;position:absolute;right:-5px;top:calc(50% - 22px)}nav .h-16>:last-child>.bar-icon::before{left:0;right:0}}
+@media (any-pointer:coarse){nav .h-16>a,nav .h-16>:last-child>*,footer a{position:relative}nav .h-16>a::before,nav .h-16>:last-child>::before,footer a::before{content:"";height:44px;left:-5px;position:absolute;right:-5px;top:calc(50% - 22px)}nav .h-16>:last-child>.bar-icon::before{left:0;right:0}}
 :where(.dark) .bg-neutral-50{background-color:#0a0a0a}:where(.dark) .bg-neutral-50\/80{background-color:rgb(10 10 10 / 0.8)}
 :where(.dark) .text-gray-900{color:#fafafa}:where(.dark) .text-gray-800{color:#e5e5e5}:where(.dark) .text-gray-700{color:#d4d4d4}:where(.dark) .text-gray-500{color:#a3a3a3}:where(.dark) .border-gray-200{border-color:#2e2e2e}
 :where(.dark) .hover\:text-gray-600:hover{color:#fafafa}
 .dark ::-webkit-scrollbar-track{background:#0a0a0a}.dark ::-webkit-scrollbar-thumb{background:#404040}.dark ::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 /* This page: the chart, its controls and the settings panel. Sizes are in rem so that they grow on very wide screens */
-:root{--price:#1a73ff;--ink:#111827;--soft:#6b7280;--rule:#e5e7eb;--edge:#d1d5db;--page:#fafafa;--up:#0d9488;--down:#dc2626;--mid:#9ca3af}.dark{--ink:#fafafa;--soft:#a3a3a3;--rule:#262626;--edge:#454545;--page:#0a0a0a;--up:#2dd4bf;--down:#f87171;--mid:#737373}
+:root{--price:#1a73ff;--ink:#111827;--soft:#6b7280;--rule:#e5e7eb;--edge:#d1d5db;--page:#fafafa;--up:#0d9488;--down:#dc2626;--mid:#9ca3af;--mark:rgba(15,23,42,.1)}.dark{--ink:#fafafa;--soft:#a3a3a3;--rule:#262626;--edge:#454545;--page:#0a0a0a;--up:#2dd4bf;--down:#f87171;--mid:#737373;--mark:rgba(255,255,255,.13)}
 /* Laid out like taotensorlaw.com: title and figures on the left, switches then icons on the right, all on one line of text. Below 1000px the switches have their own row. Below 768px the title comes down from the top bar, with the icons beside it */
 .gl-name{display:none;font-size:1.48125rem}.gl-name,.gl-bar h1{font-family:"Inter Title",Inter,sans-serif;font-weight:701}
 .gl-bar{align-items:baseline;display:grid;gap:0 .5rem;grid-template-columns:1fr auto;padding:.75rem 0 .5rem;position:relative}.gl-title{display:contents}.gl-bar h1{line-height:1.75rem}.gl-icons{align-self:center;display:flex;gap:.5rem;grid-column:-2;grid-row:1;margin:-.25rem 0}.gl-tools{grid-column:1/-1;justify-self:end;margin-top:.5rem}.gl-bar .gl-now{grid-column:1/-1}.gl-bar #settings{top:2.75rem}.gl-now{color:var(--soft);display:flex;flex-wrap:wrap;font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:500;gap:0 .875rem;line-height:1.25rem;min-height:1.25rem}.gl-now b{color:var(--ink);font-weight:600}
 .gl-tools{display:flex;gap:.875rem}.dot{border-radius:50%;display:inline-block;flex:none;height:.5rem;margin-right:.375rem;width:.5rem}.dot-g{background:#22c55e}.dot-y{background:#eab308}.dot-r{background:#ef4444}
 .seg{border:1px solid var(--edge);border-radius:.5rem;display:flex;padding:.125rem}.seg button{border-radius:.375rem;color:var(--soft);font-size:.875rem;font-weight:500;line-height:1;padding:.375rem .75rem;position:relative;transition:color .15s,background-color .15s}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#1a73ff;color:#fff}.seg svg{height:.875rem;width:.875rem}
-.gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:#1a73ff}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#chart:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}
+.gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:#1a73ff}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#autoBtn:focus-visible,#chart:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}
 #range button{padding-left:.5rem;padding-right:.5rem}
 #settings{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1);color:var(--soft);font-size:.75rem;font-weight:500;max-height:calc(100svh - 10rem);overflow-y:auto;padding:.875rem 1rem;position:absolute;right:0;width:min(18rem,100%);z-index:30}.dark #settings{background:rgb(23 23 23 / .94)}
 .set{align-items:center;display:flex;justify-content:space-between;min-height:2.25rem}.set .seg button{font-size:.75rem;padding:.375rem .5625rem}
 #feeds[hidden]{display:none}#feeds .gl-text{display:block}.gl-feeds{align-items:start;display:grid;font-size:.875rem;gap:2rem 3rem}.gl-feeds table{font-variant-numeric:tabular-nums;width:100%}.gl-feeds th{color:var(--soft);font-weight:400;padding:.25rem 0;text-align:left}.gl-feeds thead th{color:var(--ink);font-weight:700}.gl-feeds td{color:var(--ink);padding:.25rem 0;white-space:nowrap}.gl-feeds :is(th,td)+:is(th,td){padding-left:.5rem}
 @media (min-width:768px){.gl-feeds{grid-template-columns:1.6fr 1fr}}
 @media (max-width:374.98px){.gl-feeds{font-size:.75rem}.gl-feeds td{white-space:normal}}
-.gl-screen{display:flex;flex-direction:column;min-height:calc(100svh - 4rem - 1px);padding-bottom:.75rem}#stage{flex:1 0 31rem;position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;inset:0;position:absolute;touch-action:pan-y;width:100%}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}
+.gl-screen{display:flex;flex-direction:column;min-height:calc(100svh - 4rem - 1px)}#stage{flex:1 0 31rem;position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;inset:0;outline:none;position:absolute;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;width:100%}#chart *{pointer-events:none}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}#chart .mark{fill:var(--mark);font-weight:600}
+/* The Auto button, the same as on taotensorlaw.com, in the corner between the two axes */
+#autoBtn{background:var(--page);border:1px solid var(--edge);border-radius:.375rem;bottom:0;color:#374151;font-size:.75rem;font-weight:500;line-height:1;padding:.1875rem .4375rem;position:absolute;right:0;transition:color .15s,background-color .15s,border-color .15s;z-index:16}#autoBtn[hidden]{display:none}#autoBtn:hover{color:var(--ink)}#autoBtn[aria-pressed=true]{background:#dfeafb;border-color:#1a73ff;color:#1557c0}.dark #autoBtn{background:#171717;color:#d4d4d4}.dark #autoBtn[aria-pressed=true]{background:#182e51;color:#a8cbff}
 #readout{background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 4px 6px -1px rgb(0 0 0 / .08);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.5;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;width:12rem;z-index:20}.dark #readout{background:rgb(23 23 23 / .94)}#readout p{display:flex;justify-content:space-between}#readout b{color:var(--ink);font-weight:600}
 #message{align-items:center;color:var(--soft);display:flex;flex-direction:column;font-size:.875rem;font-weight:500;gap:.75rem;inset:0;justify-content:center;position:absolute}#message button{background:#1a73ff;border-radius:.5rem;color:#fff;padding:.5rem 1rem}
 .gl-row{border-top:1px solid var(--edge);display:grid;gap:1rem;margin:3rem auto 0;max-width:68rem;padding:3rem 0 0}.dark .gl-row{border-color:#2e2e2e}.gl-text{display:grid;gap:1.5rem 3rem}.gl-text h3{color:var(--ink);font-weight:700}.gl-text p{color:var(--soft);font-size:.875rem;line-height:1.625;margin-top:.25rem}.gl-text a{color:var(--ink);text-decoration:underline}
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
-@media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}#stage{flex-basis:30rem}}
+@media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}#stage{flex-basis:21rem}}
 @media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1;margin-right:auto}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
 @media (min-width:1000px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}.gl-week{display:none}}
 @media (min-width:1000px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
-@media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}}
+@media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}#autoBtn::before{content:"";inset:-13px -4px;position:absolute}.gl-text a{padding:.75rem 0}}
+/* The button at the foot of the chart, which moves the page down to the text */
+#moreBtn{align-items:center;align-self:flex-start;color:#374151;display:flex;font-size:.8125rem;font-weight:500;gap:.5rem;height:2.75rem;line-height:1;transition:color .15s}#moreBtn>span{align-items:center;background:#e5e7eb;border-radius:.375rem;display:flex;height:1.5rem;justify-content:center;transition:background-color .15s;width:1.5rem}#moreBtn svg{height:1rem;width:1rem}#moreBtn:hover{color:#111827}#moreBtn:hover>span{background:#d1d5db}#moreBtn:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}.dark #moreBtn{color:#d4d4d4}.dark #moreBtn>span{background:#2e2e2e}.dark #moreBtn:hover{color:#fafafa}.dark #moreBtn:hover>span{background:#454545}.full #moreBtn{display:none}.gl-row{scroll-margin-top:4rem}
+/* Full screen, as on taotensorlaw.com. .laid is for iPhones, which only allow it for videos, and .side is a phone held sideways. The title and logo come down from the top bar, which full screen does not show */
+.gl-logo,#rotate,.gl-screen .less,.full .more{display:none}.gl-screen.full .less{display:block}
+.full{background:var(--page);height:100%;min-height:0;overflow:hidden;padding:0 2rem .75rem;width:100%}.laid{height:100dvh;inset:0;position:fixed;z-index:9999}.full #stage{flex:1 1 0;min-height:0}.full #chart{touch-action:none}
+.full .gl-bar h1{clip-path:none;height:auto;overflow:visible;position:static;width:auto}.full .gl-logo{border-radius:50%;display:inline-block;height:1.75rem;margin-right:.5rem;vertical-align:-.4375rem;width:1.75rem}
+.side{padding:0 .75rem .25rem}.side .gl-bar{align-items:center;display:flex;gap:.5rem;padding:.25rem 0}.side .gl-title{display:block;margin-right:auto}.side .gl-bar h1{font-size:1rem;line-height:1.25rem;white-space:nowrap}.side .gl-logo{height:1.25rem;margin-right:.375rem;vertical-align:-.3125rem;width:1.25rem}.side .gl-bar .gl-now{column-gap:.5rem;flex-wrap:nowrap;font-size:.6875rem;line-height:.875rem;min-height:0;white-space:nowrap}.side .gl-now>:first-child,.side .gl-now>:last-child{display:none}
+.side .gl-tools{flex-wrap:nowrap;gap:.375rem;margin:0}.side .gl-tools .seg,.side #range{flex:none}.side .gl-tools .seg button,.side #range button{font-size:.6875rem;padding:.375rem}.side .gl-icons{align-self:center;gap:0;margin:0}.side .gl-bar #settings{max-height:calc(100svh - 4rem);top:calc(100% - .25rem)}
+@media (max-width:359.98px){.gl-bar h1{font-size:1.125rem}.gl-icons{gap:.25rem}}@media (min-width:768px) and (max-width:819.98px){.gl-week{display:none}}
+@media (max-width:739.98px){.side .gl-bar{flex-wrap:wrap;gap:.25rem .5rem}.side .gl-tools{flex:1 0 100%;order:1}.side .gl-tools .seg,.side .gl-tools #range{flex:auto}.side .gl-tools .seg button{flex:auto}}
+@media (orientation:portrait) and (max-width:639.98px){.full #rotate{display:flex}.full .gl-bar,.full #stage{display:none}}
+#rotate{align-items:center;color:var(--soft);flex:1;flex-direction:column;font-size:.875rem;justify-content:center}#rotate svg{height:2rem;margin-bottom:.625rem;width:2rem}#rotate p{color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:-.025em;line-height:1.5rem}#rotate button{border:1px solid var(--rule);border-radius:.5rem;color:#374151;font-weight:500;line-height:1;margin-top:1rem;padding:.625rem 1rem;position:relative;transition:color .15s}#rotate button:hover{color:#1a73ff}.dark #rotate button{border-color:var(--edge);color:#d4d4d4}
 /* From the homepage's footer */
 .bg-brand-50{background-color:#f9fafb}:where(.dark) .bg-brand-50{background-color:#111}.border-t{border-top-width:1px}.mt-3{margin-top:.75rem}.mt-16{margin-top:4rem}.pt-8{padding-top:2rem}.pb-12{padding-bottom:3rem}.text-xs{font-size:.75rem;line-height:1rem}.text-left{text-align:left}
 
@@ -161,7 +175,7 @@
         <div class="gl-screen">
         <div class="gl-bar">
             <div class="gl-title">
-                <h1 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">Global Liquidity Index</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight"><img src="/decode-logo.png" alt="" width="28" height="28" class="gl-logo">Global Liquidity Index</h1>
                 <p id="now" class="gl-now"></p>
             </div>
             <div class="gl-tools">
@@ -178,6 +192,7 @@
                         <button type="button" value="small" title="Copy portrait image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="4.5" y="2" width="15" height="20" rx="1.5"/></svg>3:4</button>
                     </div>
                 </div>
+                <button id="fullBtn" type="button" class="gl-icon" title="Enter full screen" aria-label="Enter full screen"><svg class="more" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg><svg class="less" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9V4.5M9 9H4.5M9 9L3.75 3.75M9 15v4.5M9 15H4.5M9 15l-5.25 5.25M15 15h4.5M15 15v4.5m0-4.5l5.25 5.25M15 9h4.5M15 9V4.5m0 4.5l5.25-5.25"/></svg></button>
             </div>
             <div id="settings" role="group" aria-label="Settings" hidden>
                 <div class="set"><span>Theme</span>
@@ -204,7 +219,9 @@
                 </div>
             </div>
         </div>
-        <div id="stage"><svg id="chart" tabindex="0" role="img" aria-label="Price, global liquidity and the correlation between them"></svg><div id="readout" hidden></div></div>
+        <div id="stage"><svg id="chart" tabindex="0" role="img" aria-label="Price, global liquidity and the correlation between them. Left and right arrows move week by week, plus and minus zoom, and 0 fits the chart again"></svg><div id="readout" hidden></div><button id="autoBtn" type="button" aria-pressed="true" title="Fit the chart" hidden>Auto</button></div>
+        <button id="moreBtn" type="button">How to read it<span><svg fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9l7 7 7-7"/></svg></span></button>
+        <div id="rotate"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 3.75h5.25a1.5 1.5 0 0 1 1.5 1.5v3M4.5 3.75A1.5 1.5 0 0 0 3 5.25v13.5a1.5 1.5 0 0 0 1.5 1.5h1.5M9.75 12h9.75a1.5 1.5 0 0 1 1.5 1.5v5.25a1.5 1.5 0 0 1-1.5 1.5H9.75a1.5 1.5 0 0 1-1.5-1.5V13.5a1.5 1.5 0 0 1 1.5-1.5ZM15 3.75a4.5 4.5 0 0 1 4.5 4.5m0 0 1.5-1.5m-1.5 1.5L18 6.75"/></svg><p>Please rotate device</p><button type="button">Cancel</button></div>
         </div>
 
         <section class="gl-row">
@@ -248,9 +265,11 @@
     </footer>
     <script>
 {
-const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5;
+const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5, WEEK = 7 * DAY;
 const settings = { asset: 'btc', mode: 'growth', range: '10', dxy: 'on', cycles: 'on', win: '20', scale: 'log', show: 'price' };
 let rows, sources, times, price, gain, growth, normal, corr, level, ahead, view, place = {}, at = -1;
+// Set when the chart is dragged, zoomed or stretched: the dates on show, and the left and right scales. Without them everything fits by itself
+let span = null, stretch = {}, onward = {}, lastYear;
 const date = (t, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(t).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }).replace('Sept', 'Sep');
 const percent = v => v == null ? 'n/a' : v.toFixed(2) + '%', two = v => v == null ? 'n/a' : v.toFixed(2);
 const names = { btc: 'Bitcoin', nasdaq: 'NASDAQ Composite' }, coin = () => settings.asset === 'btc';
@@ -258,6 +277,7 @@ const money = v => v == null ? 'n/a' : (coin() ? '$' : '') + (v >= 100 ? Math.ro
 
 // The same rules as the TradingView indicator: a year is 52 weekly bars, and normal growth is a 200-week compound rate
 function calculate() {
+    onward = {};
     price = rows.map(r => r[coin() ? 3 : 4]);
     gain = price.map((v, i) => v && price[i - YEAR] ? 100 * (v / price[i - YEAR] - 1) : null);
     level = rows.map(r => settings.dxy === 'on' ? r[2] : r[1]);
@@ -280,11 +300,11 @@ function month() {
 }
 
 // How growth went on from the same point after each past peak. A peak is the highest smoothed growth for 78 weeks either side
-function project() {
+function project(H) {
     const n = rows.length, first = YEAR + 1, mean = (i, k) => { let s = 0, c = 0; for (let j = Math.max(first, i - k); j <= Math.min(n - 1, i + k); j++) { s += growth[j]; c++; } return s / c; };
     const smooth = growth.map((v, i) => i < first ? null : mean(i, 13)), peaks = [];
     for (let i = first + 26; i < n; i++) if (smooth.slice(Math.max(0, i - 78), i + 79).every(v => v == null || v <= smooth[i])) peaks.push(i);
-    const since = n - 1 - peaks.pop(), H = settings.range === '1' ? 26 : 52, SHIFT = 13, past = peaks.filter(p => p + since + H + SHIFT < n);
+    const since = n - 1 - peaks.pop(), SHIFT = 13, past = peaks.filter(p => p + since + H + SHIFT < n);
     if (settings.cycles === 'off' || past.length < 2) return null;
     return Array.from({ length: H + 1 }, (_, j) => {
         // The same again with this cycle three months ahead of the past ones, then three months behind
@@ -295,18 +315,29 @@ function project() {
 
 function ticks(lo, hi, n) { const s = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(s)), k = [1, 2, 5, 10].find(m => m * p >= s) * p, out = []; for (let v = Math.ceil(lo / k) * k; v <= hi + 1e-9; v += k) out.push(+v.toFixed(6)); return out; }
 
+// The dates for one of the periods, with a little space after the projection. "All" is also as far as the chart can be moved
+function period(r) {
+    const z = rows.length - 1, a = times[r === 'all' ? rows.findIndex(r => coin() ? r[3] != null : r[0] >= '1995') : Math.max(0, z - Math.round(r * 52.18))];
+    const stop = times[z] + (ahead ? r === '1' ? 26 : 52 : 0) * WEEK; return [a, ahead ? stop + .05 * (stop - a) : stop];
+}
+// At least half a year, and never past the last three months of real figures
+const sized = s => { const [a, b] = period('all'); return Math.min(Math.max(s, 26 * WEEK), b - a); };
+function limit([a, b]) { const [first, end] = period('all'), s = sized(b - a); a = Math.max(first, Math.min(a, end - s, times[times.length - 1] - 13 * WEEK)); return [a, a + s]; }
+
 function draw() { const svg = $('chart'); if (svg.clientWidth) render(svg, svg.clientWidth, svg.clientHeight, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16); }
 
 // The price and liquidity share one chart: liquidity in black with its scale on the left, the price in blue with its scale on the right.
 // Also draws the copied picture, which has narrower price tags
 function render(svg, w, h, rem, picture) {
-    const n = rows.length, right = (picture ? 48 : 52) * rem, left = (picture ? 44 : 49) * rem, bottom = 22 * rem, gap = 26 * rem, top = (picture ? 30 : 20) * rem, label = w - right + (picture ? 6 : 8) * rem, room = h - bottom - top - gap;
-    const from = settings.range === 'all' ? rows.findIndex(r => coin() ? r[3] != null : r[0] >= '1995') : Math.max(0, n - 1 - Math.round(settings.range * 52.18)), to = n - 1;
-    ahead = project(); const H = ahead ? ahead.length - 1 : 0, stop = times[to] + H * 7 * DAY, end = H ? stop + .05 * (stop - times[from]) : stop; // A little space after the projection
-    const XT = t => left + (t - times[from]) / (end - times[from]) * (w - right - left), X = i => XT(i > to ? times[to] + (i - to) * 7 * DAY : times[i]);
-    view = { from, to, last: to + H, w, left, right, X, span: (end - times[from]) / (7 * DAY) };
+    const z = rows.length - 1, right = (picture ? 48 : 52) * rem, left = (picture ? 44 : 49) * rem, bottom = 22 * rem, gap = 26 * rem, top = (picture ? 30 : 20) * rem, label = w - right + (picture ? 6 : 8) * rem, room = h - bottom - top - gap;
+    const H = !span && settings.range === '1' ? 26 : 52; if (!(H in onward)) onward[H] = project(H);
+    ahead = onward[H]; if (span) span = limit(span);
+    // z is the latest week. from and to are the weeks drawn, which reach just past the edges when the chart has been moved
+    const [t0, t1] = span || period(settings.range), week = t => (t - times[0]) / WEEK, from = Math.floor(week(t0)), to = Math.min(z, Math.ceil(week(t1)));
+    const XT = t => left + (t - t0) / (t1 - t0) * (w - right - left), X = i => XT(times[0] + i * WEEK);
+    view = { from: Math.ceil(week(t0)), to: z, last: Math.min(z + (ahead ? H : 0), Math.floor(week(t1))), w, h, left, right, bottom, X, t0, t1 };
     const seen = a => a.slice(from, to + 1).filter(v => v != null);
-    const line = (v, Y, colour, width, dash) => { let d = '', on = 0; for (let i = from; i <= to; i++) { if (v[i] == null) { on = 0; continue; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v[i]).toFixed(1); on = 1; } return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width * rem}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${4 * rem} ${3 * rem}"` : ''}/>`; };
+    const line = (v, Y, colour, width, dash) => { let d = '', on = 0; for (let i = from; i <= to; i++) { if (v[i] == null) { on = 0; continue; } d += (on ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(v[i]).toFixed(1); on = 1; } return `<path d="${d}" fill="none" stroke="${colour}" stroke-width="${width * rem}" stroke-linejoin="round"${dash ? ` stroke-dasharray="${4 * rem} ${3 * rem}"` : ''}${clip}/>`; };
     // Two filled shapes between a line and its base, split exactly where they cross
     const between = (v, base, Y) => {
         const out = { up: '', down: '' }; let run = [], sign = 0;
@@ -317,7 +348,7 @@ function render(svg, w, h, rem, picture) {
             if (sign && s !== sign) { const e = v[i - 1] - base[i - 1], f = e / (e - d), x = X(i - 1) + f * (X(i) - X(i - 1)), y = Y(v[i - 1] + f * (v[i] - v[i - 1])); run.push([x, y, y]); end(); run = [[x, y, y]]; }
             sign = s; run.push([X(i), Y(v[i]), Y(base[i])]);
         }
-        end(); return `<path d="${out.up}" fill="var(--up)" fill-opacity=".25"/><path d="${out.down}" fill="var(--down)" fill-opacity=".25"/>`;
+        end(); return `<path d="${out.up}" fill="var(--up)" fill-opacity=".25"${clip}/><path d="${out.down}" fill="var(--down)" fill-opacity=".25"${clip}/>`;
     };
     const scale = (lo, hi, y0, y1) => v => y0 + (hi - v) / (hi - lo) * (y1 - y0);
     // Labels that would sit behind the latest value's tag, or touch the heading, are left out
@@ -325,45 +356,59 @@ function render(svg, w, h, rem, picture) {
     const grid = (Y, list, show, now, lhs, bare) => list.map(v => (bare ? '' : `<line x1="${left}" x2="${w - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`) + (now != null && Math.abs(Y(v) - Y(now)) < (picture ? 13 : 16) * rem || lhs && Y(v) < top + 6 * rem ? '' : `<text ${at(lhs)} y="${Y(v) + 4 * rem}">${show(v)}</text>`)).join('');
     const tag = (y, text, colour, ink, lhs) => (picture ? `<rect x="${lhs ? left - 10 - picture(text) : w - right + 2}" y="${y - 7}" width="${picture(text) + 8}" height="14" rx="3" fill="${colour}"/>` : `<rect x="${lhs ? 0 : w - right + 3 * rem}" y="${y - 9 * rem}" width="${(lhs ? left - 2 * rem : right - 4 * rem)}" height="${18 * rem}" rx="${3 * rem}" fill="${colour}"/>`) + `<text class="tag${ink ? ' tag-ink' : ''}" ${at(lhs)} y="${y + 4 * rem}">${text}</text>`;
     const name = (y, text) => `<text class="name" x="0" y="${y - 7 * rem}">${text}</text>`;
-    const last = a => a[to], grows = settings.mode === 'growth';
-    let out = '';
+    const last = a => a[z], grows = settings.mode === 'growth';
+    let out = '', clip = ' clip-path="url(#mainClip)"';
 
     // Both share the top chart, and the two lines fill the same height. What else has to fit, such as the projection, gets extra room above or below them, the same for both
-    const b0 = top, b1 = top + room * .78, main = grows ? growth : level, rise = settings.show === 'growth', asset = rise ? gain : price, log = settings.scale === 'log';
+    const b0 = top, b1 = top + room * .78, c0 = b1 + gap, c1 = h - bottom, inside = y => y >= b0 - 1 && y <= b1 + 1, main = grows ? growth : level, rise = settings.show === 'growth', asset = rise ? gain : price, log = settings.scale === 'log';
     // Each scale and its reverse. On a log scale growth is drawn as this year over last, so it can go below zero
     const ways = change => !log ? [v => v, v => v] : change ? [v => Math.log10(1 + v / 100), v => 100 * (10 ** v - 1)] : [Math.log10, v => 10 ** v], [G, unG] = ways(grows), [P, unP] = ways(rise);
-    const mine = seen(main).map(G), lo = Math.min(...mine), hi = Math.max(...mine), also = [...(grows ? [...seen(normal), 0] : []), ...(ahead || []).flat()].map(G);
+    const mine = seen(main).map(G), lo = Math.min(...mine), hi = Math.max(...mine), also = [...(grows ? [...seen(normal), 0] : []), ...(ahead || []).slice(0, Math.max(0, view.last - z + 1)).flat()].map(G);
     const over = .05 + Math.max(0, ...also.map(v => (v - hi) / (hi - lo))), under = .05 + Math.max(0, ...also.map(v => (lo - v) / (hi - lo))), fit = (a, z) => [a - under * (z - a), z + over * (z - a)];
 
+    // The watermark, behind everything, between the 0% line and the correlation
+    const plot = w - right - left, mark = Math.min(Math.max(30 * rem, plot / 12), plot / 8, .16 * (b1 - b0));
+    out += `<text class="mark" x="${left + plot / 2}" y="${b1 - .23 * (b1 - b0) + .35 * mark}" text-anchor="middle" data-size="${mark}" style="font-size:${mark}px">decodejar.com</text>`;
+
     // The price, or its growth
-    const paid = seen(asset).map(P), [l0, l1] = fit(Math.min(...paid), Math.max(...paid)), YP = scale(l0, l1, b0, b1), Yp = v => YP(P(v)); let marks = [];
+    const paid = seen(asset).map(P), fitR = paid.length ? fit(Math.min(...paid), Math.max(...paid)) : [0, 1], [l0, l1] = stretch.R || fitR, YP = scale(l0, l1, b0, b1), Yp = v => YP(P(v)); let marks = [];
     if (rise) { if (log && l1 - l0 > .9) marks = (l1 - l0 > 2 ? [-99, -90, -50, 0, 100, 1000, 10000, 100000] : [-90, -75, -50, -25, 0, 50, 100, 200, 500, 1000]).filter(v => P(v) >= l0 && P(v) <= l1); }
     else if (log) for (let e = Math.floor(l0); e <= l1; e++) for (const m of l1 - l0 > 2 ? [1] : l1 - l0 > .9 ? [1, 2, 5] : [1, 1.5, 2, 3, 4, 5, 6, 8]) { const v = Math.log10(m * 10 ** e); if (v >= l0 && v <= l1) marks.push(m * 10 ** e); }
     if (marks.length < 2) marks = ticks(Math.max(rise ? -100 : 0, unP(l0)), unP(l1), 5);
-    const short = v => rise ? (v >= 1e4 ? Math.round(v / 1000) + 'k%' : (Math.round(v) || 0).toLocaleString('en-GB') + '%') : !coin() ? Math.round(v).toLocaleString('en-GB') : v >= 1e6 ? '$' + v / 1e6 + 'm' : v >= 1000 ? '$' + +(v / 1000).toFixed(1) + 'k' : '$' + +v.toFixed(2);
+    marks = paid.length ? marks.filter(v => rise || !v || v >= .01) : [];
+    const apart = (Y, list) => { let y = Infinity; return list.filter(v => Math.abs(y - Y(v)) >= 14 * rem && (y = Y(v), true)); }; // no two labels touch on a stretched scale
+    // A chart that has been moved gets closer steps until at least three labels are clear of the latest value's tag
+    const filled = (Y, list, lo, hi, now) => { const clear = () => apart(Y, list).filter(v => Y(v) >= top + 6 * rem && (now == null || Math.abs(Y(v) - Y(now)) >= 16 * rem)).length; if (span || stretch.L || stretch.R) for (let n = 5; n < 50 && clear() < 3; n *= 2) list = ticks(lo, hi, n); return apart(Y, list); };
+    const short = v => rise ? (v >= 1e4 ? Math.round(v / 1000) + 'k%' : (Math.round(v) || 0).toLocaleString('en-GB') + '%') : !coin() ? Math.round(v).toLocaleString('en-GB') : v >= 1e6 ? '$' + v / 1e6 + 'm' : v >= 1000 ? '$' + +(v / 1000).toFixed(1) + 'k' : '$' + +(v < 1 ? v.toPrecision(2) : v.toFixed(2));
 
     // Liquidity
-    const [g0, g1] = fit(lo, hi), YG = scale(g0, g1, b0, b1), Yg = v => YG(G(v)), list = ticks(unG(g0), unG(g1), grows ? 5 : 8);
-    out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}${rise ? ' growth' : ''}</tspan>`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(asset), false, true);
-    if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
-    if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `${[0, 2].map(k => `<path d="M${p(k).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${rem}" stroke-dasharray="${1.5 * rem} ${3 * rem}"/>`).join('')}<path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
+    const fitL = fit(lo, hi), [g0, g1] = stretch.L || fitL, YG = scale(g0, g1, b0, b1), Yg = v => YG(G(v)), low = Math.max(grows ? -100 : 0, unG(g0)), list = ticks(low, unG(g1), grows ? 5 : 8);
+    Object.assign(view, { b0, b1, c0, fits: { L: fitL, R: fitR } }); const shownAt = (Y, v) => v != null && inside(Y(v)) ? v : null;
+    out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}${rise ? ' growth' : ''}</tspan>`) + grid(Yg, filled(Yg, list, low, unG(g1), shownAt(Yg, last(main))), x => grows ? x + '%' : '$' + x, shownAt(Yg, last(main)), true) + grid(Yp, paid.length ? filled(Yp, marks, Math.max(rise ? -100 : 0, unP(l0)), unP(l1), shownAt(Yp, last(asset))) : [], short, shownAt(Yp, last(asset)), false, true);
+    if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"${clip}/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
+    if (ahead) { const p = k => ahead.map((a, j) => XT(times[z] + j * WEEK).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `${[0, 2].map(k => `<path d="M${p(k).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${rem}" stroke-dasharray="${1.5 * rem} ${3 * rem}"${clip}/>`).join('')}<path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"${clip}/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
-    out += line(asset, Yp, 'var(--price)', 1.5) + line(main, Yg, 'var(--ink)', 1.5) + tag(Yg(last(main)), latest.length > 6 ? last(main).toFixed(1) + '%' : latest, 'var(--ink)', true, true) + (last(asset) != null ? tag(Yp(last(asset)), short(last(asset)), 'var(--price)') : '');
+    out += line(asset, Yp, 'var(--price)', 1.5) + line(main, Yg, 'var(--ink)', 1.5) + (inside(Yg(last(main))) ? tag(Yg(last(main)), latest.length > 6 ? last(main).toFixed(1) + '%' : latest, 'var(--ink)', true, true) : '') + (shownAt(Yp, last(asset)) != null ? tag(Yp(last(asset)), short(last(asset)), 'var(--price)') : '');
 
     // Correlation
-    const c0 = b1 + gap, c1 = h - bottom, Yc = scale(-1.05, 1.05, c0, c1), shown = seen(corr), small = w < 440 * rem;
-    const figure = (title, value) => `<tspan dx="${(small ? 9 : 14) * rem}" style="fill:var(--soft)">${title}</tspan> <tspan>${value}</tspan>`; // The latest, and how much of the visible period was above zero
-    out += name(c0, (small ? `${settings.win}-week correlation` : `Correlation coefficient, ${settings.win} weeks`) + figure('Now', two(last(corr))) + (shown.length ? figure('Positive', Math.round(100 * shown.filter(v => v > 0).length / shown.length) + '%' + (small ? '' : ' of weeks')) : '')) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
+    clip = ' clip-path="url(#corrClip)"';
+    const Yc = scale(-1.05, 1.05, c0, c1), shown = corr.slice(view.from, view.last + 1).filter(v => v != null), small = w < 440 * rem;
+    const figure = (title, value) => `<tspan dx="${(small ? 9 : 14) * rem}" style="fill:var(--soft)">${title}</tspan> <tspan>${value}</tspan>`; // The latest (the tag at the side is enough on a narrow phone), and how much of the visible period was above zero
+    out += name(c0, `YoY growth correlation, ${settings.win} wks` + (w < 344 * rem ? '' : figure('Now', two(last(corr)))) + (shown.length ? figure('Positive', Math.round(100 * shown.filter(v => v > 0).length / shown.length) + '%' + (small ? '' : ' of wks')) : '')) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
     if (last(corr) != null) out += tag(Yc(last(corr)), two(last(corr)), last(corr) >= 0 ? '#0d9488' : '#dc2626');
 
     // Dates
-    const y0 = new Date(times[from]).getUTCFullYear(), y1 = new Date(end).getUTCFullYear();
+    const y0 = new Date(t0).getUTCFullYear(), y1 = new Date(t1).getUTCFullYear(), days = (t1 - t0) / DAY, few = w < 330 * rem ? 6 : w < 500 * rem ? 3 : 2;
+    if (!span) lastYear = y1; // so that the same years keep their labels while the chart is moved
     const put = (t, text) => { const x = XT(t); if (x >= left && x <= w - right - 12 * rem) out += `<text x="${x}" y="${h - 4 * rem}" text-anchor="middle">${text}</text>`; };
-    if (end - times[from] < 600 * DAY) for (let m = 0; m < 30; m += w < 330 * rem ? 6 : w < 500 * rem ? 3 : 2) put(Date.UTC(y0, m, 1), date(Date.UTC(y0, m, 1), { month: 'short', year: '2-digit' }));
-    else { const step = Math.ceil((y1 - y0 + 1) / ((w - right) / (48 * rem))); for (let y = y0; y <= y1; y++) if ((y1 - y) % step === 0) put(Date.UTC(y, 0, 1), y); }
+    if (days < (span ? 1100 : 600)) for (let m = 0, step = span ? [1, 2, 3, 6, 12].find(s => s >= few * days / 580) || 12 : few; Date.UTC(y0, m, 1) < t1; m += step) put(Date.UTC(y0, m, 1), date(Date.UTC(y0, m, 1), { month: 'short', year: '2-digit' }));
+    else { const step = Math.ceil((span ? days / 365.25 + .5 : y1 - y0 + 1) / ((w - right) / (48 * rem))); for (let y = y0; y <= y1; y++) if ((lastYear - y) % step === 0) put(Date.UTC(y, 0, 1), y); }
     const dot = c => `<circle class="pick" r="${4.5 * rem}" fill="${c}" stroke="var(--page)" stroke-width="${2 * rem}" visibility="hidden"/>`;
-    svg.innerHTML = out + `<line class="pick" y1="${b0}" y2="${c1}" stroke="var(--mid)" stroke-dasharray="3 3" visibility="hidden"/>` + dot('var(--price)') + dot('var(--ink)') + dot('var(--mid)');
-    place = [i => asset[i] == null ? null : Yp(asset[i]), i => { const v = i > to ? ahead[i - to][1] : main[i]; return v == null ? null : Yg(v); }, i => corr[i] == null ? null : Yc(corr[i])];
+    const clips = { mainClip: [left - rem, b0, plot + 2 * rem, b1 - b0], corrClip: [left - rem, c0, plot + 2 * rem, c1 - c0] };
+    svg.innerHTML = '<defs>' + Object.entries(clips).map(([id, [x, y, wide, high]]) => `<clipPath id="${id}"><rect x="${x}" y="${y}" width="${wide}" height="${high}"/></clipPath>`).join('') + '</defs>' + out + `<line class="pick" y1="${b0}" y2="${c1}" stroke="var(--mid)" stroke-dasharray="3 3" visibility="hidden"/>` + dot('var(--price)') + dot('var(--ink)') + dot('var(--mid)');
+    const spot = (Y, v) => shownAt(Y, v) == null ? null : Y(v);
+    place = [i => spot(Yp, asset[i]), i => spot(Yg, i > z ? ahead[i - z][1] : main[i]), i => corr[i] == null ? null : Yc(corr[i])];
+    return clips;
 }
 
 // The copied picture. Its frame, sizes and type match taotensorlaw.com's, so that the two look like a family. Change them together
@@ -399,17 +444,20 @@ function picture(size) {
 
     // The chart as it is set on the page, drawn again at the picture's size
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), kept = [view, place], width = w - pad - 12, height = h - head - 2 - foot - 6;
-    render(svg, width, height, 1, text => { ctx.font = font(10); return ctx.measureText(text).width; }); [view, place] = kept;
+    const clips = render(svg, width, height, 1, text => { ctx.font = font(10); return ctx.measureText(text).width; }); [view, place] = kept;
     ctx.translate(pad, head + 2);
     for (const e of svg.children) {
-        const a = name => e.getAttribute(name), v = name => +a(name); if (a('visibility') === 'hidden') continue;
+        const a = name => e.getAttribute(name), v = name => +a(name); if (a('visibility') === 'hidden' || e.tagName === 'defs') continue;
+        if (a('class') === 'mark') { ctx.textAlign = 'center'; write(e.textContent, v('x'), v('y'), font(v('data-size'), 600), colour('var(--mark)')); continue; }
         if (a('class') === 'name') { let at = v('x'); ctx.textAlign = 'left'; for (const part of e.childNodes) at = write(part.textContent, at + (part.style ? +part.getAttribute('dx') : 0), v('y'), font(12, 600), part.style && colour(part.style.fill) || ink); continue; }
         if (e.tagName === 'text') { const tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (e.textContent === '' ? 0 : .4), font(10), tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
         const p = new Path2D(e.tagName === 'path' ? a('d') : undefined);
         if (e.tagName === 'line') { p.moveTo(v('x1'), v('y1')); p.lineTo(v('x2'), v('y2')); }
         if (e.tagName === 'rect') p.roundRect ? p.roundRect(v('x'), v('y'), v('width'), v('height'), v('rx')) : p.rect(v('x'), v('y'), v('width'), v('height'));
+        const clip = clips[(a('clip-path') || '').slice(5, -1)]; ctx.save(); if (clip) { ctx.beginPath(); ctx.rect(...clip); ctx.clip(); }
         if (e.tagName !== 'line' && a('fill') !== 'none') { ctx.globalAlpha = a('fill-opacity') || 1; ctx.fillStyle = colour(a('fill')); ctx.fill(p); ctx.globalAlpha = 1; }
         if (a('stroke')) { ctx.strokeStyle = colour(a('stroke')); ctx.lineWidth = a('stroke-width') || 1; ctx.lineJoin = 'round'; ctx.setLineDash((a('stroke-dasharray') || '').split(' ').filter(Boolean).map(Number)); ctx.stroke(p); ctx.setLineDash([]); }
+        ctx.restore();
     }
     return canvas;
 }
@@ -427,7 +475,8 @@ async function copy(size) {
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i], [way, size, over] = month();
     $('now').innerHTML = `<span>${way} <b>${size}</b> ${over}</span><span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span><span class="gl-week">Week of </span>${date(times[i])}</span>`;
-    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
+    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id] && !(id === 'range' && span));
+    $('autoBtn').setAttribute('aria-pressed', !span && !stretch.L && !stretch.R);
     $('range').querySelector('[value="20"]').hidden = coin(); // Bitcoin has not had a price for that long
 }
 
@@ -449,7 +498,7 @@ function status() {
 // The figures for one week. Past the latest week they are the past cycles projection instead
 function reading(i) {
     const past = i > view.to && ahead[i - view.to], show = v => settings.mode === 'growth' ? percent(v) : '$' + v.toFixed(1) + 'tn';
-    return past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]];
+    return past ? [['Week of', date(times[view.to] + (i - view.to) * WEEK)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]];
 }
 // Screen readers treat the chart as a slider through the weeks, and read each week's figures aloud
 function tell(i) { for (const [k, v] of Object.entries({ role: 'slider', 'aria-valuemin': view.from, 'aria-valuemax': view.last, 'aria-valuenow': i, 'aria-valuetext': reading(i).map(r => r.join(' ')).join(', ') })) chart.setAttribute(k, v); }
@@ -465,13 +514,100 @@ function point(i) {
 function leave() { $('readout').hidden = true; $('chart').querySelectorAll('.pick').forEach(e => e.setAttribute('visibility', 'hidden')); }
 function update() { calculate(); leave(); draw(); words(); if (view) tell(at < 0 ? view.to : within(at)); }
 
-const chart = $('chart'), move = e => { if (!view) return; const x = (e.clientX - chart.getBoundingClientRect().left - view.left) / (view.w - view.right - view.left); point(view.from + Math.round(x * view.span)); };
-chart.addEventListener('pointermove', move); chart.addEventListener('pointerdown', move); chart.addEventListener('pointerleave', leave); chart.addEventListener('blur', leave);
-chart.addEventListener('keydown', e => {
-    const s = { ArrowLeft: -1, ArrowRight: 1, Home: -1e4, End: 1e4 }[e.key];
-    if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); }
+const chart = $('chart');
+// Moving the chart works like taotensorlaw.com's. Change them together.
+// Drag the chart to move it, or an axis to stretch it. Scroll or pinch to zoom. Double-click the chart, or one axis, to fit it again
+const dates = () => span || [view.t0, view.t1], axis = k => stretch[k] || view.fits[k], width = () => view.w - view.right - view.left;
+const where = e => { const r = chart.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return y > view.h - view.bottom ? 'dates' : y > (view.b1 + view.c0) / 2 ? 'chart' : x < view.left ? 'L' : x > view.w - view.right ? 'R' : 'chart'; };
+const cursors = { chart: 'crosshair', dates: 'ew-resize', L: 'ns-resize', R: 'ns-resize' };
+let queued = 0, grip = null, glide = 0, trail = [], tapped = { t: -1e4 }, rolled = -1e4; const fingers = new Map();
+// However many changes come in, the chart is drawn once a frame
+function redraw() { queued ||= requestAnimationFrame(() => { queued = 0; if (!rows) return; draw(); words(); if ($('readout').hidden) tell(within(at < 0 ? view.to : at)); else point(at); }); }
+function setDates(a, b) { span = limit([a, b]); const fitted = period(settings.range); if (span.every((t, i) => Math.abs(t - fitted[i]) < 1e6)) span = null; redraw(); }
+function setAxis(k, lo, hi) { const [a, b] = view.fits[k], s = Math.min(Math.max(hi - lo, (b - a) / 10), (b - a) * 5), middle = Math.min(Math.max((lo + hi) / 2, a), b); stretch[k] = [middle - s / 2, middle + s / 2]; redraw(); }
+function widen(k, by, [lo, hi] = axis(k)) { const half = (hi - lo) / 2 * by, middle = (lo + hi) / 2; setAxis(k, middle - half, middle + half); }
+// Zooms about a point part of the way across. Says whether there was any room left to do so
+function zoom(across, by, [a, b] = dates()) { const s = sized((b - a) * by), start = a + (b - a - s) * across; if (Math.abs(s - (b - a)) < DAY) return false; setDates(start, start + s); return true; }
+function refit(part) { cancelAnimationFrame(glide); if (part === 'L' || part === 'R') delete stretch[part]; else { span = null; if (part !== 'dates') stretch = {}; } redraw(); }
+
+const hover = e => { const x = (e.clientX - chart.getBoundingClientRect().left - view.left) / width(); point(Math.round((view.t0 + x * (view.t1 - view.t0) - times[0]) / WEEK)); };
+const hold = (e, mode) => { grip = { id: e.pointerId, mode, x: e.clientX, y: e.clientY, dates: dates(), L: axis('L'), R: axis('R') }; trail = []; };
+const pair = () => { const [p, q] = fingers.values(); return { gap: Math.hypot(p.clientX - q.clientX, p.clientY - q.clientY), x: (p.clientX + q.clientX) / 2 - chart.getBoundingClientRect().left }; };
+chart.addEventListener('pointerdown', e => {
+    if (!view || e.button) return;
+    cancelAnimationFrame(glide); leave(); fingers.set(e.pointerId, e); chart.setPointerCapture(e.pointerId);
+    if (fingers.size === 1) hold(e, where(e));
+    else if (fingers.size === 2) { const { gap, x } = pair(); grip = { mode: 'pinch', moved: true, gap, across: Math.min(Math.max((x - view.left) / width(), 0), 1), dates: dates() }; }
 });
-for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; if (coin() && settings.range === '20') settings.range = 'all'; update(); } });
+chart.addEventListener('pointermove', e => {
+    if (!view) return;
+    if (!grip) { if (e.pointerType !== 'touch') { const part = where(e); chart.style.cursor = cursors[part]; if (part === 'chart') hover(e); else leave(); } return; }
+    if (!fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, e);
+    if (grip.mode === 'pinch') { const { gap } = pair(); if (gap > 0) zoom(grip.across, grip.gap / gap, grip.dates); return; }
+    if (e.pointerId !== grip.id) return;
+    const dx = e.clientX - grip.x, dy = e.clientY - grip.y, touch = e.pointerType === 'touch';
+    if (!grip.moved) {
+        if (Math.hypot(dx, dy) < (touch ? 8 : 3)) return;
+        grip.moved = true; if (touch && (grip.mode === 'L' || grip.mode === 'R') && Math.abs(dx) > Math.abs(dy)) grip.mode = 'chart'; // sideways from an axis moves the chart
+        if (grip.mode === 'chart') chart.style.cursor = 'grabbing';
+    }
+    const [a, b] = grip.dates;
+    if (grip.mode === 'dates') { const latest = (times[view.to] - a) / (b - a); zoom(latest > 0 && latest < 1 ? latest : 1, Math.exp(dx * .005), grip.dates); return; } // the latest week stays put
+    if (grip.mode !== 'chart') { widen(grip.mode, Math.exp(dy * .005), grip[grip.mode]); return; }
+    // A scale only moves up and down once it has been stretched. Until then it keeps fitting itself
+    for (const k in stretch) { const [lo, hi] = grip[k], up = dy * (hi - lo) / (view.b1 - view.b0); setAxis(k, lo + up, hi + up); }
+    const by = dx * (b - a) / width(); setDates(a - by, b - by);
+    trail.push([e.timeStamp, dates()[0]]); while (trail.length > 2 && e.timeStamp - trail[0][0] > 100) trail.shift();
+});
+// After a flick the chart glides to a stop
+function flick(ended) {
+    if (trail.length < 2) return; const [t, a] = trail[0], [u, b] = trail[trail.length - 1], s = view.t1 - view.t0; let speed = (b - a) / (u - t), then = performance.now();
+    if (!(u > t) || ended - u > 60 || Math.abs(speed) < s * .0002) return;
+    const step = now => { const gone = now - then, [from, to] = dates(); then = now; setDates(from + speed * gone, to + speed * gone); speed *= Math.exp(-.0035 * gone); if (Math.abs(speed) > s * .00005 && (gone < 1 || dates()[0] !== from)) glide = requestAnimationFrame(step); };
+    glide = requestAnimationFrame(step);
+}
+const release = e => {
+    if (!fingers.delete(e.pointerId)) return;
+    const { mode, moved } = grip;
+    if (fingers.size) { hold([...fingers.values()][0], 'chart'); grip.moved = true; return; } // one finger left after a pinch
+    grip = null; chart.style.cursor = cursors[where(e)];
+    if (e.type === 'pointercancel') return;
+    if (moved) { if (mode === 'chart' && e.pointerType === 'touch') flick(e.timeStamp); return; }
+    // A tap or click shows that week's figures, and a second one fits the chart again
+    if (e.timeStamp - tapped.t < 350 && Math.hypot(e.clientX - tapped.x, e.clientY - tapped.y) < 30) { tapped = { t: -1e4 }; leave(); refit(mode); return; }
+    tapped = { t: e.timeStamp, x: e.clientX, y: e.clientY }; if (mode === 'chart') hover(e);
+};
+chart.addEventListener('pointerup', release); chart.addEventListener('pointercancel', release);
+chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') leave(); }); chart.addEventListener('blur', leave);
+document.addEventListener('pointerdown', e => { if (e.target !== chart) leave(); });
+// Swiping up and down the chart still scrolls the page. A pinch, or a drag on a scale, does not
+chart.addEventListener('touchstart', e => { if (view && e.cancelable && (e.targetTouches.length > 1 || /[LR]/.test(where(e.targetTouches[0])))) e.preventDefault(); }, { passive: false });
+// The page scrolls instead once the chart cannot zoom out any further, or if it was already scrolling when it reached the chart
+addEventListener('wheel', e => { if (!e.defaultPrevented) rolled = e.timeStamp; }, { passive: true });
+chart.addEventListener('wheel', e => {
+    if (!view || grip || !e.ctrlKey && e.timeStamp - rolled < 250) return;
+    const unit = [1, 33, 400][e.deltaMode], part = where(e); let down = e.deltaY * unit, across = e.deltaX * unit;
+    if (e.shiftKey && !across) [across, down] = [down, 0]; if (e.ctrlKey) down *= 6; // a pinch on a trackpad
+    cancelAnimationFrame(glide); let used = true;
+    if (Math.abs(across) > Math.abs(down)) { const [a, b] = dates(), by = across * (b - a) / width(); setDates(a + by, b + by); }
+    else if (part === 'L' || part === 'R') widen(part, Math.exp(down * .001));
+    else used = zoom(Math.min(Math.max((e.clientX - chart.getBoundingClientRect().left - view.left) / width(), 0), 1), Math.exp(down * .001)) || down < 0 || e.ctrlKey;
+    if (used) { e.preventDefault(); leave(); }
+}, { passive: false });
+chart.addEventListener('keydown', e => {
+    if (!view || e.ctrlKey || e.metaKey || e.altKey) return;
+    const by = { '+': .8, '=': .8, '-': 1.25, '_': 1.25 }[e.key], s = { ArrowLeft: -1, ArrowRight: 1, Home: -1e4, End: 1e4 }[e.key];
+    if (!by && !s && e.key !== '0') return;
+    e.preventDefault(); cancelAnimationFrame(glide);
+    if (by) { leave(); zoom(.5, by); return; }
+    if (!s) { leave(); refit(); return; }
+    // The arrows carry on past the edge of a zoomed chart
+    const i = (at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1), past = Math.abs(s) > 1 ? 0 : i < view.from ? i - view.from : i > view.last ? i - view.last : 0;
+    if (span && past) { const [a, b] = span; setDates(a + past * WEEK, b + past * WEEK); draw(); }
+    point(i);
+});
+$('autoBtn').addEventListener('click', () => { if (rows) refit(); });for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; if (coin() && settings.range === '20') settings.range = 'all'; if (id === 'range' || id === 'scale') stretch = {}; if (id === 'range') span = null; if (id === 'mode') delete stretch.L; if (id === 'asset' || id === 'show') delete stretch.R; update(); } });
 // Settings and the camera menu: one open at a time, closed by their button, a tap outside or Escape
 const panels = { settings: 'settingsBtn', shotMenu: 'shotBtn' }, open = id => { for (const p in panels) { $(p).hidden = p !== id; $(panels[p]).setAttribute('aria-expanded', p === id); } };
 for (const p in panels) $(panels[p]).addEventListener('click', () => open($(p).hidden ? p : ''));
@@ -479,13 +615,35 @@ document.addEventListener('pointerdown', e => { if (!e.target.closest('#settings
 document.addEventListener('keydown', e => { const p = Object.keys(panels).find(p => !$(p).hidden); if (e.key === 'Escape' && p) { open(''); $(panels[p]).focus(); } });
 $('shotMenu').addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { copy(b.value); open(''); $('shotBtn').focus({ preventScroll: true }); } });
 
+// Full screen. An iPhone only allows it for videos, so there the chart is laid over the page instead
+const shell = document.querySelector('.gl-screen'), enlarge = shell.requestFullscreen || shell.webkitRequestFullscreen; let laid = false, sideways = false;
+const isFull = () => laid || (document.fullscreenElement || document.webkitFullscreenElement) === shell;
+function toggleFull() {
+    open('');
+    if (!enlarge) { laid = !laid; arrange(); return; }
+    const done = isFull() ? (document.exitFullscreen || document.webkitExitFullscreen).call(document) : enlarge.call(shell);
+    if (done) done.catch(error => console.error('Full screen failed:', error));
+}
+function arrange() {
+    const full = isFull(), flat = screen.orientation ? screen.orientation.type.includes('landscape') : innerWidth > innerHeight, title = full ? 'Exit full screen' : 'Enter full screen';
+    if (full && !laid && sideways && !flat) { sideways = false; toggleFull(); return; } // turning a phone back upright closes it
+    sideways = full && flat;
+    shell.classList.toggle('full', full); shell.classList.toggle('laid', laid); shell.classList.toggle('side', sideways && innerWidth < 1024);
+    document.body.style.overflow = laid ? 'hidden' : '';
+    $('fullBtn').title = title; $('fullBtn').setAttribute('aria-label', title);
+}
+for (const b of [$('fullBtn'), $('rotate').querySelector('button')]) b.addEventListener('click', toggleFull);
+$('moreBtn').addEventListener('click', () => document.querySelector('.gl-row').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, arrange);
+addEventListener('resize', arrange); if (screen.orientation) screen.orientation.addEventListener('change', arrange);
+
 // The data is kept on this site and refreshed once a day. The error's words are only added if it does not load
 async function load() {
     $('message')?.remove();
     try {
         const r = await fetch('/global-liquidity.json?t=' + Date.now()); if (!r.ok) throw new Error(r.status);
         const d = await r.json(); rows = d.rows; sources = d.sources; times = rows.map(r => Date.parse(r[0] + 'T00:00:00Z'));
-        status(); update(); new ResizeObserver(() => { if (view && chart.clientWidth) { leave(); draw(); } }).observe(chart);
+        status(); update(); $('autoBtn').hidden = false; new ResizeObserver(() => { if (view && chart.clientWidth) { leave(); draw(); } }).observe(chart);
     } catch (error) {
         console.error('Error loading the data:', error); rows = null;
         $('stage').insertAdjacentHTML('beforeend', '<div id="message" role="alert"><p>The data did not load</p><button type="button">Try again</button></div>');
