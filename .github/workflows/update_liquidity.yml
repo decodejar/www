@@ -1,0 +1,41 @@
+# Refreshes the data behind decodejar.com/global-liquidity once a day and commits it to this repository.
+name: update-liquidity-data
+
+on:
+  schedule:
+    - cron: '20 6 * * *'
+  # Allows a manual run from the Actions tab.
+  workflow_dispatch:
+  # Runs at once when the script or this file changes.
+  push:
+    branches: [main]
+    paths: [".github/liquidity/update.pl", ".github/workflows/update_liquidity.yml"]
+
+# The job may change files in this repository and nothing else.
+permissions:
+  contents: write
+
+concurrency:
+  group: update-liquidity-data
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Download, check and publish the figures
+        env:
+          BOK_KEY: ${{ secrets.BOK_KEY }}
+        run: perl .github/liquidity/update.pl
+
+      - name: Commit and push what changed
+        # Runs even if nothing was published, so the log is kept. Locked to one exact version (v5.2.0).
+        if: always()
+        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403
+        with:
+          commit_message: "Automated update of liquidity data"
+          file_pattern: "global-liquidity.json .github/liquidity/series .github/liquidity/update.log"
