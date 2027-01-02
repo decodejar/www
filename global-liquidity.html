@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Global Liquidity Index | Decode</title>
-    <meta name="description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its normal rate and with Bitcoin.">
+    <meta name="description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its normal rate and with Bitcoin or the NASDAQ.">
     <link rel="canonical" href="https://decodejar.com/global-liquidity">
 
     <!-- ===== SOCIAL SHARING (Open Graph / Twitter) ===== -->
@@ -12,7 +12,7 @@
     <meta property="og:url" content="https://decodejar.com/global-liquidity">
     <meta property="og:site_name" content="Decode">
     <meta property="og:title" content="Global Liquidity Index | Decode">
-    <meta property="og:description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its normal rate and with Bitcoin.">
+    <meta property="og:description" content="Free weekly chart of global liquidity growth for fourteen economies, compared with its normal rate and with Bitcoin or the NASDAQ.">
     <meta property="og:image" content="https://decodejar.com/decode-share.jpg">
     <meta property="og:image:width" content="1200">
     <meta property="og:image:height" content="630">
@@ -91,18 +91,18 @@
 #settings{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1);color:var(--soft);font-size:.75rem;font-weight:500;max-height:calc(100svh - 10rem);overflow-y:auto;padding:.875rem 1rem;position:absolute;right:0;top:calc(100% - .25rem);width:min(22rem,100%);z-index:30}.dark #settings{background:rgb(23 23 23 / .94)}
 .set{align-items:center;display:flex;justify-content:space-between;min-height:2.25rem}.set .seg button{font-size:.75rem;padding:.375rem .5625rem}#win{background:transparent;border:1px solid var(--edge);border-radius:.5rem;color:var(--ink);font-size:.75rem;padding:.375rem .5rem}.dark #win option{background:#171717}
 #sources{border-top:1px solid var(--rule);font-variant-numeric:tabular-nums;margin-top:.625rem;width:100%}#sources th{color:var(--soft);font-weight:500;padding:.1875rem 0;text-align:left}#sources thead th,#sources caption{color:var(--ink);font-weight:600;padding-top:.625rem;text-align:left}#sources td{color:var(--ink);padding:.1875rem 0 .1875rem .5rem;white-space:nowrap}
-#stage{height:max(31rem,calc(100svh - 12.5rem));position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;touch-action:pan-y;width:100%}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}
+#stage{height:max(31rem,calc(100svh - 15rem));position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;touch-action:pan-y;width:100%}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}
 #readout{background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 4px 6px -1px rgb(0 0 0 / .08);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.5;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;width:12rem;z-index:20}.dark #readout{background:rgb(23 23 23 / .94)}#readout p{display:flex;justify-content:space-between}#readout b{color:var(--ink);font-weight:600}
 #message{align-items:center;color:var(--soft);display:flex;flex-direction:column;font-size:.875rem;font-weight:500;gap:.75rem;inset:0;justify-content:center;position:absolute}#message button{background:#1a73ff;border-radius:.5rem;color:#fff;padding:.5rem 1rem}
 .gl-row{border-top:1px solid var(--edge);display:grid;gap:1rem;margin-top:3rem;padding:3rem 0 0}.dark .gl-row{border-color:#2e2e2e}.gl-text{display:grid;gap:1.5rem 3rem}.gl-text h3{color:var(--ink);font-weight:700}.gl-text p{color:var(--soft);font-size:.875rem;line-height:1.625;margin-top:.25rem}.gl-text a{color:var(--ink);text-decoration:underline}
 .gl-table{font-size:.75rem;font-variant-numeric:tabular-nums;width:100%}.gl-table th,.gl-table td{border-bottom:1px solid var(--rule);font-weight:500;padding:.4375rem 0 .4375rem .5rem;text-align:right}.gl-table th{color:var(--soft)}.gl-table td{color:var(--ink)}.gl-table :first-child{padding-left:0;text-align:left}summary{border-radius:.25rem;color:var(--ink);cursor:pointer;font-size:.875rem;font-weight:500;padding:.5rem 0}
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
-@media (max-width:639.98px){.gl-bar{padding-top:1rem}.gl-tools{width:100%}.gl-tools .seg{flex:auto}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-grow:2}#stage{height:max(30rem,calc(100svh - 13.5rem))}}
+@media (max-width:639.98px){.gl-bar{padding-top:1rem}.gl-tools{flex-wrap:wrap}.gl-tools .seg{flex:auto}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-grow:2}#stage{height:max(30rem,calc(100svh - 16rem))}}
 @media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}}
 /* From the homepage's footer */
 .bg-brand-50{background-color:#f9fafb}:where(.dark) .bg-brand-50{background-color:#111}.border-t{border-top-width:1px}.mt-3{margin-top:.75rem}.mt-16{margin-top:4rem}.pt-8{padding-top:2rem}.pb-12{padding-bottom:3rem}.text-xs{font-size:.75rem;line-height:1rem}.text-left{text-align:left}
 /* Where the controls drop below the title, the settings icon stays on the right */
-@media (max-width:899.98px){.gl-tools{width:100%}.gl-tools .gl-icon{margin-left:auto}}
+.gl-tools{width:100%}.gl-tools .gl-icon{margin-left:auto}
     </style>
 </head>
 <body class="font-sans text-gray-800 bg-neutral-50 flex flex-col min-h-screen">
@@ -140,6 +140,7 @@
                 <p id="now" class="gl-now"></p>
             </div>
             <div class="gl-tools">
+                <div id="asset" class="seg" role="group" aria-label="Compare with"><button type="button" value="btc">Bitcoin</button><button type="button" value="nasdaq">NASDAQ</button></div>
                 <div id="mode" class="seg" role="group" aria-label="Show"><button type="button" value="growth">Growth</button><button type="button" value="total">Total</button></div>
                 <div id="range" class="seg" role="group" aria-label="Period"><button type="button" value="1">1Y</button><button type="button" value="3">3Y</button><button type="button" value="5">5Y</button><button type="button" value="10">10Y</button><button type="button" value="all">All</button></div>
                 <button id="settingsBtn" type="button" class="gl-icon" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 6h9m4.5 0h3m-3 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0ZM3.75 12h3m4.5 0h9m-9 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0ZM3.75 18h9m4.5 0h3m-3 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></button>
@@ -161,13 +162,13 @@
                 <table id="sources"></table>
             </div>
         </div>
-        <div id="stage"><svg id="chart" tabindex="0" role="img" aria-label="Bitcoin price, global liquidity and the correlation between them"></svg><div id="readout" hidden></div></div>
+        <div id="stage"><svg id="chart" tabindex="0" role="img" aria-label="Price, global liquidity and the correlation between them"></svg><div id="readout" hidden></div></div>
 
         <section class="gl-row">
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">How to read it</h2>
             <div class="gl-text">
                 <div><h3>Growth</h3><p>Liquidity nearly always grows, so the useful question is whether it is growing faster or slower than normal. Green is faster than its yearly average over the last 200 weeks. Red is slower.</p></div>
-                <div><h3>Correlation</h3><p>This compares yearly growth in Bitcoin with yearly growth in liquidity, from 1 (moving together) to -1 (moving apart). It does not show that one caused the other.</p></div>
+                <div><h3>Correlation</h3><p>This compares yearly growth in Bitcoin or the NASDAQ, whichever is chosen, with yearly growth in liquidity, from 1 (moving together) to -1 (moving apart). It does not show that one caused the other.</p></div>
                 <div><h3>Dollar strength</h3><p>A stronger dollar tightens conditions elsewhere, so the US part is scaled by the dollar index (DXY). It can be switched off in the settings.</p></div>
                 <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures. The settings show how recent each source is.</p></div>
             </div>
@@ -177,11 +178,11 @@
             <div>
                 <div class="gl-text">
                     <div><h3>Fourteen economies</h3><p>Money supply and central bank balance sheets for the US, China, eurozone, Japan, India, UK, Brazil, Canada, Russia, South Korea, Hong Kong, Taiwan, Australia and Switzerland, in US dollars. The two largest stablecoins are added. The US Treasury's cash balance and reverse repo are subtracted.</p></div>
-                    <div><h3>Sources</h3><p>Federal Reserve Bank of St. Louis (FRED), Bank for International Settlements, European Central Bank, Bank of Japan, Bank of England, Bank of Canada, Bank of Korea (ECOS), People's Bank of China, Reserve Bank of India, Central Bank of Brazil, Bank of Russia, Hong Kong Monetary Authority, Taiwan's central bank, Reserve Bank of Australia, Swiss National Bank, DefiLlama and Coin Metrics.</p></div>
+                    <div><h3>Sources</h3><p>Federal Reserve Bank of St. Louis (FRED), Bank for International Settlements, European Central Bank, Bank of Japan, Bank of England, Bank of Canada, Bank of Korea (ECOS), People's Bank of China, Reserve Bank of India, Central Bank of Brazil, Bank of Russia, Hong Kong Monetary Authority, Taiwan's central bank, Reserve Bank of Australia, Swiss National Bank, Nasdaq, DefiLlama and Coin Metrics.</p></div>
                     <div><h3>Calculations</h3><p>The totals, growth rates and correlation are calculated by the author from those sources. India's money supply and Russia's balance sheet are estimates. Money supply is M2, or M3 for Australia, which does not publish M2. Hong Kong's includes deposits in other currencies.</p></div>
                     <div><h3>On TradingView</h3><p>The <a href="https://www.tradingview.com/script/1MQTgPMe-DECODE-Global-Liquidity-Index/" target="_blank" rel="noopener noreferrer">TradingView indicator</a> works on any chart and is free as well. Its readings differ, as it covers ten of these economies and uses TradingView's own data.</p></div>
                 </div>
-                <details class="mt-8"><summary>Last 52 weeks as a table</summary><table class="gl-table"><thead><tr><th>Week of</th><th>Bitcoin</th><th>Growth</th><th>Normal</th><th>Correlation</th></tr></thead><tbody id="weeks"></tbody></table></details>
+                <details class="mt-8"><summary>Last 52 weeks as a table</summary><table class="gl-table"><thead><tr><th>Week of</th><th id="priceHead">Bitcoin</th><th>Growth</th><th>Normal</th><th>Correlation</th></tr></thead><tbody id="weeks"></tbody></table></details>
             </div>
         </section>
     </main>
@@ -199,14 +200,16 @@
     <script>
 {
 const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5;
-const settings = { mode: 'growth', range: 'all', dxy: 'on', win: 20 };
+const settings = { asset: 'btc', mode: 'growth', range: 'all', dxy: 'on', win: 20 };
 let rows, sources, times, price, growth, normal, corr, level, view, place = {}, at = -1;
 const date = (t, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(t).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }).replace('Sept', 'Sep');
 const percent = v => v == null ? 'n/a' : v.toFixed(2) + '%', two = v => v == null ? 'n/a' : v.toFixed(2);
-const usd = v => v == null ? 'n/a' : '$' + (v >= 100 ? Math.round(v).toLocaleString('en-GB') : v.toFixed(2));
+const names = { btc: 'Bitcoin', nasdaq: 'NASDAQ Composite' }, coin = () => settings.asset === 'btc';
+const money = v => v == null ? 'n/a' : (coin() ? '$' : '') + (v >= 100 ? Math.round(v).toLocaleString('en-GB') : v.toFixed(2));
 
 // The same rules as the TradingView indicator: a year is 52 weekly bars, and normal growth is a 200-week compound rate
 function calculate() {
+    price = rows.map(r => r[coin() ? 3 : 4]);
     level = rows.map(r => settings.dxy === 'on' ? r[2] : r[1]);
     growth = level.map((v, i) => i >= YEAR + 1 ? 100 * (v / level[i - YEAR] - 1) : null);
     normal = level.map((v, i) => { const w = i >= 200 ? 200 : i * 7 >= 1095.75 ? i : 0; return w ? 100 * ((v / level[i - w]) ** (365.25 / (w * 7)) - 1) : null; });
@@ -255,8 +258,9 @@ function draw() {
     const a0 = top, a1 = top + room * .33, logs = seen(price).map(Math.log10), l0 = Math.min(...logs), l1 = Math.max(...logs), pad = (l1 - l0) * .05;
     const YL = scale(l0 - pad, l1 + pad, a0, a1), Yp = v => YL(Math.log10(v)); let marks = [];
     for (let e = Math.floor(l0); e <= l1 + pad; e++) for (const m of l1 - l0 > 2 ? [1] : l1 - l0 > .9 ? [1, 2, 5] : [1, 1.5, 2, 3, 4, 5, 6, 8]) { const v = Math.log10(m * 10 ** e); if (v >= l0 - pad && v <= l1 + pad) marks.push(m * 10 ** e); }
-    const short = v => v >= 1e6 ? '$' + v / 1e6 + 'm' : v >= 1000 ? '$' + +(v / 1000).toFixed(1) + 'k' : '$' + +v.toFixed(2);
-    out += name(a0, 'Bitcoin') + grid(Yp, marks, short, last(price)) + line(price, Yp, 'var(--ink)', 1.5) + (last(price) ? tag(Yp(last(price)), short(last(price)), 'var(--ink)', true) : '');
+    if (marks.length < 2) marks = ticks(10 ** (l0 - pad), 10 ** (l1 + pad), 4);
+    const short = v => !coin() ? Math.round(v).toLocaleString('en-GB') : v >= 1e6 ? '$' + v / 1e6 + 'm' : v >= 1000 ? '$' + +(v / 1000).toFixed(1) + 'k' : '$' + +v.toFixed(2);
+    out += name(a0, names[settings.asset]) + grid(Yp, marks, short, last(price)) + line(price, Yp, 'var(--ink)', 1.5) + (last(price) ? tag(Yp(last(price)), short(last(price)), 'var(--ink)', true) : '');
 
     // Liquidity
     const b0 = a1 + gap, b1 = b0 + room * .47, v = grows ? [...seen(growth), ...seen(normal), 0] : seen(level), lo = Math.min(...v), hi = Math.max(...v), q = (hi - lo) * .05, Yg = scale(lo - q, hi + q, b0, b1);
@@ -267,7 +271,7 @@ function draw() {
 
     // Correlation
     const c0 = b1 + gap, c1 = h - bottom, Yc = scale(-1.05, 1.05, c0, c1);
-    out += name(c0, `Correlation with Bitcoin, ${settings.win} weeks`) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
+    out += name(c0, `Correlation with ${coin() ? 'Bitcoin' : 'the NASDAQ'}, ${settings.win} weeks`) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
     if (last(corr) != null) out += tag(Yc(last(corr)), two(last(corr)), last(corr) >= 0 ? '#0d9488' : '#dc2626');
 
     // Dates
@@ -283,8 +287,9 @@ function draw() {
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i];
     $('now').innerHTML = `<span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span>Week of ${date(times[i])}</span>`;
-    $('weeks').innerHTML = times.map((_, j) => j).slice(-52).reverse().map(j => `<tr><td>${date(times[j])}</td><td>${usd(price[j])}</td><td>${percent(growth[j])}</td><td>${percent(normal[j])}</td><td>${two(corr[j])}</td></tr>`).join('');
-    for (const id of ['mode', 'range', 'dxy']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
+    $('weeks').innerHTML = times.map((_, j) => j).slice(-52).reverse().map(j => `<tr><td>${date(times[j])}</td><td>${money(price[j])}</td><td>${percent(growth[j])}</td><td>${percent(normal[j])}</td><td>${two(corr[j])}</td></tr>`).join('');
+    $('priceHead').textContent = coin() ? 'Bitcoin' : 'NASDAQ';
+    for (const id of ['asset', 'mode', 'range', 'dxy']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
 }
 
 // Each source's last figure. Green is within its normal schedule, yellow is late and red is over twice as late, or missing
@@ -296,7 +301,7 @@ function status() {
         return `<td${span ? ` colspan="${span}"` : ''} title="${state}. Expected within ${wait} days"><span class="dot dot-${colour}" role="img" aria-label="${state}"></span>${first ? date(Date.parse(first), /-01$/.test(first) && wait > 60 ? monthly : undefined) : 'None'}</td>`;
     };
     const places = { US: 'US', CN: 'China', EU: 'Eurozone', JP: 'Japan', IN: 'India', GB: 'UK', BR: 'Brazil', CA: 'Canada', RU: 'Russia', KR: 'South Korea', HK: 'Hong Kong', TW: 'Taiwan', AU: 'Australia', CH: 'Switzerland' };
-    const others = [['Treasury cash', ['US_TGA']], ['Reverse repo', ['US_RRP']], ['Stablecoins', ['USDT', 'USDC']], ['Exchange rates', Object.keys(sources).filter(n => n.startsWith('FX_'))], ['Bitcoin price', ['BTC']]];
+    const others = [['Treasury cash', ['US_TGA']], ['Reverse repo', ['US_RRP']], ['Stablecoins', ['USDT', 'USDC']], ['Exchange rates', Object.keys(sources).filter(n => n.startsWith('FX_'))], ['Bitcoin price', ['BTC']], ['NASDAQ', ['NASDAQ']]];
     $('sources').innerHTML = '<thead><tr><th scope="col">Latest data</th><th scope="col" style="padding-left:.5rem">Money supply</th><th scope="col" style="padding-left:.5rem">Central bank</th></tr></thead><tbody>' +
         Object.entries(places).map(([c, n]) => `<tr><th scope="row">${n}</th>${cell([c + '_M2'])}${cell([c + '_CB'])}</tr>`).join('') + others.map(([n, s]) => `<tr><th scope="row">${n}</th>${cell(s, 2)}</tr>`).join('') + '</tbody>';
 }
@@ -306,7 +311,7 @@ function point(i) {
     const [line, ...dots] = $('chart').querySelectorAll('.pick'), x = view.X(i), box = $('readout');
     line.setAttribute('x1', x); line.setAttribute('x2', x); line.setAttribute('visibility', 'visible');
     dots.forEach((d, k) => { const y = place[k](i); d.setAttribute('visibility', y == null ? 'hidden' : 'visible'); if (y != null) { d.setAttribute('cx', x); d.setAttribute('cy', y); } });
-    box.innerHTML = [['Week of', date(times[i])], ['Bitcoin', usd(price[i])], ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]].map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
+    box.innerHTML = [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]].map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
     box.hidden = false; box.style.top = '1.5rem'; box.style.left = (x > view.w / 2 ? x - box.offsetWidth - 14 : x + 14) + 'px';
 }
 function leave() { $('readout').hidden = true; $('chart').querySelectorAll('.pick').forEach(e => e.setAttribute('visibility', 'hidden')); }
@@ -315,7 +320,7 @@ function update() { calculate(); leave(); draw(); words(); }
 const chart = $('chart'), move = e => { if (!view) return; const x = (e.clientX - chart.getBoundingClientRect().left) / (view.w - view.right); point(view.from + Math.round(x * (view.to - view.from))); };
 chart.addEventListener('pointermove', move); chart.addEventListener('pointerdown', move); chart.addEventListener('pointerleave', leave); chart.addEventListener('blur', leave);
 chart.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); } });
-for (const id of ['mode', 'range', 'dxy']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
+for (const id of ['asset', 'mode', 'range', 'dxy']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
 $('win').addEventListener('change', e => { settings.win = +e.target.value; if (rows) update(); });
 const open = on => { $('settings').hidden = !on; $('settingsBtn').setAttribute('aria-expanded', on); };
 $('settingsBtn').addEventListener('click', () => open($('settings').hidden));
@@ -327,7 +332,7 @@ async function load() {
     $('message')?.remove();
     try {
         const r = await fetch('/global-liquidity.json?t=' + Date.now()); if (!r.ok) throw new Error(r.status);
-        const d = await r.json(); rows = d.rows; sources = d.sources; times = rows.map(r => Date.parse(r[0] + 'T00:00:00Z')); price = rows.map(r => r[3]);
+        const d = await r.json(); rows = d.rows; sources = d.sources; times = rows.map(r => Date.parse(r[0] + 'T00:00:00Z'));
         status(); update(); new ResizeObserver(() => { if (view && chart.clientWidth) { leave(); draw(); } }).observe(chart);
     } catch (error) {
         console.error('Error loading the data:', error); rows = null;

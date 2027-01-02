@@ -32,7 +32,7 @@ my %S = (
   EU_CB => [.25, 28, 'eur'], JP_CB => [.2, 100, 'jpy'], RU_CB => [.35, 100, 'rub'],
   (map { $_->[0] . '_CB' => [.6, 215, $_->[1]] } ['CN', 'cny'], ['IN', 'inr'], ['GB', 'gbp'], ['BR', 'brl'], ['CA', 'cad'], ['KR', 'krw'], ['AU', 'aud'], ['CH', 'chf'], ['HK', 'hkd']),
   USDT => [1e9, 7, 'usd', 1, 1], USDC => [1e9, 7, 'usd', 1, 1],
-  (map { 'FX_' . $_ => [.35, 21] } qw(cny eur jpy inr gbp brl cad rub krw sek chf aud hkd twd)), BTC => [1e9, 5],
+  (map { 'FX_' . $_ => [.35, 21] } qw(cny eur jpy inr gbp brl cad rub krw sek chf aud hkd twd)), BTC => [1e9, 5], NASDAQ => [.35, 10],
 );
 
 mkdir "$HOME/series";
@@ -66,7 +66,7 @@ sub since { my ($n, $days) = @_; my $l = last_day($n); iso($l ? $l - $days : dn(
 my %fred = (US_M2 => ['WM2NS', 1e9], US_CB => ['WALCL', 1e6], US_TGA => ['WTREGEN', 1e6], US_RRP => ['RRPONTSYD', 1e9], EU_CB => ['ECBASSETSW', 1e6], JP_CB => ['JPNASSETS', 1e8],
   FX_cny => ['DEXCHUS', 1], FX_eur => ['DEXUSEU', 1], FX_jpy => ['DEXJPUS', 1], FX_inr => ['DEXINUS', 1], FX_gbp => ['DEXUSUK', 1], FX_brl => ['DEXBZUS', 1],
   FX_cad => ['DEXCAUS', 1], FX_krw => ['DEXKOUS', 1], FX_sek => ['DEXSDUS', 1], FX_chf => ['DEXSZUS', 1],
-  FX_aud => ['DEXUSAL', 1], FX_hkd => ['DEXHKUS', 1], FX_twd => ['DEXTAUS', 1]);
+  FX_aud => ['DEXUSAL', 1], FX_hkd => ['DEXHKUS', 1], FX_twd => ['DEXTAUS', 1], NASDAQ => ['NASDAQCOM', 1]);
 my @BIS = qw(CN IN GB BR CA KR AU CH HK);
 my $M = 'Mozilla/5.0'; my $PBC = 'http://www.pbc.gov.cn'; my $RBI = 'https://www.rbi.org.in'; my $WSS = '/publications/weekly-statistical-supplement/monthly-issues';
 my @g = gmtime; my $Y = $g[5] + 1900; my $ym = sprintf '%04d%02d', $Y, $g[4] + 1;
@@ -154,15 +154,16 @@ my %K = map { my $n = $_; $n => [sort { $a <=> $b } keys %{$D{$n}}] } keys %S;
 sub at { my ($n, $t) = @_; my $k = $K{$n}; return undef if !@$k || $t < $k->[0]; my ($a, $b) = (0, $#$k); while ($a < $b) { my $m = int(($a + $b + 1) / 2); $k->[$m] <= $t ? ($a = $m) : ($b = $m - 1) }
   my $v = $D{$n}{$k->[$a]}; # Fill gaps of over 45 days between two readings along a straight line
   $v += ($D{$n}{$k->[$a + 1]} - $v) * ($t - $k->[$a]) / ($k->[$a + 1] - $k->[$a]) if $a < $#$k && $k->[$a + 1] - $k->[$a] > 45; $v }
-my @parts = grep { !/^FX_|^BTC$/ } keys %S; my @rows; my $btc_last = last_day('BTC');
+my @parts = grep { !/^FX_|^BTC$|^NASDAQ$/ } keys %S; my @rows;
 for (my $t = dn(2010, 3, 22); $t <= $today; $t += 7) {
   my $e = $t + 6; my ($sum, $us, $bad) = (0, 0, 0);
   for my $n (@parts) { my (undef, undef, $c, $usd, $zero, $sign) = @{$S{$n}}; my $v = at($n, $t); if (!defined $v) { next if $zero; $bad = 1; last }
     if ($c ne 'usd') { my $r = at("FX_$c", $e); if (!$r) { $bad = 1; last } $v *= $c =~ /eur|gbp|aud/ ? $r : 1 / $r } $v *= $sign || 1; $sum += $v; $us += $v if $usd }
   next if $bad; my %f = map { $_ => at("FX_$_", $e) } qw(eur jpy gbp cad sek chf);
   my $dxy = 50.14348112 * $f{eur} ** -.576 * $f{jpy} ** .136 * $f{gbp} ** -.119 * $f{cad} ** .091 * $f{sek} ** .042 * $f{chf} ** .036;
-  my $c = $e > $btc_last ? $btc_last : $e; my $p = $c >= $t ? $D{BTC}{$c} : undef;
-  push @rows, [$t, $sum / 1e12, ($sum + $us * (100 / $dxy - 1)) / 1e12, $p] }
+  # Closing prices. A new week shows the last close until it has one of its own
+  my @p = map { last_day($_) >= $t - 7 ? at($_, $e) : undef } qw(BTC NASDAQ);
+  push @rows, [$t, $sum / 1e12, ($sum + $us * (100 / $dxy - 1)) / 1e12, @p] }
 
 # --- Final checks before the live file is replaced ---
 my $old = slurp($OUT); my @o = $old =~ /^\["(\d{4}-\d\d-\d\d)",([\d.]+)/mg; my %was = @o; my $why;
@@ -171,9 +172,9 @@ $why ||= 'fewer rows than before' if @rows < keys %was;
 if (!$why) { my ($l) = sort { $b cmp $a } keys %was; my ($r) = grep { $l && iso($_->[0]) eq $l } @rows; $why = "the total for $l moved more than 5%" if $r && abs($r->[1] / $was{$l} - 1) > .05 }
 my @late = sort grep { my $l = last_day($_); !$l || $today - $l > $S{$_}[1] } keys %S; push @log, 'LATE ' . join ', ', map { "$_ (" . (last_day($_) ? iso(last_day($_)) : 'none') . ')' } @late if @late;
 if ($why) { push @log, "NOT PUBLISHED: $why" }
-else { # Weekly rows: Monday date, liquidity in USD trillions, same with the DXY adjustment, Bitcoin close. Sources: last date, days before it counts as late
+else { # Weekly rows: Monday date, liquidity in USD trillions, same with the DXY adjustment, Bitcoin close, NASDAQ Composite close. Sources: last date, days before it counts as late
   spit($OUT, sprintf("{\"updated\":\"%s\",\"sources\":{%s},\"rows\":[\n%s\n]}\n", iso($today), join(',', map { sprintf '"%s":["%s",%d]', $_, last_day($_) ? iso(last_day($_)) : '', $S{$_}[1] } sort keys %S),
-    join ",\n", map { sprintf '["%s",%.2f,%.2f,%s]', iso($_->[0]), $_->[1], $_->[2], defined $_->[3] ? 0 + sprintf('%.5g', $_->[3]) : 'null' } @rows));
+    join ",\n", map { sprintf '["%s",%.2f,%.2f,%s,%s]', iso($_->[0]), $_->[1], $_->[2], map { defined $_ ? 0 + sprintf('%.5g', $_) : 'null' } @$_[3, 4] } @rows));
   push @log, sprintf 'Published %d weeks. Latest total %.2f trillion', scalar @rows, $rows[-1][1] }
 my @n = gmtime; my $stamp = sprintf '%s %02d:%02d UTC', iso($today), @n[2, 1]; my $out = "== $stamp\n" . join('', map { "$_\n" } @log); print $out;
 my @keep = split /(?=^== )/m, slurp("$HOME/update.log"); splice @keep, 0, @keep - 59 if @keep > 59; spit("$HOME/update.log", join('', @keep) . $out);
