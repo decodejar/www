@@ -94,9 +94,11 @@
 .seg{border:1px solid var(--edge);border-radius:.5rem;display:flex;padding:.125rem}.seg button{border-radius:.375rem;color:var(--soft);font-size:.875rem;font-weight:500;line-height:1;padding:.375rem .75rem;position:relative;transition:color .15s,background-color .15s}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#1a73ff;color:#fff}.seg svg{height:.875rem;width:.875rem}
 .gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:#1a73ff}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#chart:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}
 #range button{padding-left:.5rem;padding-right:.5rem}
-#settings{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1);color:var(--soft);font-size:.75rem;font-weight:500;max-height:calc(100svh - 10rem);overflow-y:auto;padding:.875rem 1rem;position:absolute;right:0;top:calc(100% - .25rem);width:min(22rem,100%);z-index:30}.dark #settings{background:rgb(23 23 23 / .94)}
+#settings{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1);color:var(--soft);font-size:.75rem;font-weight:500;max-height:calc(100svh - 10rem);overflow-y:auto;padding:.875rem 1rem;position:absolute;right:0;top:calc(100% - .25rem);width:min(18rem,100%);z-index:30}.dark #settings{background:rgb(23 23 23 / .94)}
 .set{align-items:center;display:flex;justify-content:space-between;min-height:2.25rem}.set .seg button{font-size:.75rem;padding:.375rem .5625rem}
-#sources{border-top:1px solid var(--rule);font-variant-numeric:tabular-nums;margin-top:.625rem;width:100%}#sources th{color:var(--soft);font-weight:500;padding:.1875rem 0;text-align:left}#sources thead th,#sources caption{color:var(--ink);font-weight:600;padding-top:.625rem;text-align:left}#sources td{color:var(--ink);padding:.1875rem 0 .1875rem .5rem;white-space:nowrap}
+#feeds[hidden]{display:none}#feeds .gl-text{display:block}.gl-feeds{align-items:start;display:grid;font-size:.875rem;gap:2rem 3rem}.gl-feeds table{font-variant-numeric:tabular-nums;width:100%}.gl-feeds th{color:var(--soft);font-weight:400;padding:.25rem 0;text-align:left}.gl-feeds thead th{color:var(--ink);font-weight:700}.gl-feeds td{color:var(--ink);padding:.25rem 0;white-space:nowrap}.gl-feeds :is(th,td)+:is(th,td){padding-left:.5rem}
+@media (min-width:768px){.gl-feeds{grid-template-columns:1.6fr 1fr}}
+@media (max-width:374.98px){.gl-feeds{font-size:.75rem}}
 .gl-screen{display:flex;flex-direction:column;min-height:calc(100svh - 4rem - 1px);padding-bottom:.75rem}#stage{flex:1 0 31rem;position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;inset:0;position:absolute;touch-action:pan-y;width:100%}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}
 #readout{background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 4px 6px -1px rgb(0 0 0 / .08);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.5;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;width:12rem;z-index:20}.dark #readout{background:rgb(23 23 23 / .94)}#readout p{display:flex;justify-content:space-between}#readout b{color:var(--ink);font-weight:600}
 #message{align-items:center;color:var(--soft);display:flex;flex-direction:column;font-size:.875rem;font-weight:500;gap:.75rem;inset:0;justify-content:center;position:absolute}#message button{background:#1a73ff;border-radius:.5rem;color:#fff;padding:.5rem 1rem}
@@ -198,7 +200,6 @@
                 <div class="set"><span>Correlation weeks</span>
                     <div id="win" class="seg" role="group" aria-label="Weeks compared in the correlation"><button type="button" value="10">10</button><button type="button" value="20">20</button><button type="button" value="50">50</button></div>
                 </div>
-                <table id="sources"></table>
             </div>
         </div>
         <div id="stage"><svg id="chart" tabindex="0" role="img" aria-label="Price, global liquidity and the correlation between them"></svg><div id="readout" hidden></div></div>
@@ -225,6 +226,13 @@
                     <div><h3>On TradingView</h3><p>The <a href="https://www.tradingview.com/script/1MQTgPMe-DECODE-Global-Liquidity-Index/" target="_blank" rel="noopener noreferrer">free indicator</a> works on any chart. Its readings differ, because it covers ten of these economies with TradingView's own data.</p></div>
                 </div>
             </div>
+        </section>
+        <section id="feeds" class="gl-row" hidden>
+            <div class="gl-text"><div>
+                <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">Latest data</h2>
+                <p>Green is on schedule, yellow is late, and red is very late or missing.</p>
+            </div></div>
+            <div class="gl-feeds"><table id="sources"></table><table id="others"></table></div>
         </section>
     </main>
 
@@ -412,15 +420,16 @@ function words() {
 // Each source's last figure. Green is within its normal schedule, yellow is late and red is over twice as late, or missing
 function status() {
     const today = Date.now(), monthly = { month: 'short', year: 'numeric' };
-    const cell = (names, span) => {
+    const cell = names => {
         const found = names.map(n => sources[n] || ['', 0]), worst = Math.max(...found.map(([d, wait]) => d ? (today - Date.parse(d)) / DAY / wait : 9)), first = found.map(f => f[0]).sort()[0], wait = found[0][1];
         const colour = worst <= 1 ? 'g' : worst <= 2 ? 'y' : 'r', state = { g: 'Up to date', y: 'Late', r: 'Very late or missing' }[colour];
-        return `<td${span ? ` colspan="${span}"` : ''} title="${state}. Expected within ${wait} days"><span class="dot dot-${colour}" role="img" aria-label="${state}"></span>${first ? date(Date.parse(first), /-01$/.test(first) && wait > 60 ? monthly : undefined) : 'None'}</td>`;
+        return `<td title="${state}. Expected within ${wait} days"><span class="dot dot-${colour}" role="img" aria-label="${state}"></span>${first ? date(Date.parse(first), /-01$/.test(first) && wait > 60 ? monthly : undefined) : 'None'}</td>`;
     };
     const places = { US: 'US', CN: 'China', EU: 'Eurozone', JP: 'Japan', IN: 'India', GB: 'UK', BR: 'Brazil', CA: 'Canada', RU: 'Russia', KR: 'South Korea', HK: 'Hong Kong', TW: 'Taiwan', AU: 'Australia', CH: 'Switzerland' };
     const others = [['Treasury cash', ['US_TGA']], ['Reverse repo', ['US_RRP']], ['Stablecoins', ['USDT', 'USDC']], ['Exchange rates', Object.keys(sources).filter(n => n.startsWith('FX_'))], ['Bitcoin price', ['BTC']], ['NASDAQ', ['NASDAQ']]];
-    $('sources').innerHTML = '<thead><tr><th scope="col">Latest data</th><th scope="col" style="padding-left:.5rem">Money supply</th><th scope="col" style="padding-left:.5rem">Central bank</th></tr></thead><tbody>' +
-        Object.entries(places).map(([c, n]) => `<tr><th scope="row">${n}</th>${cell([c + '_M2'])}${cell([c + '_CB'])}</tr>`).join('') + others.map(([n, s]) => `<tr><th scope="row">${n}</th>${cell(s, 2)}</tr>`).join('') + '</tbody>';
+    $('sources').innerHTML = '<thead><tr><th scope="col">Economy</th><th scope="col">Money supply</th><th scope="col">Central bank</th></tr></thead><tbody>' + Object.entries(places).map(([c, n]) => `<tr><th scope="row">${n}</th>${cell([c + '_M2'])}${cell([c + '_CB'])}</tr>`).join('') + '</tbody>';
+    $('others').innerHTML = '<thead><tr><th scope="col">Other data</th><th scope="col">Latest</th></tr></thead><tbody>' + others.map(([n, s]) => `<tr><th scope="row">${n}</th>${cell(s)}</tr>`).join('') + '</tbody>';
+    $('feeds').hidden = false;
 }
 
 // Hovering past the latest week shows the past cycles projection instead
