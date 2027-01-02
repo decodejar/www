@@ -87,9 +87,9 @@
 .gl-bar{align-items:flex-end;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between;padding:1.25rem 0 .75rem;position:relative}.gl-now{color:var(--soft);display:flex;flex-wrap:wrap;font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:500;gap:0 .875rem;line-height:1.25rem;margin-top:.25rem;min-height:1.25rem}.gl-now b{color:var(--ink);font-weight:600}
 .gl-tools{align-items:center;display:flex;gap:.5rem}.dot{border-radius:50%;display:inline-block;flex:none;height:.5rem;margin-right:.375rem;width:.5rem}.dot-g{background:#22c55e}.dot-y{background:#eab308}.dot-r{background:#ef4444}
 .seg{border:1px solid var(--edge);border-radius:.5rem;display:flex;padding:.125rem}.seg button{border-radius:.375rem;color:var(--soft);font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;position:relative;transition:color .15s,background-color .15s}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#1a73ff;color:#fff}.seg svg{height:.875rem;width:.875rem}
-.gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:#1a73ff}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#chart:focus-visible,#win:focus-visible,summary:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}
+.gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:#1a73ff}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#chart:focus-visible,summary:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}
 #settings{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1);color:var(--soft);font-size:.75rem;font-weight:500;max-height:calc(100svh - 10rem);overflow-y:auto;padding:.875rem 1rem;position:absolute;right:0;top:calc(100% - .25rem);width:min(22rem,100%);z-index:30}.dark #settings{background:rgb(23 23 23 / .94)}
-.set{align-items:center;display:flex;justify-content:space-between;min-height:2.25rem}.set .seg button{font-size:.75rem;padding:.375rem .5625rem}#win{background:transparent;border:1px solid var(--edge);border-radius:.5rem;color:var(--ink);font-size:.75rem;padding:.375rem .5rem}.dark #win option{background:#171717}
+.set{align-items:center;display:flex;justify-content:space-between;min-height:2.25rem}.set .seg button{font-size:.75rem;padding:.375rem .5625rem}
 #sources{border-top:1px solid var(--rule);font-variant-numeric:tabular-nums;margin-top:.625rem;width:100%}#sources th{color:var(--soft);font-weight:500;padding:.1875rem 0;text-align:left}#sources thead th,#sources caption{color:var(--ink);font-weight:600;padding-top:.625rem;text-align:left}#sources td{color:var(--ink);padding:.1875rem 0 .1875rem .5rem;white-space:nowrap}
 #stage{height:max(31rem,calc(100svh - 15rem));position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;touch-action:pan-y;width:100%}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}
 #readout{background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 4px 6px -1px rgb(0 0 0 / .08);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.5;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;width:12rem;z-index:20}.dark #readout{background:rgb(23 23 23 / .94)}#readout p{display:flex;justify-content:space-between}#readout b{color:var(--ink);font-weight:600}
@@ -169,8 +169,8 @@
                 <div class="set"><span>Past cycles projection</span>
                     <div id="cycles" class="seg" role="group" aria-label="Show how growth went on from this point in past cycles"><button type="button" value="on">On</button><button type="button" value="off">Off</button></div>
                 </div>
-                <div class="set"><label for="win">Correlation window</label>
-                    <select id="win" autocomplete="off"><option value="10">10 weeks</option><option value="20" selected>20 weeks</option><option value="26">26 weeks</option><option value="52">52 weeks</option><option value="104">104 weeks</option><option value="200">200 weeks</option></select>
+                <div class="set"><span>Correlation weeks</span>
+                    <div id="win" class="seg" role="group" aria-label="Weeks compared in the correlation"><button type="button" value="10">10</button><button type="button" value="20">20</button><button type="button" value="50">50</button></div>
                 </div>
                 <table id="sources"></table>
             </div>
@@ -214,7 +214,7 @@
     <script>
 {
 const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5;
-const settings = { asset: 'btc', mode: 'growth', range: 'all', dxy: 'on', cycles: 'on', win: 20 };
+const settings = { asset: 'btc', mode: 'growth', range: 'all', dxy: 'on', cycles: 'on', win: '20' };
 let rows, sources, times, price, growth, normal, corr, level, ahead, view, place = {}, at = -1;
 const date = (t, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(t).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }).replace('Sept', 'Sep');
 const percent = v => v == null ? 'n/a' : v.toFixed(2) + '%', two = v => v == null ? 'n/a' : v.toFixed(2);
@@ -227,7 +227,7 @@ function calculate() {
     level = rows.map(r => settings.dxy === 'on' ? r[2] : r[1]);
     growth = level.map((v, i) => i >= YEAR + 1 ? 100 * (v / level[i - YEAR] - 1) : null);
     normal = level.map((v, i) => { const w = i >= 200 ? 200 : i * 7 >= 1095.75 ? i : 0; return w ? 100 * ((v / level[i - w]) ** (365.25 / (w * 7)) - 1) : null; });
-    const x = price.map((v, i) => v && price[i - YEAR] ? Math.log(v / price[i - YEAR]) : null), y = growth.map(v => v == null ? null : Math.log(1 + v / 100)), w = settings.win;
+    const x = price.map((v, i) => v && price[i - YEAR] ? Math.log(v / price[i - YEAR]) : null), y = growth.map(v => v == null ? null : Math.log(1 + v / 100)), w = +settings.win;
     corr = times.map((_, i) => {
         const s = []; for (let j = Math.max(0, i - w); j <= i; j++) if (x[j] != null && y[j] != null) s.push(j);
         if (s.length < 3 || i - s[0] < .9 * w) return null;
@@ -374,7 +374,7 @@ function words() {
     $('now').innerHTML = `<span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span>Week of ${date(times[i])}</span>`;
     $('weeks').innerHTML = times.map((_, j) => j).slice(-52).reverse().map(j => `<tr><td>${date(times[j])}</td><td>${money(price[j])}</td><td>${percent(growth[j])}</td><td>${percent(normal[j])}</td><td>${two(corr[j])}</td></tr>`).join('');
     $('priceHead').textContent = coin() ? 'Bitcoin' : 'NASDAQ';
-    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
+    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
 }
 
 // Each source's last figure. Green is within its normal schedule, yellow is late and red is over twice as late, or missing
@@ -405,8 +405,7 @@ function update() { calculate(); leave(); draw(); words(); }
 const chart = $('chart'), move = e => { if (!view) return; const x = (e.clientX - chart.getBoundingClientRect().left) / (view.w - view.right); point(view.from + Math.round(x * view.span)); };
 chart.addEventListener('pointermove', move); chart.addEventListener('pointerdown', move); chart.addEventListener('pointerleave', leave); chart.addEventListener('blur', leave);
 chart.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); } });
-for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
-$('win').addEventListener('change', e => { settings.win = +e.target.value; if (rows) update(); });
+for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
 // Settings and the camera menu: one open at a time, closed by their button, a tap outside or Escape
 const panels = { settings: 'settingsBtn', shotMenu: 'shotBtn' }, open = id => { for (const p in panels) { $(p).hidden = p !== id; $(panels[p]).setAttribute('aria-expanded', p === id); } };
 for (const p in panels) $(panels[p]).addEventListener('click', () => open($(p).hidden ? p : ''));
