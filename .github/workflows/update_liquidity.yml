@@ -25,7 +25,7 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Download, check and publish the figures
         env:
@@ -33,9 +33,9 @@ jobs:
         run: perl .github/liquidity/update.pl
 
       - name: Commit and push what changed
-        # Runs even if nothing was published, so the log is kept. Locked to one exact version (v5.2.0).
+        # Runs even if nothing was published, so the log is kept. Locked to one exact version (v7.3.1).
         if: always()
-        uses: stefanzweifel/git-auto-commit-action@b863ae1933cb653a53c021fe36dbb774e1fb9403
+        uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6
         with:
           commit_message: "Automated update of liquidity data"
           file_pattern: "global-liquidity.json .github/liquidity/series .github/liquidity/update.log"
