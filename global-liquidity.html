@@ -114,7 +114,7 @@
 /* The button at the foot of the chart, which moves the page down to the text */
 #moreBtn{align-items:center;align-self:flex-start;color:#374151;display:flex;font-size:.8125rem;font-weight:500;gap:.5rem;height:2.75rem;line-height:1;transition:color .15s}#moreBtn>span{align-items:center;background:#e5e7eb;border-radius:.375rem;display:flex;height:1.5rem;justify-content:center;transition:background-color .15s;width:1.5rem}#moreBtn svg{height:1rem;width:1rem}#moreBtn:hover{color:#111827}#moreBtn:hover>span{background:#d1d5db}#moreBtn:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgb(var(--blue)/.35);outline:none}.dark #moreBtn{color:#d4d4d4}.dark #moreBtn>span{background:#2e2e2e}.dark #moreBtn:hover{color:#fafafa}.dark #moreBtn:hover>span{background:#454545}.full #moreBtn{display:none}.gl-row{scroll-margin-top:4rem}
 /* The page is held at the chart. The space for the scrollbar is kept, so that nothing moves when it is let go */
-html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflow:hidden}.held #chart{touch-action:none}.short .gl-row,.short footer{display:none}
+html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflow:hidden}.held #chart{touch-action:none}.short .gl-row,.short footer{display:none}footer{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* Full screen, as on taotensorlaw.com. .laid is for iPhones, which only allow it for videos, and .side is a phone held sideways. The title and logo come down from the top bar, which full screen does not show */
 .gl-logo,#rotate,.gl-screen .less,.full .more{display:none}.gl-screen.full .less{display:block}
 .full{background:var(--page);height:100%;min-height:0;overflow:hidden;padding:0 2rem .75rem;width:100%}.laid{height:100dvh;inset:0;position:fixed;z-index:9999}.full #stage{flex:1 1 0;min-height:0}.full #chart{touch-action:none}
@@ -645,10 +645,10 @@ function stay() {
 if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // a reload starts at the chart
 addEventListener('scroll', stay, { passive: true }); new ResizeObserver(stay).observe(shell);
 for (const b of [$('fullBtn'), $('rotate').querySelector('button')]) b.addEventListener('click', toggleFull);
-$('moreBtn').addEventListener('click', () => {
-    document.body.classList.remove('held', 'short');
-    document.querySelector('.gl-row').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
-});
+const pace = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+$('moreBtn').addEventListener('click', () => { document.body.classList.remove('held', 'short'); document.querySelector('.gl-row').scrollIntoView({ behavior: pace() }); });
+// A tap on the disclaimer goes back up to the chart, as on taotensorlaw.com. Its link still works, and its text can be selected
+document.querySelector('footer').addEventListener('click', e => { if (!e.target.closest('a, button') && getSelection().isCollapsed) scrollTo({ top: 0, behavior: pace() }); });
 for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, arrange);
 addEventListener('resize', arrange); if (screen.orientation) screen.orientation.addEventListener('change', arrange);
 
