@@ -116,15 +116,17 @@
 /* The page is held at the chart. The space for the scrollbar is kept, so that nothing moves when it is let go */
 html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflow:hidden}.held #chart{touch-action:none}.short .gl-row,.short .gl-top,.short footer{display:none}footer h2{font-size:.875rem;line-height:1.625;margin-bottom:.25rem}
 /* Full screen, as on taotensorlaw.com. .laid is for iPhones, which only allow it for videos, and .side is a phone held sideways. The title and logo come down from the top bar, which full screen does not show */
-.gl-logo,#rotate,.gl-screen .less,.full .more{display:none}.gl-screen.full .less{display:block}
+.gl-logo,.gl-decode,#rotate,.gl-screen .less,.full .more{display:none}.gl-screen.full .less{display:block}
 .full{background:var(--page);height:100%;min-height:0;overflow:hidden;padding:0 2rem .75rem;width:100%}.laid{height:100dvh;inset:0;position:fixed;z-index:9999}.full #stage{flex:1 1 0;min-height:0}.full #chart{touch-action:none}
 .full .gl-bar h1{clip-path:none;height:auto;overflow:visible;position:static;width:auto}.full .gl-logo{border-radius:50%;display:inline-block;height:1.75rem;margin-right:.5rem;vertical-align:-.4375rem;width:1.75rem}
+/* Decode before the title, in the same proportions as the top bar. fit() adds .named where there is room */
+.named .gl-logo{margin-right:.625rem;vertical-align:calc(.38em - .875rem)}.side.named .gl-logo{margin-right:.5rem;vertical-align:calc(.38em - .625rem)}.named .gl-decode{align-items:center;display:inline-flex}.gl-decode img{flex:none;max-width:none;width:3.4177em}.gl-decode::after{background:var(--edge);content:"";height:1.0127em;margin:0 .675em;width:1px}
 .side{padding:0 .75rem .25rem}.side .gl-bar{align-items:center;display:flex;gap:.5rem;padding:.25rem 0}.side .gl-title{display:block;margin-right:auto}.side .gl-bar h1{font-size:1rem;line-height:1.25rem;white-space:nowrap}.side .gl-logo{height:1.25rem;margin-right:.375rem;vertical-align:-.3125rem;width:1.25rem}.side .gl-bar .gl-now{column-gap:.5rem;flex-wrap:nowrap;font-size:.6875rem;line-height:.875rem;min-height:0;white-space:nowrap}.side .gl-now>:first-child{display:none}
 .side .gl-tools{flex-wrap:nowrap;gap:.375rem;margin:0}.side .gl-tools .seg,.side #range{flex:none}.side .gl-tools .seg button,.side #range button{font-size:.6875rem;padding:.375rem}.side .gl-icons{align-self:center;gap:0;margin:0}.side .gl-bar #settings{max-height:calc(100svh - 4rem);top:calc(100% - .25rem)}
 @media (max-width:359.98px){.gl-bar h1{font-size:1.125rem}.gl-icons{gap:.25rem}}
 @media (max-width:739.98px){.side .gl-bar{flex-wrap:wrap;gap:.25rem .5rem}.side .gl-tools{flex:1 0 100%;order:1}.side .gl-tools .seg,.side .gl-tools #range{flex:auto}.side .gl-tools .seg button{flex:auto}}
 @media (min-width:1440px){.full .gl-title{align-items:baseline;display:flex;flex-wrap:wrap;gap:0 1.5rem}.full .gl-bar h1,.full .gl-bar .gl-now{white-space:nowrap}}
-@media (min-width:1440px) and (max-width:1599.98px){.full .gl-title{column-gap:1rem}.full .gl-tools{gap:.5rem}.full .gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}.full #range button{padding-left:.375rem;padding-right:.375rem}.full .gl-bar .gl-now{column-gap:.625rem}}
+@media (min-width:1440px) and (max-width:1679.98px){.named .gl-bar h1{font-size:1.375rem}.full .gl-title{column-gap:1rem}.full .gl-tools{gap:.5rem}.full .gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}.full #range button{padding-left:.375rem;padding-right:.375rem}.full .gl-bar .gl-now{column-gap:.625rem}}
 @media (orientation:portrait) and (max-width:639.98px){.full #rotate{display:flex}.full .gl-bar,.full #stage{display:none}}
 #rotate{align-items:center;color:var(--soft);flex:1;flex-direction:column;font-size:.875rem;justify-content:center}#rotate svg{height:2rem;margin-bottom:.625rem;width:2rem}#rotate p{color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:-.025em;line-height:1.5rem}#rotate button{border:1px solid var(--rule);border-radius:.5rem;color:#374151;font-weight:500;line-height:1;margin-top:1rem;padding:.625rem 1rem;position:relative;transition:color .15s}#rotate button:hover{color:rgb(var(--blue))}.dark #rotate button{border-color:var(--edge);color:#d4d4d4}
 /* From the homepage's footer */
@@ -179,7 +181,7 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
         <div class="gl-screen">
         <div class="gl-bar">
             <div class="gl-title">
-                <h1 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight"><img src="/decode-logo.png" alt="" width="28" height="28" class="gl-logo">Global Liquidity Index</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight"><img src="/decode-logo.png" alt="" width="28" height="28" class="gl-logo"><span class="gl-decode"><img src="/decode-wordmark.png" alt="" width="81" height="18" class="wordmark-light"><img src="/decode-wordmark-dark.png" alt="" width="81" height="18" class="wordmark-dark"></span>Global Liquidity Index</h1>
                 <p id="now" class="gl-now"></p>
             </div>
             <div class="gl-tools">
@@ -522,7 +524,7 @@ function point(i) {
     box.hidden = false; box.style.top = '1.5rem'; box.style.left = Math.max(0, Math.min(view.w - box.offsetWidth, x > view.w / 2 ? x - box.offsetWidth - 14 : x + 14)) + 'px'; // kept on the chart on phones
 }
 function leave() { $('readout').hidden = true; $('chart').querySelectorAll('.pick').forEach(e => e.setAttribute('visibility', 'hidden')); }
-function update() { calculate(); leave(); draw(); words(); if (view) tell(at < 0 ? view.to : within(at)); }
+function update() { calculate(); leave(); draw(); words(); fit(); if (view) tell(at < 0 ? view.to : within(at)); }
 
 const chart = $('chart');
 // Moving the chart works like taotensorlaw.com's. Change them together.
@@ -637,9 +639,15 @@ function arrange() {
     const full = isFull(), flat = screen.orientation ? screen.orientation.type.includes('landscape') : innerWidth > innerHeight, title = full ? 'Exit full screen' : 'Enter full screen';
     if (full && !laid && sideways && !flat) { sideways = false; toggleFull(); return; } // turning a phone back upright closes it
     sideways = full && flat;
-    shell.classList.toggle('full', full); shell.classList.toggle('laid', laid); shell.classList.toggle('side', sideways && innerWidth < 1024);
-    document.body.style.overflow = laid ? 'hidden' : '';
+    shell.classList.toggle('full', full); shell.classList.toggle('laid', laid); shell.classList.toggle('side', sideways && innerWidth < 1024); fit();    document.body.style.overflow = laid ? 'hidden' : '';
     $('fullBtn').title = title; $('fullBtn').setAttribute('aria-label', title); stay();
+}
+// Full screen shows Decode before the title, unless that would push something onto another line or off the screen
+function fit() {
+    const bar = shell.querySelector('.gl-bar'), name = shell.classList, size = () => [bar.offsetHeight, bar.scrollWidth];
+    name.remove('named'); if (!isFull()) return;
+    const [high, wide] = size(); name.add('named'); const [higher, wider] = size();
+    if (higher > high || wider > wide) name.remove('named');
 }
 // The page stays at the chart until the button below it is used, as on taotensorlaw.com, and again once it is back at the top.
 // A screen too short to show the button can scroll as far as that, but no further. The Tab key and a search on the page can still get to the text
