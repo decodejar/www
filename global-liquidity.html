@@ -108,7 +108,7 @@
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
 @media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}#stage{flex-basis:21rem}}
 @media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1;margin-right:auto}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
-@media (min-width:1000px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}.gl-week{display:none}}
+@media (min-width:1000px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}}
 @media (min-width:1000px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
 @media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}#autoBtn::before{content:"";inset:-13px -4px;position:absolute}.gl-text a{padding:.75rem 0}}
 /* The button at the foot of the chart, which moves the page down to the text */
@@ -117,9 +117,9 @@
 .gl-logo,#rotate,.gl-screen .less,.full .more{display:none}.gl-screen.full .less{display:block}
 .full{background:var(--page);height:100%;min-height:0;overflow:hidden;padding:0 2rem .75rem;width:100%}.laid{height:100dvh;inset:0;position:fixed;z-index:9999}.full #stage{flex:1 1 0;min-height:0}.full #chart{touch-action:none}
 .full .gl-bar h1{clip-path:none;height:auto;overflow:visible;position:static;width:auto}.full .gl-logo{border-radius:50%;display:inline-block;height:1.75rem;margin-right:.5rem;vertical-align:-.4375rem;width:1.75rem}
-.side{padding:0 .75rem .25rem}.side .gl-bar{align-items:center;display:flex;gap:.5rem;padding:.25rem 0}.side .gl-title{display:block;margin-right:auto}.side .gl-bar h1{font-size:1rem;line-height:1.25rem;white-space:nowrap}.side .gl-logo{height:1.25rem;margin-right:.375rem;vertical-align:-.3125rem;width:1.25rem}.side .gl-bar .gl-now{column-gap:.5rem;flex-wrap:nowrap;font-size:.6875rem;line-height:.875rem;min-height:0;white-space:nowrap}.side .gl-now>:first-child,.side .gl-now>:last-child{display:none}
+.side{padding:0 .75rem .25rem}.side .gl-bar{align-items:center;display:flex;gap:.5rem;padding:.25rem 0}.side .gl-title{display:block;margin-right:auto}.side .gl-bar h1{font-size:1rem;line-height:1.25rem;white-space:nowrap}.side .gl-logo{height:1.25rem;margin-right:.375rem;vertical-align:-.3125rem;width:1.25rem}.side .gl-bar .gl-now{column-gap:.5rem;flex-wrap:nowrap;font-size:.6875rem;line-height:.875rem;min-height:0;white-space:nowrap}.side .gl-now>:first-child{display:none}
 .side .gl-tools{flex-wrap:nowrap;gap:.375rem;margin:0}.side .gl-tools .seg,.side #range{flex:none}.side .gl-tools .seg button,.side #range button{font-size:.6875rem;padding:.375rem}.side .gl-icons{align-self:center;gap:0;margin:0}.side .gl-bar #settings{max-height:calc(100svh - 4rem);top:calc(100% - .25rem)}
-@media (max-width:359.98px){.gl-bar h1{font-size:1.125rem}.gl-icons{gap:.25rem}}@media (min-width:768px) and (max-width:819.98px){.gl-week{display:none}}
+@media (max-width:359.98px){.gl-bar h1{font-size:1.125rem}.gl-icons{gap:.25rem}}
 @media (max-width:739.98px){.side .gl-bar{flex-wrap:wrap;gap:.25rem .5rem}.side .gl-tools{flex:1 0 100%;order:1}.side .gl-tools .seg,.side .gl-tools #range{flex:auto}.side .gl-tools .seg button{flex:auto}}
 @media (orientation:portrait) and (max-width:639.98px){.full #rotate{display:flex}.full .gl-bar,.full #stage{display:none}}
 #rotate{align-items:center;color:var(--soft);flex:1;flex-direction:column;font-size:.875rem;justify-content:center}#rotate svg{height:2rem;margin-bottom:.625rem;width:2rem}#rotate p{color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:-.025em;line-height:1.5rem}#rotate button{border:1px solid var(--rule);border-radius:.5rem;color:#374151;font-weight:500;line-height:1;margin-top:1rem;padding:.625rem 1rem;position:relative;transition:color .15s}#rotate button:hover{color:#1a73ff}.dark #rotate button{border-color:var(--edge);color:#d4d4d4}
@@ -267,7 +267,7 @@
 {
 const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5, WEEK = 7 * DAY;
 const settings = { asset: 'btc', mode: 'growth', range: '10', dxy: 'on', cycles: 'on', win: '20', scale: 'log', show: 'price' };
-let rows, sources, times, price, gain, growth, normal, corr, level, ahead, view, place = {}, at = -1;
+let rows, sources, updated, times, price, gain, growth, normal, corr, level, ahead, view, place = {}, at = -1;
 // Set when the chart is dragged, zoomed or stretched: the dates on show, and the left and right scales. Without them everything fits by itself
 let span = null, stretch = {}, onward = {}, lastYear;
 const date = (t, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(t).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }).replace('Sept', 'Sep');
@@ -421,12 +421,12 @@ function picture(size) {
     ctx.fillStyle = colour('var(--page)'); ctx.fillRect(0, 0, w, h);
     const write = (text, x, y, f, c) => { ctx.font = f; ctx.fillStyle = c; ctx.fillText(text, x, y); return x + ctx.measureText(text).width; };
 
-    // Title, the same figures as the page, and the week. On the upright picture the figures go under the title
-    const i = rows.length - 1, above = growth[i] >= normal[i], base = head / 2 + 8.75, line = stacked ? head / 2 + .25 : base, figure = stacked ? 14 : 18, week = 'Week of ' + date(times[i]);
+    // Title, the same figures as the page, and today's date, or the day of the last update if the daily updates have stopped. On the upright picture the figures go under the title
+    const i = rows.length - 1, above = growth[i] >= normal[i], base = head / 2 + 8.75, line = stacked ? head / 2 + .25 : base, figure = stacked ? 14 : 18, now = new Date(), today = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()), day = date(today - updated > 2 * DAY ? updated : today);
     if ('letterSpacing' in ctx) ctx.letterSpacing = '-.6px';
     let x = write('Global Liquidity Index', pad, line, font(24, 700), ink), y = base;
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.font = font(figure, 500); write(week, w - pad - ctx.measureText(week).width, line, ctx.font, soft);
+    ctx.font = font(figure, 500); write(day, w - pad - ctx.measureText(day).width, line, ctx.font, soft);
     if (stacked) { x = pad; y = head / 2 + 18.5; } else x += 32;
     const [way, size30, over] = month();
     x = write(way, x, y, font(figure, 500), soft) + figure * .35; x = write(size30, x, y, font(stacked ? 16 : 18, 500), ink) + figure * .35; x = write(over, x, y, font(figure, 500), soft) + 14;
@@ -474,7 +474,7 @@ async function copy(size) {
 
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i], [way, size, over] = month();
-    $('now').innerHTML = `<span>${way} <b>${size}</b> ${over}</span><span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span><span class="gl-week">Week of </span>${date(times[i])}</span>`;
+    $('now').innerHTML = `<span>${way} <b>${size}</b> ${over}</span><span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span>`;
     for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id] && !(id === 'range' && span));
     $('autoBtn').setAttribute('aria-pressed', !span && !stretch.L && !stretch.R);
     $('range').querySelector('[value="20"]').hidden = coin(); // Bitcoin has not had a price for that long
@@ -642,7 +642,7 @@ async function load() {
     $('message')?.remove();
     try {
         const r = await fetch('/global-liquidity.json?t=' + Date.now()); if (!r.ok) throw new Error(r.status);
-        const d = await r.json(); rows = d.rows; sources = d.sources; times = rows.map(r => Date.parse(r[0] + 'T00:00:00Z'));
+        const d = await r.json(); rows = d.rows; sources = d.sources; updated = Date.parse(d.updated); times = rows.map(r => Date.parse(r[0] + 'T00:00:00Z'));
         status(); update(); $('autoBtn').hidden = false; new ResizeObserver(() => { if (view && chart.clientWidth) { leave(); draw(); } }).observe(chart);
     } catch (error) {
         console.error('Error loading the data:', error); rows = null;
