@@ -274,8 +274,6 @@ function ticks(lo, hi, n) { const s = (hi - lo) / n, p = 10 ** Math.floor(Math.l
 
 function draw() { const svg = $('chart'); if (svg.clientWidth) render(svg, svg.clientWidth, svg.clientHeight, parseFloat(getComputedStyle(document.documentElement).fontSize) / 16); }
 
-const pen = document.createElement('canvas').getContext('2d'), wide = (text, size) => { pen.font = font(size, 600); return pen.measureText(text).width; };
-
 // The price and liquidity share one chart: liquidity in black with its scale on the left, the price in blue with its scale on the right.
 // Also draws the copied picture, which has narrower price tags
 function render(svg, w, h, rem, picture) {
@@ -303,7 +301,7 @@ function render(svg, w, h, rem, picture) {
     const at = lhs => lhs ? `x="${left - 6 * rem}" text-anchor="end"` : `x="${label}"`;
     const grid = (Y, list, show, now, lhs, bare) => list.map(v => (bare ? '' : `<line x1="${left}" x2="${w - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`) + (now != null && Math.abs(Y(v) - Y(now)) < (picture ? 13 : 16) * rem ? '' : `<text ${at(lhs)} y="${Y(v) + 4 * rem}">${show(v)}</text>`)).join('');
     const tag = (y, text, colour, ink, lhs) => (picture ? `<rect x="${lhs ? left - 10 - picture(text) : w - right + 2}" y="${y - 7}" width="${picture(text) + 8}" height="14" rx="3" fill="${colour}"/>` : `<rect x="${lhs ? 0 : w - right + 3 * rem}" y="${y - 9 * rem}" width="${(lhs ? left - 2 * rem : right - 4 * rem)}" height="${18 * rem}" rx="${3 * rem}" fill="${colour}"/>`) + `<text class="tag${ink ? ' tag-ink' : ''}" ${at(lhs)} y="${y + 4 * rem}">${text}</text>`;
-    const name = (y, text, x = 0, colour = 'var(--ink)') => `<text class="name" x="${x}" y="${y - 7 * rem}" style="fill:${colour}">${text}</text>`;
+    const name = (y, text, rhs) => `<text class="name" ${rhs ? `x="${picture ? w - 12 : w}" text-anchor="end"` : 'x="0"'} y="${y - 7 * rem}" style="fill:var(--${rhs ? 'price' : 'ink'})">${text}</text>`;
     const last = a => a[to], grows = settings.mode === 'growth';
     let out = '';
 
@@ -317,9 +315,7 @@ function render(svg, w, h, rem, picture) {
     // Liquidity
     const v = grows ? [...seen(growth), ...seen(normal), ...(ahead || []).flat(), 0] : [...seen(level), ...(ahead || []).flat()], lo = Math.min(...v), hi = Math.max(...v), q = (hi - lo) * .05, Yg = scale(lo - q, hi + q, b0, b1);
     const main = grows ? growth : level, list = ticks(lo - q, hi + q, 5);
-    const asset = coin() ? 'Bitcoin' : 'NASDAQ', x1 = wide(asset, 12 * rem) + 12 * rem, fits = (...text) => text.reduce((s, x) => s + wide(x, 12 * rem), x1) <= w;
-    let title = grows ? 'Liquidity growth, year on year' : 'Liquidity, trillions of US dollars'; if (!grows && settings.dxy === 'on' && fits(title, ', adjusted for the dollar')) title += ', adjusted for the dollar';
-    out += name(b0, asset, 0, 'var(--price)') + name(b0, title, x1) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
+    out += name(b0, grows ? 'Liquidity growth' : 'Liquidity, US$ trillions') + name(b0, coin() ? 'Bitcoin' : 'NASDAQ', true) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
     if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
     if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/><path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
