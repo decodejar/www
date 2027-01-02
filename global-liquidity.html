@@ -319,7 +319,7 @@ function render(svg, w, h, rem, picture) {
     // Liquidity
     const v = grows ? [...seen(growth), ...seen(normal), ...(ahead || []).flat(), 0] : [...seen(level), ...(ahead || []).flat()], lo = Math.min(...v), hi = Math.max(...v), q = (hi - lo) * .05, Yg = scale(lo - q, hi + q, b0, b1);
     const main = grows ? growth : level, list = ticks(lo - q, hi + q, 5);
-    out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$tn'} (${document.documentElement.classList.contains('dark') ? 'white' : 'black'}) vs ${coin() ? 'Bitcoin' : 'NASDAQ'} (blue)`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
+    out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} vs <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}</tspan>`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
     if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
     if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/><path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
@@ -375,7 +375,8 @@ function picture(size) {
     ctx.translate(pad, head + 2);
     for (const e of svg.children) {
         const a = name => e.getAttribute(name), v = name => +a(name); if (a('visibility') === 'hidden') continue;
-        if (e.tagName === 'text') { const named = a('class') === 'name', tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (named || e.textContent === '' ? 0 : .4), named ? font(12, 600) : font(10), named ? ink : tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
+        if (a('class') === 'name') { let at = v('x'); ctx.textAlign = 'left'; for (const part of e.childNodes) at = write(part.textContent, at, v('y'), font(12, 600), part.style ? colour(part.style.fill) : ink); continue; }
+        if (e.tagName === 'text') { const tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (e.textContent === '' ? 0 : .4), font(10), tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
         const p = new Path2D(e.tagName === 'path' ? a('d') : undefined);
         if (e.tagName === 'line') { p.moveTo(v('x1'), v('y1')); p.lineTo(v('x2'), v('y2')); }
         if (e.tagName === 'rect') p.roundRect ? p.roundRect(v('x'), v('y'), v('width'), v('height'), v('rx')) : p.rect(v('x'), v('y'), v('width'), v('height'));
@@ -446,7 +447,6 @@ async function load() {
         const r = await fetch('/global-liquidity.json?t=' + Date.now()); if (!r.ok) throw new Error(r.status);
         const d = await r.json(); rows = d.rows; sources = d.sources; times = rows.map(r => Date.parse(r[0] + 'T00:00:00Z'));
         status(); update(); new ResizeObserver(() => { if (view && chart.clientWidth) { leave(); draw(); } }).observe(chart);
-        new MutationObserver(() => { if (view) { leave(); draw(); } }).observe(document.documentElement, { attributeFilter: ['class'] }); // the heading names the line's colour
     } catch (error) {
         console.error('Error loading the data:', error); rows = null;
         $('stage').insertAdjacentHTML('beforeend', '<div id="message" role="alert"><p>The data did not load</p><button type="button">Try again</button></div>');
