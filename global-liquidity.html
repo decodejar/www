@@ -215,7 +215,7 @@
                 <div><h3>Growth</h3><p>The change over a year. Green is faster than the average of the last 200 weeks, and red is slower.</p></div>
                 <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). Positive is the share of the weeks on the chart when it was above zero. It does not show that one caused the other.</p></div>
                 <div><h3>Dollar strength</h3><p>The US part is scaled by the dollar index (DXY), because a stronger dollar tightens conditions elsewhere.</p></div>
-                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. The dashed line adds the average change that followed to the latest figure, and the shading runs from the lowest to the highest. There have only been a few peaks, so it shows what happened before, not what will happen.</p></div>
+                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. Each thin line adds the change that followed one of them to the latest figure, and the dashed line is their average. The dotted lines show that average if this cycle is running three months earlier or later than they did. There have only been a few peaks, so it shows what happened before, not what will happen.</p></div>
                 <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures.</p></div>
             </div>
         </section>
@@ -281,12 +281,13 @@ function project() {
     const n = rows.length, mean = (i, k) => { let s = 0, c = 0; for (let j = Math.max(YEAR + 1, i - k); j <= Math.min(n - 1, i + k); j++) { s += growth[j]; c++; } return s / c; };
     const smooth = growth.map((v, i) => v == null ? null : mean(i, 13)), peaks = [];
     for (let i = YEAR + 27; i < n; i++) if (smooth.slice(Math.max(0, i - 78), i + 79).every(v => v == null || v <= smooth[i])) peaks.push(i);
-    const since = n - 1 - peaks.pop(), H = settings.range === '1' ? 26 : 52, past = peaks.filter(p => p + since + H < n);
+    const since = n - 1 - peaks.pop(), H = settings.range === '1' ? 26 : 52, SHIFT = 13, past = peaks.filter(p => p + since + H + SHIFT < n);
     if (settings.cycles === 'off' || past.length < 2) return null;
-    return Array.from({ length: H + 1 }, (_, j) => {
-        const c = past.map(p => growth[n - 1] + mean(p + since + j, 4) - mean(p + since, 4)), show = g => settings.mode === 'growth' ? g : level[n - 1 + j - YEAR] * (1 + g / 100);
-        return [show(Math.min(...c)), show(c.reduce((a, b) => a + b) / c.length), show(Math.max(...c))];
-    });
+    return Object.assign(Array.from({ length: H + 1 }, (_, j) => {
+        // The same again with this cycle three months ahead of the past ones, then three months behind
+        const went = s => past.map(p => growth[n - 1] + mean(p + since + s + j, 4) - mean(p + since + s, 4)), average = a => a.reduce((x, y) => x + y) / a.length, c = went(0), show = g => settings.mode === 'growth' ? g : level[n - 1 + j - YEAR] * (1 + g / 100);
+        return [show(Math.min(...c)), show(average(c)), show(Math.max(...c)), show(average(went(SHIFT))), show(average(went(-SHIFT))), ...c.map(show)];
+    }), { peaks: past });
 }
 
 function ticks(lo, hi, n) { const s = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(s)), k = [1, 2, 5, 10].find(m => m * p >= s) * p, out = []; for (let v = Math.ceil(lo / k) * k; v <= hi + 1e-9; v += k) out.push(+v.toFixed(6)); return out; }
@@ -342,7 +343,7 @@ function render(svg, w, h, rem, picture) {
     const [g0, g1] = fit(lo, hi), YG = scale(g0, g1, b0, b1), Yg = v => YG(G(v)), list = ticks(unG(g0), unG(g1), grows ? 5 : 8);
     out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}${rise ? ' growth' : ''}</tspan>`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(asset), false, true);
     if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
-    if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/><path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
+    if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/>${ahead.peaks.map((_, k) => `<path d="M${p(k + 5).join('L')}" fill="none" stroke="var(--mid)" stroke-width="${.75 * rem}"/>`).join('')}${[3, 4].map(k => `<path d="M${p(k).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${rem}" stroke-dasharray="${1.5 * rem} ${3 * rem}"/>`).join('')}<path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
     out += line(asset, Yp, 'var(--price)', 1.5) + line(main, Yg, 'var(--ink)', 1.5) + tag(Yg(last(main)), latest.length > 6 ? last(main).toFixed(1) + '%' : latest, 'var(--ink)', true, true) + (last(asset) != null ? tag(Yp(last(asset)), short(last(asset)), 'var(--price)') : '');
 
@@ -446,7 +447,7 @@ function point(i) {
     const [line, ...dots] = $('chart').querySelectorAll('.pick'), x = view.X(i), box = $('readout');
     line.setAttribute('x1', x); line.setAttribute('x2', x); line.setAttribute('visibility', 'visible');
     dots.forEach((d, k) => { const y = place[k](i); d.setAttribute('visibility', y == null ? 'hidden' : 'visible'); if (y != null) { d.setAttribute('cx', x); d.setAttribute('cy', y); } });
-    box.innerHTML = (past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Past cycles', show(past[1])], ['Highest', show(past[2])], ['Lowest', show(past[0])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]]).map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
+    box.innerHTML = (past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Average', show(past[1])], ['3 months earlier', show(past[3])], ['3 months later', show(past[4])], ...ahead.peaks.map((p, k) => ['After ' + date(times[p], { month: 'short', year: 'numeric' }), show(past[k + 5])])] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]]).map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
     box.hidden = false; box.style.top = '1.5rem'; box.style.left = Math.max(0, Math.min(view.w - box.offsetWidth, x > view.w / 2 ? x - box.offsetWidth - 14 : x + 14)) + 'px'; // kept on the chart on phones
 }
 function leave() { $('readout').hidden = true; $('chart').querySelectorAll('.pick').forEach(e => e.setAttribute('visibility', 'hidden')); }
