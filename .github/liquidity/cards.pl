@@ -16,7 +16,7 @@ sub liquidity {
   my $pair = sub { my ($main, $asset, @also) = @_; my ($lo, $hi, $a, $z) = (min(@$main), max(@$main), min(@$asset), max(@$asset)); my $top = max($hi, map { @$_ } @also); my $low = min($lo, map { @$_ } @also);
     my $y = sub { $PAD + ($top - $_[0]) / ($top - $low) * ($H - 2 * $PAD) }; my $path = sub { my $v = shift; line(map { [$_ * $W / $#i, $y->($v->[$_])] } 0 .. $#i) };
     ($y, $path->($main), $path->([map { $lo + ($_ - $a) / ($z - $a) * ($hi - $lo) } @$asset]), map { $path->($_) } @also) };
-  my ($y, $growth, $bitcoin, $normal) = $pair->([map { l10($level[$_] / $level[$_ - 52]) } @i], [map { l10($r->[$_][3]) } @i], [map { l10(($level[$_] / $level[$_ - 200]) ** (365.25 / 1400)) } @i]);
+  my ($y, $growth, $bitcoin, $normal) = $pair->([map { l10($level[$_] / $level[$_ - 52]) } @i], [map { l10($r->[$_][3]) } @i], [map { my ($k, $s) = ($_, 0); $s += $level[$_] / $level[$_ - 52] for $k - 199 .. $k; l10($s / 200) } @i]); # the trend is the 200-week moving average of growth
   my (undef, $total, $nasdaq) = $pair->([map { l10($level[$_]) } @i], [map { l10($r->[$_][4]) } @i]);
   ($r->[-1][0], [sprintf('M0 %.0fH%d', $y->(0), $W), $normal, $bitcoin, $growth], [$nasdaq, $total]) }
 

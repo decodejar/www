@@ -87,7 +87,7 @@
 .dark ::-webkit-scrollbar-track{background:#0a0a0a}.dark ::-webkit-scrollbar-thumb{background:#404040}.dark ::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 /* This page: the chart, its controls and the settings panel. Sizes are in rem so that they grow on very wide screens */
 :root{--blue:0 99 255;--price:rgb(var(--blue));--ink:#111827;--soft:#6b7280;--rule:#e5e7eb;--edge:#d1d5db;--page:#fafafa;--up:#0d9488;--down:#dc2626;--mid:#9ca3af;--mark:rgba(15,23,42,.1)}.dark{--blue:26 115 255;--ink:#fafafa;--soft:#a3a3a3;--rule:#262626;--edge:#454545;--page:#0a0a0a;--up:#2dd4bf;--down:#f87171;--mid:#737373;--mark:rgba(255,255,255,.13)}
-/* Laid out like taotensorlaw.com: title and figures on the left, switches then icons on the right, all on one line of text. Below 1000px the switches have their own row. Below 768px the title comes down from the top bar, with the icons beside it */
+/* Laid out like taotensorlaw.com: title and figures on the left, switches then icons on the right, all on one line of text. Below 1100px the switches have their own row, and on phones two: what is added to the chart goes below the rest. Below 768px the title comes down from the top bar, with the icons beside it */
 .gl-name{display:none;font-size:1.48125rem}.gl-name,.gl-bar h1{font-family:"Inter Title",Inter,sans-serif;font-weight:701}
 .gl-bar{align-items:baseline;display:grid;gap:0 .5rem;grid-template-columns:1fr auto;padding:.75rem 0 .5rem;position:relative}.gl-title{display:contents}.gl-bar h1{line-height:1.75rem}.gl-icons{align-self:center;display:flex;gap:.5rem;grid-column:-2;grid-row:1;margin:-.25rem 0}.gl-tools{grid-column:1/-1;justify-self:end;margin-top:.5rem}.gl-bar .gl-now{grid-column:1/-1}.gl-bar #settings{top:2.75rem}.gl-now{color:var(--soft);display:flex;flex-wrap:wrap;font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:500;gap:0 .875rem;line-height:1.25rem;min-height:1.25rem}.gl-now b{color:var(--ink);font-weight:600}
 .gl-tools{display:flex;gap:.875rem}.dot{border-radius:50%;display:inline-block;flex:none;height:.5rem;margin-right:.375rem;width:.5rem}.dot-g{background:#22c55e}.dot-y{background:#eab308}.dot-r{background:#ef4444}
@@ -95,10 +95,10 @@
 .gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:rgb(var(--blue))}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#autoBtn:focus-visible,#chart:focus-visible{box-shadow:0 0 0 2px rgb(var(--blue)/.35);outline:none}
 #range button{padding-left:.5rem;padding-right:.5rem}
 .seg button:disabled{cursor:default;opacity:.45}
-/* Fill is an on and off button, tinted like Bands on taotensorlaw.com, not a choice between two */
-#fill button[aria-pressed=true]{background:rgb(var(--blue)/.12);box-shadow:inset 0 0 0 1px rgb(var(--blue));color:#1557c0}.dark #fill button[aria-pressed=true]{background:rgb(var(--blue)/.25);color:#a8cbff}
+/* What can be added to the chart. Each goes on and off, tinted like Bands on taotensorlaw.com. BTC and NDQ share a scale, so one replaces the other */
+#layers{gap:.125rem}#layers [value=btc]{margin-left:.375rem}#layers button[aria-pressed=true]{background:rgb(var(--blue)/.12);box-shadow:inset 0 0 0 1px rgb(var(--blue));color:#1557c0}.dark #layers button[aria-pressed=true]{background:rgb(var(--blue)/.25);color:#a8cbff}
 #settings{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1);color:var(--soft);font-size:.75rem;font-weight:500;max-height:calc(100svh - 10rem);overflow-y:auto;padding:.375rem .875rem .5rem;position:absolute;right:0;width:min(18rem,100%);z-index:30}.dark #settings{background:rgb(23 23 23 / .94)}
-.set{align-items:center;display:flex;height:2.125rem;justify-content:space-between}.set .seg{background:#fff;border-color:#e5e7eb;gap:1px}.dark .set .seg{background:#171717;border-color:#2e2e2e}.set .seg button{font-size:.75rem;height:1.375rem;padding:0 .4375rem}.set .seg button[aria-pressed=true]{background:rgb(var(--blue)/.12);box-shadow:inset 0 0 0 1px rgb(var(--blue));color:#1557c0}.dark .set .seg button[aria-pressed=true]{background:rgb(var(--blue)/.25);color:#a8cbff}.set .seg button:focus-visible{box-shadow:0 0 0 2px rgb(var(--blue)/.35)}#dxy button,#scale button,#cycles button{padding:0;width:2.75rem}#theme button,#win button{align-items:center;display:inline-flex;justify-content:center;padding:0;width:2rem}
+.set{align-items:center;display:flex;height:2.125rem;justify-content:space-between}.set .seg{background:#fff;border-color:#e5e7eb;gap:1px}.dark .set .seg{background:#171717;border-color:#2e2e2e}.set .seg button{font-size:.75rem;height:1.375rem;padding:0 .4375rem}.set .seg button[aria-pressed=true]{background:rgb(var(--blue)/.12);box-shadow:inset 0 0 0 1px rgb(var(--blue));color:#1557c0}.dark .set .seg button[aria-pressed=true]{background:rgb(var(--blue)/.25);color:#a8cbff}.set .seg button:focus-visible{box-shadow:0 0 0 2px rgb(var(--blue)/.35)}#dxy button,#scale button{padding:0;width:2.75rem}#theme button,#win button{align-items:center;display:inline-flex;justify-content:center;padding:0;width:2rem}
 #feeds[hidden]{display:none}#feeds .gl-text{display:block}.gl-feeds{align-items:start;display:grid;font-size:.875rem;gap:2rem 3rem}.gl-feeds table{font-variant-numeric:tabular-nums;width:100%}.gl-feeds th{color:var(--soft);font-weight:400;padding:.25rem 0;text-align:left}.gl-feeds thead th{color:var(--ink);font-weight:700}.gl-feeds td{color:var(--ink);padding:.25rem 0;white-space:nowrap}.gl-feeds :is(th,td)+:is(th,td){padding-left:.5rem}
 @media (min-width:768px){.gl-feeds{grid-template-columns:1.6fr 1fr}}
 @media (max-width:374.98px){.gl-feeds{font-size:.75rem}.gl-feeds td{white-space:normal}}
@@ -109,11 +109,11 @@
 #message{align-items:center;color:var(--soft);display:flex;flex-direction:column;font-size:.875rem;font-weight:500;gap:.75rem;inset:0;justify-content:center;position:absolute}#message button{background:rgb(var(--blue));border-radius:.5rem;color:#fff;padding:.5rem 1rem}
 .gl-row{border-top:1px solid var(--edge);display:grid;gap:1rem;margin:3rem auto 0;max-width:68rem;padding:3rem 0 0}.dark .gl-row{border-color:#2e2e2e}.gl-text{display:grid;gap:1.5rem 3rem}.gl-text h3{color:var(--ink);font-weight:700}.gl-text p{color:var(--soft);font-size:.875rem;line-height:1.625;margin-top:.25rem}.gl-text a{color:var(--ink);text-decoration:underline}
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
-@media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:auto}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}.gl-tools #range{flex-basis:100%}.gl-tools #fill{flex:none}.gl-tools #fill button{padding-left:.5rem;padding-right:.5rem}}@media (max-width:339.98px){.gl-tools{gap:.5rem .25rem}.gl-tools #mode button,.gl-tools #asset button{padding-left:.125rem;padding-right:.125rem}.gl-tools #fill button{padding-left:.375rem;padding-right:.375rem}}@media (min-width:640px) and (max-width:767.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}}
+@media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools #layers{flex-basis:100%;order:1}}@media (max-width:767.98px){.gl-tools{flex-wrap:wrap;gap:.5rem .375rem;justify-self:stretch}.gl-tools .seg{flex:auto}.gl-tools .seg button,#range button{flex:auto;padding-left:.25rem;padding-right:.25rem}}@media (max-width:339.98px){#range button{padding-left:.125rem;padding-right:.125rem}}@media (min-width:768px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}}
 @media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1;margin-right:auto}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
-@media (min-width:1000px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}}
-@media (min-width:1000px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
-@media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}#autoBtn::before{content:"";inset:-13px -4px;position:absolute}#moreBtn::before,#topBtn::before{content:"";inset:-6px 0;position:absolute}.set{height:2.875rem}.set .seg button{height:2.25rem;padding:0 .625rem}#dxy button,#scale button,#cycles button{padding:0;width:3.25rem}#theme button,#win button{padding:0;width:2.75rem}#theme svg{height:1rem;width:1rem}.gl-text a{padding:.75rem 0}}
+@media (min-width:1100px) and (max-width:1399.98px){#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}}
+@media (min-width:1100px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
+@media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}#autoBtn::before{content:"";inset:-13px -4px;position:absolute}#moreBtn::before,#topBtn::before{content:"";inset:-6px 0;position:absolute}.set{height:2.875rem}.set .seg button{height:2.25rem;padding:0 .625rem}#dxy button,#scale button{padding:0;width:3.25rem}#theme button,#win button{padding:0;width:2.75rem}#theme svg{height:1rem;width:1rem}.gl-text a{padding:.75rem 0}}
 /* The button at the foot of the chart, which moves the page down to the text */
 #moreBtn,#topBtn{align-items:center;background:#fff;border:1px solid var(--edge);border-radius:.5rem;color:var(--ink);display:flex;font-size:.875rem;font-weight:500;gap:.375rem;height:2rem;line-height:1;padding:0 .625rem 0 .75rem;position:relative;transition:border-color .15s}#moreBtn{align-self:flex-start;margin:.875rem 0 .5rem}#topBtn{margin-top:3rem}#moreBtn svg,#topBtn svg{height:1rem;width:1rem}#moreBtn:hover,#topBtn:hover{border-color:var(--mid)}#moreBtn:focus-visible,#topBtn:focus-visible{box-shadow:0 0 0 2px rgb(var(--blue)/.35);outline:none}.dark #moreBtn,.dark #topBtn{background:#171717}.gl-top{margin:0 auto;max-width:68rem}.full #moreBtn{display:none}.gl-row{scroll-margin-top:4rem}
 /* The page is held at the chart. The space for the scrollbar is kept, so that nothing moves when it is let go */
@@ -127,9 +127,9 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
 .side{padding:0 .75rem .25rem}.side .gl-bar{align-items:center;display:flex;gap:.5rem;padding:.25rem 0}.side .gl-title{display:block;margin-right:auto}.side .gl-bar h1{font-size:1rem;line-height:1.25rem;white-space:nowrap}.side .gl-logo{height:1.25rem;margin-right:.375rem;vertical-align:-.3125rem;width:1.25rem}.side .gl-bar .gl-now{column-gap:.5rem;flex-wrap:nowrap;font-size:.6875rem;line-height:.875rem;min-height:0;white-space:nowrap}.side .gl-now>:first-child{display:none}
 .side .gl-tools{flex-wrap:nowrap;gap:.375rem;margin:0}.side .gl-tools .seg,.side #range{flex:none}.side .gl-tools .seg button,.side #range button{font-size:.6875rem;padding:.375rem}.side .gl-icons{align-self:center;gap:0;margin:0}.side .gl-bar #settings{max-height:calc(100svh - 4rem);top:calc(100% - .25rem)}
 @media (max-width:359.98px){.gl-bar h1{font-size:1.125rem}.gl-icons{gap:.25rem}}
-@media (max-width:811.98px){.side .gl-bar{flex-wrap:wrap;gap:.25rem .5rem}.side .gl-tools{flex:1 0 100%;order:1}.side .gl-tools .seg,.side .gl-tools #range{flex:auto}.side .gl-tools .seg button{flex:auto}}
+@media (max-width:899.98px){.side .gl-bar{flex-wrap:wrap;gap:.25rem .5rem}.side .gl-tools{flex:1 0 100%;order:1}.side .gl-tools .seg,.side .gl-tools #range{flex:auto}.side .gl-tools .seg button{flex:auto}}
 @media (min-width:1440px){.full .gl-title{align-items:baseline;display:flex;flex-wrap:wrap;gap:0 1.5rem}.full .gl-bar h1,.full .gl-bar .gl-now{white-space:nowrap}}
-@media (min-width:1440px) and (max-width:1759.98px){.named .gl-bar h1{font-size:1.375rem}.full .gl-title{column-gap:1rem}.full .gl-tools{gap:.5rem}.full .gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}.full #range button{padding-left:.375rem;padding-right:.375rem}.full .gl-bar .gl-now{column-gap:.625rem}}
+@media (min-width:1440px) and (max-width:1839.98px){.named .gl-bar h1{font-size:1.375rem}.full .gl-title{column-gap:1rem}.full .gl-tools{gap:.5rem}.full .gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}.full #range button{padding-left:.375rem;padding-right:.375rem}.full .gl-bar .gl-now{column-gap:.625rem}}
 @media (orientation:portrait) and (max-width:639.98px){.full #rotate{display:flex}.full .gl-bar,.full #stage{display:none}}
 #rotate{align-items:center;color:var(--soft);flex:1;flex-direction:column;font-size:.875rem;justify-content:center}#rotate svg{height:2rem;margin-bottom:.625rem;width:2rem}#rotate p{color:var(--ink);font-size:1rem;font-weight:700;letter-spacing:-.025em;line-height:1.5rem}#rotate button{border:1px solid var(--rule);border-radius:.5rem;color:#374151;font-weight:500;line-height:1;margin-top:1rem;padding:.625rem 1rem;position:relative;transition:color .15s}#rotate button:hover{color:rgb(var(--blue))}.dark #rotate button{border-color:var(--edge);color:#d4d4d4}
 /* From the homepage's footer */
@@ -189,8 +189,7 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
             </div>
             <div class="gl-tools">
                 <div id="mode" class="seg" role="group" aria-label="Show"><button type="button" value="growth">Growth</button><button type="button" value="total">Total</button></div>
-                <div id="fill" class="seg"><button type="button" title="Green and red on the charts">Fill</button></div>
-                <div id="asset" class="seg" role="group" aria-label="Compare with"><button type="button" value="btc">Bitcoin</button><button type="button" value="nasdaq">NASDAQ</button></div>
+                <div id="layers" class="seg" role="group" aria-label="Also show"><button type="button" value="trend" title="200-week moving average of growth">Trend</button><button type="button" value="fill" title="Green and red on the charts">Fill</button><button type="button" value="cycles" title="What growth did next in past cycles">Projection</button><button type="button" value="btc" title="Bitcoin">BTC</button><button type="button" value="nasdaq" title="NASDAQ Composite">NDQ</button></div>
                 <div id="range" class="seg" role="group" aria-label="Period"><button type="button" value="1">1Y</button><button type="button" value="3">3Y</button><button type="button" value="5">5Y</button><button type="button" value="10">10Y</button><button type="button" value="20">20Y</button><button type="button" value="all">All</button></div>
             </div>
             <div class="gl-icons">
@@ -221,9 +220,6 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
                 <div class="set"><span>Scale</span>
                     <div id="scale" class="seg" role="group" aria-label="Chart scale"><button type="button" value="log">Log</button><button type="button" value="linear">Linear</button></div>
                 </div>
-                <div class="set"><span>Past cycles projection</span>
-                    <div id="cycles" class="seg" role="group" aria-label="Show how growth went on from this point in past cycles"><button type="button" value="on">On</button><button type="button" value="off">Off</button></div>
-                </div>
                 <div class="set"><span>Correlation weeks</span>
                     <div id="win" class="seg" role="group" aria-label="Weeks compared in the correlation"><button type="button" value="10">10</button><button type="button" value="20">20</button><button type="button" value="50">50</button></div>
                 </div>
@@ -238,7 +234,7 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">How to read it</h2>
             <div class="gl-text">
                 <div><h3>Two scales</h3><p>Liquidity uses the left scale, and Bitcoin or the NASDAQ the right. Compare when the lines turn, not how high they are.</p></div>
-                <div><h3>Growth</h3><p>The change over a year. The solid grey line is the trend rate, the average yearly growth over the last 200 weeks. Green is faster than trend, and red is slower.</p></div>
+                <div><h3>Growth</h3><p>The change over a year. The solid grey line is the trend, the 200-week moving average of growth. Fill shows growth above trend in green and below it in red.</p></div>
                 <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). It does not show that one caused the other.</p></div>
                 <div><h3>Past cycles projection</h3><p>Where growth went next, on average, from this point after past peaks. The dotted lines are three months earlier and later. Tested on past dates, it did no better than assuming no change.</p></div>
             </div>
@@ -278,7 +274,7 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
     <script>
 {
 const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5, WEEK = 7 * DAY;
-const settings = { asset: 'btc', versus: 'on', mode: 'growth', range: '10', dxy: 'on', fill: 'on', cycles: 'on', win: '20', scale: 'log', show: 'price' };
+const settings = { asset: 'btc', versus: 'on', mode: 'growth', range: '10', dxy: 'on', fill: 'off', cycles: 'on', trend: 'on', win: '20', scale: 'log', show: 'price' };
 let rows, sources, updated, times, price, gain, growth, normal, corr, level, ahead, view, place = {}, at = -1;
 // Set when the chart is dragged, zoomed or stretched: the dates on show, and the left and right scales. Without them everything fits by itself
 let span = null, stretch = {}, onward = {}, lastYear;
@@ -287,14 +283,14 @@ const percent = v => v == null ? 'n/a' : v.toFixed(2) + '%', two = v => v == nul
 const names = { btc: 'Bitcoin', nasdaq: 'NASDAQ Composite' }, coin = () => settings.asset === 'btc', alone = () => settings.versus === 'off'; // alone is liquidity by itself, without the price or the correlation
 const money = v => v == null ? 'n/a' : (coin() ? '$' : '') + (v >= 100 ? Math.round(v).toLocaleString('en-GB') : v.toFixed(2));
 
-// The same rules as the TradingView indicator: a year is 52 weekly bars, and normal growth is a 200-week compound rate
+// Growth follows the TradingView indicator: a year is 52 weekly bars. The trend (normal) is the 200-week moving average of growth, or of what there is once it reaches three years
 function calculate() {
     onward = {};
     price = rows.map(r => r[coin() ? 3 : 4]);
     gain = price.map((v, i) => v && price[i - YEAR] ? 100 * (v / price[i - YEAR] - 1) : null);
     level = rows.map(r => settings.dxy === 'on' ? r[2] : r[1]);
     growth = level.map((v, i) => i >= YEAR + 1 ? 100 * (v / level[i - YEAR] - 1) : null);
-    normal = level.map((v, i) => { const w = i >= 200 ? 200 : i * 7 >= 1095.75 ? i : 0; return w ? 100 * ((v / level[i - w]) ** (365.25 / (w * 7)) - 1) : null; });
+    normal = growth.map((_, i) => { const past = growth.slice(Math.max(0, i - 199), i + 1).filter(v => v != null); return past.length < 3 * YEAR ? null : past.reduce((a, b) => a + b) / past.length; });
     const x = price.map((v, i) => v && price[i - YEAR] ? Math.log(v / price[i - YEAR]) : null), y = growth.map(v => v == null ? null : Math.log(1 + v / 100)), w = +settings.win;
     corr = times.map((_, i) => {
         const s = []; for (let j = Math.max(0, i - w); j <= i; j++) if (x[j] != null && y[j] != null) s.push(j);
@@ -368,14 +364,14 @@ function render(svg, w, h, rem, picture) {
     const grid = (Y, list, show, now, lhs, bare) => list.map(v => (bare ? '' : `<line x1="${left}" x2="${w - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`) + (now != null && Math.abs(Y(v) - Y(now)) < (picture ? 13 : 16) * rem || lhs && Y(v) < top + 6 * rem ? '' : `<text ${at(lhs)} y="${Y(v) + 4 * rem}">${show(v)}</text>`)).join('');
     const tag = (y, text, colour, ink, lhs) => (picture ? `<rect x="${lhs ? left - 10 - picture(text) : w - right + 2}" y="${y - 7}" width="${picture(text) + 8}" height="14" rx="3" fill="${colour}"/>` : `<rect x="${lhs ? 0 : w - right + 3 * rem}" y="${y - 9 * rem}" width="${(lhs ? left - 2 * rem : right - 4 * rem)}" height="${18 * rem}" rx="${3 * rem}" fill="${colour}"/>`) + `<text class="tag${ink ? ' tag-ink' : ''}" ${at(lhs)} y="${y + 4 * rem}">${text}</text>`;
     const name = (y, text) => `<text class="name" x="0" y="${y - 7 * rem}">${text}</text>`;
-    const last = a => a[z], grows = settings.mode === 'growth';
+    const last = a => a[z], grows = settings.mode === 'growth', shaded = settings.fill === 'on' && settings.trend === 'on';
     let out = '', clip = ' clip-path="url(#mainClip)"';
 
     // Both share the top chart, and the two lines fill the same height. What else has to fit, such as the projection, gets extra room above or below them, the same for both
     const b0 = top, b1 = top + room * (solo ? 1 : .78), c1 = h - bottom, c0 = solo ? c1 : b1 + gap, inside = y => y >= b0 - 1 && y <= b1 + 1, main = grows ? growth : level, rise = settings.show === 'growth', asset = rise ? gain : price, log = settings.scale === 'log';
     // Each scale and its reverse. On a log scale growth is drawn as this year over last, so it can go below zero
     const ways = change => !log ? [v => v, v => v] : change ? [v => Math.log10(1 + v / 100), v => 100 * (10 ** v - 1)] : [Math.log10, v => 10 ** v], [G, unG] = ways(grows), [P, unP] = ways(rise);
-    const mine = seen(main).map(G), lo = Math.min(...mine), hi = Math.max(...mine), also = [...(grows ? [...seen(normal), 0] : []), ...(ahead || []).slice(0, Math.max(0, view.last - z + 1)).flat()].map(G);
+    const mine = seen(main).map(G), lo = Math.min(...mine), hi = Math.max(...mine), also = [...(grows ? [...(settings.trend === 'on' ? seen(normal) : []), 0] : []), ...(ahead || []).slice(0, Math.max(0, view.last - z + 1)).flat()].map(G);
     const over = .05 + Math.max(0, ...also.map(v => (v - hi) / (hi - lo))), under = .05 + Math.max(0, ...also.map(v => (lo - v) / (hi - lo))), fit = (a, z) => [a - under * (z - a), z + over * (z - a)];
 
     // The watermark, behind everything, between the 0% line and the correlation
@@ -397,7 +393,7 @@ function render(svg, w, h, rem, picture) {
     const fitL = fit(lo, hi), [g0, g1] = stretch.L || fitL, YG = scale(g0, g1, b0, b1), Yg = v => YG(G(v)), low = Math.max(grows ? -100 : 0, unG(g0)), list = ticks(low, unG(g1), grows ? 5 : 8);
     Object.assign(view, { b0, b1, c0, fits: { L: fitL, R: fitR } }); const shownAt = (Y, v) => v != null && inside(Y(v)) ? v : null;
     out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'}${solo ? '' : ` <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}${rise ? ' growth' : ''}</tspan>`}`) + grid(Yg, filled(Yg, list, low, unG(g1), shownAt(Yg, last(main))), x => grows ? x + '%' : '$' + x, shownAt(Yg, last(main)), true) + grid(Yp, paid.length && !solo ? filled(Yp, marks, Math.max(rise ? -100 : 0, unP(l0)), unP(l1), shownAt(Yp, last(asset))) : [], short, shownAt(Yp, last(asset)), false, true);
-    if (grows) out += (settings.fill === 'on' ? between(growth, normal, Yg) : '') + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)" stroke-width="${rem}" stroke-dasharray="${2 * rem} ${2 * rem}"${clip}/>` + line(normal, Yg, 'var(--mid)', 1.25);
+    if (grows) out += (shaded ? between(growth, normal, Yg) : '') + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)" stroke-width="${rem}" stroke-dasharray="${2 * rem} ${2 * rem}"${clip}/>` + (settings.trend === 'on' ? line(normal, Yg, 'var(--mid)', 1.25) : '');
     if (ahead) { const p = k => ahead.map((a, j) => XT(times[z] + j * WEEK).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `${[0, 2].map(k => `<path d="M${p(k).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${rem}" stroke-dasharray="${1.5 * rem} ${3 * rem}"${clip}/>`).join('')}<path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"${clip}/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
     out += (solo ? '' : line(asset, Yp, 'var(--price)', 1.5)) + line(main, Yg, 'var(--ink)', 1.5) + (inside(Yg(last(main))) ? tag(Yg(last(main)), latest.length > 6 ? last(main).toFixed(1) + '%' : latest, 'var(--ink)', true, true) : '') + (!solo && shownAt(Yp, last(asset)) != null ? tag(Yp(last(asset)), short(last(asset)), 'var(--price)') : '');
@@ -406,7 +402,7 @@ function render(svg, w, h, rem, picture) {
     clip = ' clip-path="url(#corrClip)"';
     const Yc = scale(-1.05, 1.05, c0, c1), shown = corr.slice(view.from, view.last + 1).filter(v => v != null), small = w < 440 * rem;
     const figure = (title, value) => `<tspan dx="${(small ? 9 : 14) * rem}" style="fill:var(--soft)">${title}</tspan> <tspan>${value}</tspan>`; // The latest (the tag at the side is enough on a narrow phone), and how much of the visible period was above zero
-    if (!solo) out += name(c0, `YoY growth correlation, ${settings.win} wks` + (w < 344 * rem ? '' : figure('Now', two(last(corr)))) + (shown.length ? figure('Positive', Math.round(100 * shown.filter(v => v > 0).length / shown.length) + '%' + (small ? '' : ' of wks')) : '')) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + (settings.fill === 'on' ? between(corr, times.map(() => 0), Yc) : '') + line(corr, Yc, 'var(--mid)', 1.25);
+    if (!solo) out += name(c0, `YoY growth correlation, ${settings.win} wks` + (w < 344 * rem ? '' : figure('Now', two(last(corr)))) + (shown.length ? figure('Positive', Math.round(100 * shown.filter(v => v > 0).length / shown.length) + '%' + (small ? '' : ' of wks')) : '')) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + (shaded ? between(corr, times.map(() => 0), Yc) : '') + line(corr, Yc, 'var(--mid)', 1.25);
     if (!solo && last(corr) != null) out += tag(Yc(last(corr)), two(last(corr)), last(corr) >= 0 ? '#0d9488' : '#dc2626');
 
     // Dates
@@ -490,12 +486,11 @@ async function copy(size) {
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i], [way, size, over] = month();
     $('now').innerHTML = `<span>${way} <b>${size}</b> ${over}</span><span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} trend</span>`;
-    $('fill').firstChild.setAttribute('aria-pressed', settings.fill === 'on');
-    for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id] && !(id === 'range' && span) && !(id === 'asset' && alone()));
-    // With liquidity alone, what has nothing to change is greyed out
-    for (const b of $('asset').children) b.title = b.value === settings.asset && !alone() ? 'Press again to hide' : '';
+    for (const b of $('layers').children) b.setAttribute('aria-pressed', b.value in names ? b.value === settings.asset && !alone() : settings[b.value] === 'on' && !(b.value === 'fill' && settings.trend === 'off'));
+    for (const id of ['mode', 'range', 'dxy', 'win', 'scale', 'show']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id] && !(id === 'range' && span));
+    // What has nothing to change is greyed out. Only growth has a trend line, and Fill goes with it
     for (const id of ['win', 'show']) for (const b of $(id).children) b.disabled = alone();
-    $('fill').firstChild.disabled = alone() && settings.mode === 'total';
+    const [trend, fill] = $('layers').children; trend.disabled = settings.mode === 'total'; fill.disabled = settings.trend === 'off' || alone() && trend.disabled;
     $('chart').setAttribute('aria-label', $('chart').getAttribute('aria-label').replace(/^[^.]+/, alone() ? 'Global liquidity' : 'Price, global liquidity and the correlation between them'));
     $('autoBtn').setAttribute('aria-pressed', !span && !stretch.L && !stretch.R);
     $('range').querySelector('[value="20"]').hidden = coin(); // Bitcoin has not had a price for that long
@@ -519,7 +514,7 @@ function status() {
 // The figures for one week. Past the latest week they are the past cycles projection instead
 function reading(i) {
     const past = i > view.to && ahead[i - view.to], show = v => settings.mode === 'growth' ? percent(v) : '$' + v.toFixed(1) + 'tn';
-    return past ? [['Week of', date(times[view.to] + (i - view.to) * WEEK)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], ...(alone() ? [] : [[coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])]]), ...(settings.show === 'growth' && !alone() ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Trend', percent(normal[i])], ...(alone() ? [] : [['Correlation', two(corr[i])]])];
+    return past ? [['Week of', date(times[view.to] + (i - view.to) * WEEK)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], ...(alone() ? [] : [[coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])]]), ...(settings.show === 'growth' && !alone() ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ...(settings.trend === 'on' ? [['Trend', percent(normal[i])]] : []), ...(alone() ? [] : [['Correlation', two(corr[i])]])];
 }
 // Screen readers treat the chart as a slider through the weeks, and read each week's figures aloud
 function tell(i) { for (const [k, v] of Object.entries({ role: 'slider', 'aria-valuemin': view.from, 'aria-valuemax': view.last, 'aria-valuenow': i, 'aria-valuetext': reading(i).map(r => r.join(' ')).join(', ') })) chart.setAttribute(k, v); }
@@ -628,8 +623,11 @@ chart.addEventListener('keydown', e => {
     point(i);
 });
 $('autoBtn').addEventListener('click', () => { if (rows) refit(); });
-$('fill').firstChild.addEventListener('click', () => { if (rows) { settings.fill = settings.fill === 'on' ? 'off' : 'on'; update(); } });
-for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { if (id === 'asset') settings.versus = b.value === settings.asset && !alone() ? 'off' : 'on'; settings[id] = b.value; if (coin() && settings.range === '20') settings.range = 'all'; if (id === 'range' || id === 'scale') stretch = {}; if (id === 'range') span = null; if (id === 'mode') delete stretch.L; if (id === 'asset' || id === 'show') delete stretch.R; update(); } });
+$('layers').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !rows) return; const v = b.value;
+    if (v in names) { settings.versus = v === settings.asset && !alone() ? 'off' : 'on'; settings.asset = v; delete stretch.R; if (coin() && settings.range === '20') settings.range = 'all'; }
+    else settings[v] = settings[v] === 'on' ? 'off' : 'on';
+    update(); });
+for (const id of ['mode', 'range', 'dxy', 'win', 'scale', 'show']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; if (id === 'range' || id === 'scale') stretch = {}; if (id === 'range') span = null; if (id === 'mode') delete stretch.L; if (id === 'show') delete stretch.R; update(); } });
 // Settings and the camera menu: one open at a time, closed by their button, a tap outside or Escape
 const panels = { settings: 'settingsBtn', shotMenu: 'shotBtn' }, open = id => { for (const p in panels) { $(p).hidden = p !== id; $(panels[p]).setAttribute('aria-expanded', p === id); } };
 for (const p in panels) $(panels[p]).addEventListener('click', () => open($(p).hidden ? p : ''));
