@@ -338,10 +338,11 @@ function picture(size) {
     write(`${Math.abs(growth[i] - normal[i]).toFixed(2)} points ${above ? 'above' : 'below'} normal`, x + 14, y, font(figure, 500), soft);
     ctx.fillStyle = dark ? '#2e2e2e' : '#e5e7eb'; ctx.fillRect(0, head, w, 1); ctx.fillRect(0, h - foot, w, 1);
 
-    // Decode at the foot
+    // Decode and the web address at the foot
     const mid = h - (foot + space) / 2 + .5, logo = document.querySelector('nav img[src="/decode-logo.png"]'), word = document.querySelector(dark ? '.wordmark-dark' : '.wordmark-light'), ready = e => e && e.complete && e.naturalWidth;
     if (ready(logo)) { ctx.save(); ctx.beginPath(); ctx.arc(pad + 16, mid, 16, 0, Math.PI * 2); ctx.clip(); ctx.drawImage(logo, pad, mid - 16, 32, 32); ctx.restore(); }
     if (ready(word)) ctx.drawImage(word, pad + 43, mid - 9, 81, 18);
+    const address = 'decodejar.com/global-liquidity'; ctx.font = font(figure, 500); write(address, w - pad - ctx.measureText(address).width, mid + 8.5, ctx.font, soft); // on the same line as the lettering
 
     // The chart as it is set on the page, drawn again at the picture's size
     const svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), kept = [view, place], width = w - pad - 12, height = h - head - 2 - foot - 6, plot = width - 48;
