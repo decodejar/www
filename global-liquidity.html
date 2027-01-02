@@ -265,7 +265,7 @@ function draw() {
     // Liquidity
     const b0 = a1 + gap, b1 = b0 + room * .47, v = grows ? [...seen(growth), ...seen(normal), 0] : seen(level), lo = Math.min(...v), hi = Math.max(...v), q = (hi - lo) * .05, Yg = scale(lo - q, hi + q, b0, b1);
     const main = grows ? growth : level, list = ticks(lo - q, hi + q, 5);
-    out += name(b0, grows ? 'Liquidity growth, year on year' : 'Liquidity, trillions of US dollars' + (settings.dxy === 'on' ? ', adjusted for the dollar' : '')) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main));
+    out += name(b0, grows ? 'Liquidity growth, year on year' : 'Liquidity, trillions of US dollars' + (settings.dxy === 'on' && w >= 340 * rem ? ', adjusted for the dollar' : '')) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main));
     if (grows) out += between(growth, normal, Yg) + `<line x1="0" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
     out += line(main, Yg, 'var(--ink)', 1.5) + tag(Yg(last(main)), grows ? percent(last(main)) : '$' + last(main).toFixed(1), 'var(--ink)', true);
 
