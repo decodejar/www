@@ -9,7 +9,7 @@ on:
   # Runs at once when the script or this file changes.
   push:
     branches: [main]
-    paths: [".github/liquidity/update.pl", ".github/workflows/update_liquidity.yml"]
+    paths: [".github/liquidity/update.pl", ".github/liquidity/cards.pl", ".github/workflows/update_liquidity.yml"]
 
 # The job may change files in this repository and nothing else.
 permissions:
@@ -32,10 +32,15 @@ jobs:
           BOK_KEY: ${{ secrets.BOK_KEY }}
         run: perl .github/liquidity/update.pl
 
+      - name: Redraw the charts on the homepage
+        # Uses the figures above and the prices on taotensorlaw.com. Any chart that cannot be redrawn stays as it was.
+        if: always()
+        run: perl .github/liquidity/cards.pl
+
       - name: Commit and push what changed
         # Runs even if nothing was published, so the log is kept. Locked to one exact version (v7.3.1).
         if: always()
         uses: stefanzweifel/git-auto-commit-action@ba8f12b1ba51822476f48735ae8e6308bd9f8be6
         with:
           commit_message: "Automated update of liquidity data"
-          file_pattern: "global-liquidity.json .github/liquidity/series .github/liquidity/update.log"
+          file_pattern: "global-liquidity.json model-cards.json .github/liquidity/series .github/liquidity/update.log"

@@ -364,5 +364,14 @@
             </p>
         </div>
     </footer>
+    <!-- The four small charts are redrawn once a day. If this does not load, the ones in the page stay -->
+    <script>
+        fetch('/model-cards.json').then(function (r) { return r.json(); }).then(function (data) {
+            document.querySelectorAll('.model-chart').forEach(function (chart, i) {
+                var paths = chart.querySelectorAll('path'), fresh = data.charts[i];
+                if (fresh.length === paths.length) paths.forEach(function (p, k) { p.setAttribute('d', fresh[k]); });
+            });
+        }).catch(function () {});
+    </script>
 </body>
 </html>
