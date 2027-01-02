@@ -106,7 +106,7 @@
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
 @media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}#stage{flex-basis:30rem}}
 @media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1;margin-right:auto}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
-@media (min-width:1000px) and (max-width:1139.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}.gl-week{display:none}}
+@media (min-width:1000px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}.gl-week{display:none}}
 @media (min-width:1000px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
 @media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}}
 /* From the homepage's footer */
@@ -168,7 +168,7 @@
             <div class="gl-tools">
                 <div id="asset" class="seg" role="group" aria-label="Compare with"><button type="button" value="btc">Bitcoin</button><button type="button" value="nasdaq">NASDAQ</button></div>
                 <div id="mode" class="seg" role="group" aria-label="Show"><button type="button" value="growth">Growth</button><button type="button" value="total">Total</button></div>
-                <div id="range" class="seg" role="group" aria-label="Period"><button type="button" value="1">1Y</button><button type="button" value="3">3Y</button><button type="button" value="5">5Y</button><button type="button" value="10">10Y</button><button type="button" value="all">All</button></div>
+                <div id="range" class="seg" role="group" aria-label="Period"><button type="button" value="1">1Y</button><button type="button" value="3">3Y</button><button type="button" value="5">5Y</button><button type="button" value="10">10Y</button><button type="button" value="20">20Y</button><button type="button" value="all">All</button></div>
             </div>
             <div class="gl-icons">
                 <button id="settingsBtn" type="button" class="gl-icon" title="Settings" aria-label="Settings" aria-expanded="false" aria-controls="settings"><svg fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.75 6h9m4.5 0h3m-3 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0ZM3.75 12h3m4.5 0h9m-9 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0ZM3.75 18h9m4.5 0h3m-3 0a2.25 2.25 0 1 1-4.5 0 2.25 2.25 0 0 1 4.5 0Z"/></svg></button>
@@ -212,10 +212,11 @@
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">How to read it</h2>
             <div class="gl-text">
                 <div><h3>Two scales</h3><p>Liquidity is black (white in dark mode) and uses the left scale. Bitcoin or the NASDAQ is blue and uses the right. Compare when the lines turn, not how high they are. The settings switch both between log and linear, and show Bitcoin or the NASDAQ as a price or as growth over a year.</p></div>
-                <div><h3>Growth</h3><p>The change over a year. Green is faster than the average of the last 200 weeks, and red is slower.</p></div>
+                <div><h3>Growth</h3><p>The change over a year. Green is faster than the average of the last 200 weeks, and red is slower. Rising or falling is the change in the total over 30 days.</p></div>
                 <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). Positive is the share of the weeks on the chart when it was above zero. It does not show that one caused the other.</p></div>
                 <div><h3>Dollar strength</h3><p>The US part is scaled by the dollar index (DXY), because a stronger dollar tightens conditions elsewhere.</p></div>
-                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. Each thin line adds the change that followed one of them to the latest figure, and the dashed line is their average. The dotted lines show that average if this cycle is running three months earlier or later than they did. There have only been a few peaks, so it shows what happened before, not what will happen.</p></div>
+                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. The dashed line adds the average change that followed to the latest figure. The dotted lines show the same if this cycle is running three months earlier or later. There have only been a few peaks since 2011 and they turned out very differently, so it shows what happened before, not what will happen.</p></div>
+                <div><h3>Early years</h3><p>The NASDAQ view goes back to 1995. Some of China's, Hong Kong's and Russia's figures start between then and 2000, and each is joined on so that it does not look like a jump in growth. Before 1999, the eurozone's central bank is its five largest countries combined, at the German mark's exchange rate.</p></div>
                 <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures.</p></div>
             </div>
         </section>
@@ -224,7 +225,7 @@
             <div>
                 <div class="gl-text">
                     <div><h3>Fourteen economies</h3><p>Money supply and central bank balance sheets for the US, China, eurozone, Japan, India, UK, Brazil, Canada, Russia, South Korea, Hong Kong, Taiwan, Australia and Switzerland, in US dollars. The two largest stablecoins are added. The US Treasury's cash balance and reverse repo are subtracted.</p></div>
-                    <div><h3>Sources</h3><p>Federal Reserve Bank of St. Louis (FRED), Bank for International Settlements, European Central Bank, Bank of Japan, Bank of England, Bank of Canada, Bank of Korea (ECOS), People's Bank of China, Reserve Bank of India, Central Bank of Brazil, Bank of Russia, Hong Kong Monetary Authority, Taiwan's central bank, Reserve Bank of Australia, Swiss National Bank, Nasdaq, DefiLlama and Coin Metrics.</p></div>
+                    <div><h3>Sources</h3><p>Federal Reserve Bank of St. Louis (FRED), which also carries the older IMF and OECD figures, Bank for International Settlements, European Central Bank, Bank of Japan, Bank of England, Bank of Canada, Bank of Korea (ECOS), People's Bank of China, Reserve Bank of India, Central Bank of Brazil, Bank of Russia, Hong Kong Monetary Authority, Taiwan's central bank, Reserve Bank of Australia, Swiss National Bank, Nasdaq, DefiLlama and Coin Metrics.</p></div>
                     <div><h3>Calculations</h3><p>Worked out by the author from those sources. India's money supply and Russia's balance sheet are estimates. Money supply is M2 (M3 for Australia), and Hong Kong's includes deposits in other currencies.</p></div>
                     <div><h3>On TradingView</h3><p>The <a href="https://www.tradingview.com/script/1MQTgPMe-DECODE-Global-Liquidity-Index/" target="_blank" rel="noopener noreferrer">free indicator</a> works on any chart. Its readings differ, because it covers ten of these economies with TradingView's own data.</p></div>
                 </div>
@@ -276,18 +277,24 @@ function calculate() {
     });
 }
 
+// The change in the total over the last 30 days. The point 30 days back falls between two weeks, so it is read off the line between them
+function month() {
+    const i = rows.length - 1, v = 100 * (level[i] / (level[i - 4] + (level[i - 5] - level[i - 4]) * 2 / 7) - 1), size = Math.abs(v).toFixed(2);
+    return [+size ? v > 0 ? 'Rising' : 'Falling' : 'Flat', size + '%', 'in 30 days'];
+}
+
 // How growth went on from the same point after each past peak. A peak is the highest smoothed growth for 78 weeks either side
 function project() {
-    const n = rows.length, mean = (i, k) => { let s = 0, c = 0; for (let j = Math.max(YEAR + 1, i - k); j <= Math.min(n - 1, i + k); j++) { s += growth[j]; c++; } return s / c; };
-    const smooth = growth.map((v, i) => v == null ? null : mean(i, 13)), peaks = [];
-    for (let i = YEAR + 27; i < n; i++) if (smooth.slice(Math.max(0, i - 78), i + 79).every(v => v == null || v <= smooth[i])) peaks.push(i);
+    const n = rows.length, first = rows.findIndex(r => r[0] >= '2010-04-12') + YEAR + 1, mean = (i, k) => { let s = 0, c = 0; for (let j = Math.max(first, i - k); j <= Math.min(n - 1, i + k); j++) { s += growth[j]; c++; } return s / c; };
+    const smooth = growth.map((v, i) => i < first ? null : mean(i, 13)), peaks = [];
+    for (let i = first + 26; i < n; i++) if (smooth.slice(Math.max(0, i - 78), i + 79).every(v => v == null || v <= smooth[i])) peaks.push(i);
     const since = n - 1 - peaks.pop(), H = settings.range === '1' ? 26 : 52, SHIFT = 13, past = peaks.filter(p => p + since + H + SHIFT < n);
     if (settings.cycles === 'off' || past.length < 2) return null;
-    return Object.assign(Array.from({ length: H + 1 }, (_, j) => {
+    return Array.from({ length: H + 1 }, (_, j) => {
         // The same again with this cycle three months ahead of the past ones, then three months behind
-        const went = s => past.map(p => growth[n - 1] + mean(p + since + s + j, 4) - mean(p + since + s, 4)), average = a => a.reduce((x, y) => x + y) / a.length, c = went(0), show = g => settings.mode === 'growth' ? g : level[n - 1 + j - YEAR] * (1 + g / 100);
-        return [show(Math.min(...c)), show(average(c)), show(Math.max(...c)), show(average(went(SHIFT))), show(average(went(-SHIFT))), ...c.map(show)];
-    }), { peaks: past });
+        const went = s => past.map(p => growth[n - 1] + mean(p + since + s + j, 4) - mean(p + since + s, 4)), average = s => went(s).reduce((x, y) => x + y) / past.length, show = g => settings.mode === 'growth' ? g : level[n - 1 + j - YEAR] * (1 + g / 100);
+        return [SHIFT, 0, -SHIFT].map(s => show(average(s)));
+    });
 }
 
 function ticks(lo, hi, n) { const s = (hi - lo) / n, p = 10 ** Math.floor(Math.log10(s)), k = [1, 2, 5, 10].find(m => m * p >= s) * p, out = []; for (let v = Math.ceil(lo / k) * k; v <= hi + 1e-9; v += k) out.push(+v.toFixed(6)); return out; }
@@ -298,7 +305,7 @@ function draw() { const svg = $('chart'); if (svg.clientWidth) render(svg, svg.c
 // Also draws the copied picture, which has narrower price tags
 function render(svg, w, h, rem, picture) {
     const n = rows.length, right = (picture ? 48 : 52) * rem, left = (picture ? 44 : 49) * rem, bottom = 22 * rem, gap = 26 * rem, top = (picture ? 30 : 20) * rem, label = w - right + (picture ? 6 : 8) * rem, room = h - bottom - top - gap;
-    const from = settings.range === 'all' ? rows.findIndex(r => r[3] != null) : Math.max(0, n - 1 - Math.round(settings.range * 52.18)), to = n - 1;
+    const from = settings.range === 'all' ? rows.findIndex(r => coin() ? r[3] != null : r[0] >= '1995') : Math.max(0, n - 1 - Math.round(settings.range * 52.18)), to = n - 1;
     ahead = project(); const H = ahead ? ahead.length - 1 : 0, stop = times[to] + H * 7 * DAY, end = H ? stop + .05 * (stop - times[from]) : stop; // A little space after the projection
     const XT = t => left + (t - times[from]) / (end - times[from]) * (w - right - left), X = i => XT(i > to ? times[to] + (i - to) * 7 * DAY : times[i]);
     view = { from, to, last: to + H, w, left, right, X, span: (end - times[from]) / (7 * DAY) };
@@ -343,7 +350,7 @@ function render(svg, w, h, rem, picture) {
     const [g0, g1] = fit(lo, hi), YG = scale(g0, g1, b0, b1), Yg = v => YG(G(v)), list = ticks(unG(g0), unG(g1), grows ? 5 : 8);
     out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}${rise ? ' growth' : ''}</tspan>`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(asset), false, true);
     if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
-    if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/>${ahead.peaks.map((_, k) => `<path d="M${p(k + 5).join('L')}" fill="none" stroke="var(--mid)" stroke-width="${.75 * rem}"/>`).join('')}${[3, 4].map(k => `<path d="M${p(k).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${rem}" stroke-dasharray="${1.5 * rem} ${3 * rem}"/>`).join('')}<path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
+    if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `${[0, 2].map(k => `<path d="M${p(k).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${rem}" stroke-dasharray="${1.5 * rem} ${3 * rem}"/>`).join('')}<path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
     out += line(asset, Yp, 'var(--price)', 1.5) + line(main, Yg, 'var(--ink)', 1.5) + tag(Yg(last(main)), latest.length > 6 ? last(main).toFixed(1) + '%' : latest, 'var(--ink)', true, true) + (last(asset) != null ? tag(Yp(last(asset)), short(last(asset)), 'var(--price)') : '');
 
@@ -380,6 +387,8 @@ function picture(size) {
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
     ctx.font = font(figure, 500); write(week, w - pad - ctx.measureText(week).width, line, ctx.font, soft);
     if (stacked) { x = pad; y = head / 2 + 18.5; } else x += 32;
+    const [way, size30, over] = month();
+    x = write(way, x, y, font(figure, 500), soft) + figure * .35; x = write(size30, x, y, font(stacked ? 16 : 18, 500), ink) + figure * .35; x = write(over, x, y, font(figure, 500), soft) + 14;
     x = write('Growth', x, y, font(figure, 500), soft) + figure * .35;
     x = write(percent(growth[i]), x, y, font(stacked ? 16 : 18, 500), ink) + 14;
     ctx.fillStyle = colour(`var(--${above ? 'up' : 'down'})`); ctx.beginPath(); ctx.arc(x + 4, y - figure * .36, 4, 0, Math.PI * 2); ctx.fill();
@@ -420,9 +429,10 @@ async function copy(size) {
 
 
 function words() {
-    const i = rows.length - 1, gap = growth[i] - normal[i];
-    $('now').innerHTML = `<span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span><span class="gl-week">Week of </span>${date(times[i])}</span>`;
+    const i = rows.length - 1, gap = growth[i] - normal[i], [way, size, over] = month();
+    $('now').innerHTML = `<span>${way} <b>${size}</b> ${over}</span><span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span><span class="gl-week">Week of </span>${date(times[i])}</span>`;
     for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
+    $('range').querySelector('[value="20"]').hidden = coin(); // Bitcoin has not had a price for that long
 }
 
 // Each source's last figure. Green is within its normal schedule, yellow is late and red is over twice as late, or missing
@@ -447,7 +457,7 @@ function point(i) {
     const [line, ...dots] = $('chart').querySelectorAll('.pick'), x = view.X(i), box = $('readout');
     line.setAttribute('x1', x); line.setAttribute('x2', x); line.setAttribute('visibility', 'visible');
     dots.forEach((d, k) => { const y = place[k](i); d.setAttribute('visibility', y == null ? 'hidden' : 'visible'); if (y != null) { d.setAttribute('cx', x); d.setAttribute('cy', y); } });
-    box.innerHTML = (past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Average', show(past[1])], ['3 months earlier', show(past[3])], ['3 months later', show(past[4])], ...ahead.peaks.map((p, k) => ['After ' + date(times[p], { month: 'short', year: 'numeric' }), show(past[k + 5])])] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]]).map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
+    box.innerHTML = (past ? [['Week of', date(times[view.to] + (i - view.to) * 7 * DAY)], ['Average', show(past[1])], ['3 months earlier', show(past[0])], ['3 months later', show(past[2])]] : [['Week of', date(times[i])], [coin() ? 'Bitcoin' : 'NASDAQ', money(price[i])], ...(settings.show === 'growth' ? [[(coin() ? 'Bitcoin' : 'NASDAQ') + ' growth', percent(gain[i])]] : []), ['Liquidity', '$' + level[i].toFixed(1) + 'tn'], ['Growth', percent(growth[i])], ['Normal', percent(normal[i])], ['Correlation', two(corr[i])]]).map(r => `<p><span>${r[0]}</span><b>${r[1]}</b></p>`).join('');
     box.hidden = false; box.style.top = '1.5rem'; box.style.left = Math.max(0, Math.min(view.w - box.offsetWidth, x > view.w / 2 ? x - box.offsetWidth - 14 : x + 14)) + 'px'; // kept on the chart on phones
 }
 function leave() { $('readout').hidden = true; $('chart').querySelectorAll('.pick').forEach(e => e.setAttribute('visibility', 'hidden')); }
@@ -456,7 +466,7 @@ function update() { calculate(); leave(); draw(); words(); }
 const chart = $('chart'), move = e => { if (!view) return; const x = (e.clientX - chart.getBoundingClientRect().left - view.left) / (view.w - view.right - view.left); point(view.from + Math.round(x * view.span)); };
 chart.addEventListener('pointermove', move); chart.addEventListener('pointerdown', move); chart.addEventListener('pointerleave', leave); chart.addEventListener('blur', leave);
 chart.addEventListener('keydown', e => { const s = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (s && view) { e.preventDefault(); point((at < 0 ? view.to : at) + s * (e.shiftKey ? 13 : 1)); } });
-for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; update(); } });
+for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win', 'scale', 'show']) $(id).addEventListener('click', e => { const b = e.target.closest('button'); if (b && rows) { settings[id] = b.value; if (coin() && settings.range === '20') settings.range = 'all'; update(); } });
 // Settings and the camera menu: one open at a time, closed by their button, a tap outside or Escape
 const panels = { settings: 'settingsBtn', shotMenu: 'shotBtn' }, open = id => { for (const p in panels) { $(p).hidden = p !== id; $(panels[p]).setAttribute('aria-expanded', p === id); } };
 for (const p in panels) $(panels[p]).addEventListener('click', () => open($(p).hidden ? p : ''));

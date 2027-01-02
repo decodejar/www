@@ -154,16 +154,21 @@ my %K = map { my $n = $_; $n => [sort { $a <=> $b } keys %{$D{$n}}] } keys %S;
 sub at { my ($n, $t) = @_; my $k = $K{$n}; return undef if !@$k || $t < $k->[0]; my ($a, $b) = (0, $#$k); while ($a < $b) { my $m = int(($a + $b + 1) / 2); $k->[$m] <= $t ? ($a = $m) : ($b = $m - 1) }
   my $v = $D{$n}{$k->[$a]}; # Fill gaps of over 45 days between two readings along a straight line
   $v += ($D{$n}{$k->[$a + 1]} - $v) * ($t - $k->[$a]) / ($k->[$a + 1] - $k->[$a]) if $a < $#$k && $k->[$a + 1] - $k->[$a] > 45; $v }
-my @parts = grep { !/^FX_|^BTC$|^NASDAQ$/ } keys %S; my @rows;
-for (my $t = dn(2010, 3, 22); $t <= $today; $t += 7) {
-  my $e = $t + 6; my ($sum, $us, $bad) = (0, 0, 0);
-  for my $n (@parts) { my (undef, undef, $c, $usd, $zero, $sign) = @{$S{$n}}; my $v = at($n, $t); if (!defined $v) { next if $zero; $bad = 1; last }
-    if ($c ne 'usd') { my $r = at("FX_$c", $e); if (!$r) { $bad = 1; last } $v *= $c =~ /eur|gbp|aud/ ? $r : 1 / $r } $v *= $sign || 1; $sum += $v; $us += $v if $usd }
-  next if $bad; my %f = map { $_ => at("FX_$_", $e) } qw(eur jpy gbp cad sek chf);
+my @parts = grep { !/^FX_|^BTC$|^NASDAQ$/ } keys %S; my (@rows, @week);
+for (my $t = dn(1991, 1, 7); $t <= $today; $t += 7) {
+  my $e = $t + 6; my (%v, $missing);
+  for my $n (@parts) { my (undef, undef, $c, undef, $zero, $sign) = @{$S{$n}}; my $v = at($n, $t); if (!defined $v) { $missing = 1 unless $zero; next }
+    if ($c ne 'usd') { my $r = at("FX_$c", $e); if (!$r) { $missing = 1; next } $v *= $c =~ /eur|gbp|aud/ ? $r : 1 / $r } $v{$n} = $v * ($sign || 1) }
+  my %f = map { $_ => at("FX_$_", $e) } qw(eur jpy gbp cad sek chf);
   my $dxy = 50.14348112 * $f{eur} ** -.576 * $f{jpy} ** .136 * $f{gbp} ** -.119 * $f{cad} ** .091 * $f{sek} ** .042 * $f{chf} ** .036;
   # Closing prices. A new week shows the last close until it has one of its own
   my @p = map { last_day($_) >= $t - 7 ? at($_, $e) : undef } qw(BTC NASDAQ);
-  push @rows, [$t, $sum / 1e12, ($sum + $us * (100 / $dxy - 1)) / 1e12, @p] }
+  push @week, [\%v, 100 / $dxy]; push @rows, [$t, ($missing ? (undef, undef) : sums(\%v, 100 / $dxy, keys %v)), @p] }
+# The total, and the same with the US part adjusted for the dollar
+sub sums { my ($v, $d, @n) = @_; my ($s, $u) = (0, 0); for (@n) { $s += $v->{$_}; $u += $v->{$_} if $S{$_}[3] } ($s / 1e12, ($s + $u * ($d - 1)) / 1e12) }
+# Early weeks, before every source had begun, are worked backwards: each moves as the sources present in both weeks did, so that one starting is not a jump
+for my $i (reverse 0 .. $#rows - 1) { next if defined $rows[$i][1]; my ($p, $q) = @week[$i, $i + 1]; my @both = grep { defined $q->[0]{$_} } keys %{$p->[0]}; my @a = sums(@$p, @both); my @b = sums(@$q, @both);
+  $rows[$i][$_ + 1] = $rows[$i + 1][$_ + 1] * $a[$_] / $b[$_] for 0, 1 }
 
 # --- Final checks before the live file is replaced ---
 my $old = slurp($OUT); my @o = $old =~ /^\["(\d{4}-\d\d-\d\d)",([\d.]+)/mg; my %was = @o; my $why;
