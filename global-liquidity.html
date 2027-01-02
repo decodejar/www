@@ -319,7 +319,7 @@ function render(svg, w, h, rem, picture) {
     // Liquidity
     const v = grows ? [...seen(growth), ...seen(normal), ...(ahead || []).flat(), 0] : [...seen(level), ...(ahead || []).flat()], lo = Math.min(...v), hi = Math.max(...v), q = (hi - lo) * .05, Yg = scale(lo - q, hi + q, b0, b1);
     const main = grows ? growth : level, list = ticks(lo - q, hi + q, 5);
-    out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} vs <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}</tspan>`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
+    out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$ trillions'} <tspan style="fill:var(--soft)">vs</tspan> <tspan style="fill:var(--price)">${coin() ? 'Bitcoin' : 'NASDAQ'}</tspan>`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
     if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
     if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/><path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
