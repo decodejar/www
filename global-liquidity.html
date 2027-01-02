@@ -357,7 +357,7 @@ function render(svg, w, h, rem, picture) {
     // Correlation
     const c0 = b1 + gap, c1 = h - bottom, Yc = scale(-1.05, 1.05, c0, c1), shown = seen(corr), small = w < 440 * rem;
     const figure = (title, value) => `<tspan dx="${(small ? 9 : 14) * rem}" style="fill:var(--soft)">${title}</tspan> <tspan>${value}</tspan>`; // The latest, and how much of the visible period was above zero
-    out += name(c0, (small ? `${settings.win}-week correlation` : `Correlation with ${coin() ? 'Bitcoin' : 'the NASDAQ'}, ${settings.win} weeks`) + figure('Now', two(last(corr))) + (shown.length ? figure('Positive', Math.round(100 * shown.filter(v => v > 0).length / shown.length) + '%' + (small ? '' : ' of weeks')) : '')) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
+    out += name(c0, (small ? `${settings.win}-week correlation` : `Correlation coefficient, ${settings.win} weeks`) + figure('Now', two(last(corr))) + (shown.length ? figure('Positive', Math.round(100 * shown.filter(v => v > 0).length / shown.length) + '%' + (small ? '' : ' of weeks')) : '')) + grid(Yc, [-1, 0, 1], x => x, last(corr)) + between(corr, times.map(() => 0), Yc) + line(corr, Yc, 'var(--mid)', 1.25);
     if (last(corr) != null) out += tag(Yc(last(corr)), two(last(corr)), last(corr) >= 0 ? '#0d9488' : '#dc2626');
 
     // Dates
