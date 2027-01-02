@@ -83,7 +83,7 @@
 :where(.dark) .hover\:text-gray-600:hover{color:#fafafa}:where(.dark) .focus\:bg-white:focus{background-color:#0a0a0a}:where(.dark) .group:hover .group-hover\:bg-gray-900{background-color:#fafafa}:where(.dark) .group:hover .group-hover\:text-white{color:#0a0a0a}
 .dark ::-webkit-scrollbar-track{background:#0a0a0a}.dark ::-webkit-scrollbar-thumb{background:#404040}.dark ::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 /* This page: the chart, its controls and the settings panel. Sizes are in rem so that they grow on very wide screens */
-:root{--ink:#111827;--soft:#6b7280;--rule:#e5e7eb;--edge:#d1d5db;--page:#fafafa;--liq:#1a73ff;--up:#0d9488;--down:#dc2626;--mid:#9ca3af}.dark{--ink:#fafafa;--soft:#a3a3a3;--rule:#262626;--edge:#454545;--page:#0a0a0a;--up:#2dd4bf;--down:#f87171;--mid:#737373}
+:root{--ink:#111827;--soft:#6b7280;--rule:#e5e7eb;--edge:#d1d5db;--page:#fafafa;--up:#0d9488;--down:#dc2626;--mid:#9ca3af}.dark{--ink:#fafafa;--soft:#a3a3a3;--rule:#262626;--edge:#454545;--page:#0a0a0a;--up:#2dd4bf;--down:#f87171;--mid:#737373}
 .gl-bar{align-items:flex-end;display:flex;flex-wrap:wrap;gap:.75rem 1.5rem;justify-content:space-between;padding:1.25rem 0 .75rem;position:relative}.gl-now{color:var(--soft);display:flex;flex-wrap:wrap;font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:500;gap:0 .875rem;line-height:1.25rem;margin-top:.25rem;min-height:1.25rem}.gl-now b{color:var(--ink);font-weight:600}
 .gl-tools{align-items:center;display:flex;gap:.5rem}.dot{border-radius:50%;display:inline-block;flex:none;height:.5rem;margin-right:.375rem;width:.5rem}.dot-g{background:#22c55e}.dot-y{background:#eab308}.dot-r{background:#ef4444}
 .seg{border:1px solid var(--edge);border-radius:.5rem;display:flex;padding:.125rem}.seg button{border-radius:.375rem;color:var(--soft);font-size:.8125rem;font-weight:500;line-height:1;padding:.4375rem .625rem;position:relative;transition:color .15s,background-color .15s}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#1a73ff;color:#fff}.seg svg{height:.875rem;width:.875rem}
@@ -263,7 +263,7 @@ function draw() {
     const main = grows ? growth : level, list = ticks(lo - q, hi + q, 5);
     out += name(b0, grows ? 'Liquidity growth, year on year' : 'Liquidity, trillions of US dollars' + (settings.dxy === 'on' ? ', adjusted for the dollar' : '')) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main));
     if (grows) out += between(growth, normal, Yg) + `<line x1="0" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
-    out += line(main, Yg, 'var(--liq)', 1.75) + tag(Yg(last(main)), grows ? percent(last(main)) : '$' + last(main).toFixed(1), 'var(--liq)');
+    out += line(main, Yg, 'var(--ink)', 1.5) + tag(Yg(last(main)), grows ? percent(last(main)) : '$' + last(main).toFixed(1), 'var(--ink)', true);
 
     // Correlation
     const c0 = b1 + gap, c1 = h - bottom, Yc = scale(-1.05, 1.05, c0, c1);
@@ -276,7 +276,7 @@ function draw() {
     if (times[to] - times[from] < 500 * DAY) for (let m = 0; m < 30; m += w < 500 * rem ? 3 : 2) put(Date.UTC(y0, m, 1), date(Date.UTC(y0, m, 1), { month: 'short', year: '2-digit' }));
     else { const step = Math.ceil((y1 - y0 + 1) / ((w - right) / (48 * rem))); for (let y = y0; y <= y1; y++) if ((y1 - y) % step === 0) put(Date.UTC(y, 0, 1), y); }
     const dot = c => `<circle class="pick" r="${4.5 * rem}" fill="${c}" stroke="var(--page)" stroke-width="${2 * rem}" visibility="hidden"/>`;
-    svg.innerHTML = out + `<line class="pick" y1="${a0}" y2="${c1}" stroke="var(--mid)" stroke-dasharray="3 3" visibility="hidden"/>` + dot('var(--ink)') + dot('var(--liq)') + dot('var(--mid)');
+    svg.innerHTML = out + `<line class="pick" y1="${a0}" y2="${c1}" stroke="var(--mid)" stroke-dasharray="3 3" visibility="hidden"/>` + dot('var(--ink)') + dot('var(--ink)') + dot('var(--mid)');
     place = [i => price[i] == null ? null : Yp(price[i]), i => main[i] == null ? null : Yg(main[i]), i => corr[i] == null ? null : Yc(corr[i])];
 }
 
