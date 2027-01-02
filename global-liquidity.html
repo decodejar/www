@@ -88,7 +88,7 @@
 .gl-bar{align-items:baseline;display:grid;gap:0 .5rem;grid-template-columns:1fr auto;padding:.75rem 0 .5rem;position:relative}.gl-title{display:contents}.gl-bar h1{line-height:1.75rem}.gl-icons{align-self:center;display:flex;gap:.5rem;grid-column:-2;grid-row:1;margin:-.25rem 0}.gl-tools{grid-column:1/-1;justify-self:end;margin-top:.5rem}.gl-bar .gl-now{grid-column:1/-1;margin-top:0}.gl-bar #settings{top:2.75rem}.gl-now{color:var(--soft);display:flex;flex-wrap:wrap;font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:500;gap:0 .875rem;line-height:1.25rem;margin-top:.25rem;min-height:1.25rem}.gl-now b{color:var(--ink);font-weight:600}
 .gl-tools{display:flex;gap:.875rem}.dot{border-radius:50%;display:inline-block;flex:none;height:.5rem;margin-right:.375rem;width:.5rem}.dot-g{background:#22c55e}.dot-y{background:#eab308}.dot-r{background:#ef4444}
 .seg{border:1px solid var(--edge);border-radius:.5rem;display:flex;padding:.125rem}.seg button{border-radius:.375rem;color:var(--soft);font-size:.875rem;font-weight:500;line-height:1;padding:.375rem .75rem;position:relative;transition:color .15s,background-color .15s}.seg button:hover{color:var(--ink)}.seg button[aria-pressed=true]{background:#1a73ff;color:#fff}.seg svg{height:.875rem;width:.875rem}
-.gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:#1a73ff}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#chart:focus-visible,summary:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}
+.gl-icon{margin-right:-.5rem;border-radius:.5rem;color:var(--soft);padding:.5rem;position:relative;transition:color .15s}.gl-icon:hover,.gl-icon[aria-expanded=true]{color:#1a73ff}.gl-icon svg{height:1.25rem;width:1.25rem}.seg button:focus-visible,.gl-icon:focus-visible,#chart:focus-visible{box-shadow:0 0 0 2px rgb(26 115 255 / .35);outline:none}
 #range button{padding-left:.5rem;padding-right:.5rem}
 #settings{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 10px 15px -3px rgb(0 0 0 / .1);color:var(--soft);font-size:.75rem;font-weight:500;max-height:calc(100svh - 10rem);overflow-y:auto;padding:.875rem 1rem;position:absolute;right:0;top:calc(100% - .25rem);width:min(22rem,100%);z-index:30}.dark #settings{background:rgb(23 23 23 / .94)}
 .set{align-items:center;display:flex;justify-content:space-between;min-height:2.25rem}.set .seg button{font-size:.75rem;padding:.375rem .5625rem}
@@ -97,7 +97,6 @@
 #readout{background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 4px 6px -1px rgb(0 0 0 / .08);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.5;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;width:12rem;z-index:20}.dark #readout{background:rgb(23 23 23 / .94)}#readout p{display:flex;justify-content:space-between}#readout b{color:var(--ink);font-weight:600}
 #message{align-items:center;color:var(--soft);display:flex;flex-direction:column;font-size:.875rem;font-weight:500;gap:.75rem;inset:0;justify-content:center;position:absolute}#message button{background:#1a73ff;border-radius:.5rem;color:#fff;padding:.5rem 1rem}
 .gl-row{border-top:1px solid var(--edge);display:grid;gap:1rem;margin:3rem auto 0;max-width:68rem;padding:3rem 0 0}.dark .gl-row{border-color:#2e2e2e}.gl-text{display:grid;gap:1.5rem 3rem}.gl-text h3{color:var(--ink);font-weight:700}.gl-text p{color:var(--soft);font-size:.875rem;line-height:1.625;margin-top:.25rem}.gl-text a{color:var(--ink);text-decoration:underline}
-.gl-table{font-size:.75rem;font-variant-numeric:tabular-nums;width:100%}.gl-table th,.gl-table td{border-bottom:1px solid var(--rule);font-weight:500;padding:.4375rem 0 .4375rem .5rem;text-align:right}.gl-table th{color:var(--soft)}.gl-table td{color:var(--ink)}.gl-table :first-child{padding-left:0;text-align:left}summary{border-radius:.25rem;color:var(--ink);cursor:pointer;font-size:.875rem;font-weight:500;padding:.5rem 0}
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
 @media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}#stage{flex-basis:30rem}}
 @media (min-width:900px){.gl-bar{column-gap:1.75rem;grid-template-columns:auto 1fr auto}.gl-bar .gl-now{grid-column:2}}
@@ -199,12 +198,12 @@
         <section class="gl-row">
             <h2 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight">How to read it</h2>
             <div class="gl-text">
-                <div><h3>Two scales</h3><p>Liquidity is the black line (white in dark mode), with its scale on the left. Bitcoin or the NASDAQ is the blue line, with its scale on the right. Compare when the lines turn, not how high they are.</p></div>
-                <div><h3>Growth</h3><p>Liquidity nearly always grows, so the useful question is whether it is growing faster or slower than normal. Green is faster than its yearly average over the last 200 weeks. Red is slower.</p></div>
-                <div><h3>Correlation</h3><p>This compares yearly growth in Bitcoin or the NASDAQ, whichever is chosen, with yearly growth in liquidity, from 1 (moving together) to -1 (moving apart). It does not show that one caused the other.</p></div>
-                <div><h3>Dollar strength</h3><p>A stronger dollar tightens conditions elsewhere, so the US part is scaled by the dollar index (DXY). It can be switched off in the settings.</p></div>
-                <div><h3>Past cycles</h3><p>The dashed line shows how growth went on from this point after the last big peaks, on average. The shading is the spread between them. It shows what happened before, not what will happen, and there have only been a few cycles.</p></div>
-                <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures. The settings show how recent each source is.</p></div>
+                <div><h3>Two scales</h3><p>Liquidity is black (white in dark mode) and uses the left scale. Bitcoin or the NASDAQ is blue and uses the right. Compare when the lines turn, not how high they are.</p></div>
+                <div><h3>Growth</h3><p>The change over a year. Green is faster than the average of the last 200 weeks, and red is slower.</p></div>
+                <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). It does not show that one caused the other.</p></div>
+                <div><h3>Dollar strength</h3><p>The US part is scaled by the dollar index (DXY), because a stronger dollar tightens conditions elsewhere.</p></div>
+                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. The dashed line adds the average change that followed to the latest figure, and the shading runs from the lowest to the highest. There have only been a few peaks, so it shows what happened before, not what will happen.</p></div>
+                <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures.</p></div>
             </div>
         </section>
         <section class="gl-row">
@@ -213,10 +212,9 @@
                 <div class="gl-text">
                     <div><h3>Fourteen economies</h3><p>Money supply and central bank balance sheets for the US, China, eurozone, Japan, India, UK, Brazil, Canada, Russia, South Korea, Hong Kong, Taiwan, Australia and Switzerland, in US dollars. The two largest stablecoins are added. The US Treasury's cash balance and reverse repo are subtracted.</p></div>
                     <div><h3>Sources</h3><p>Federal Reserve Bank of St. Louis (FRED), Bank for International Settlements, European Central Bank, Bank of Japan, Bank of England, Bank of Canada, Bank of Korea (ECOS), People's Bank of China, Reserve Bank of India, Central Bank of Brazil, Bank of Russia, Hong Kong Monetary Authority, Taiwan's central bank, Reserve Bank of Australia, Swiss National Bank, Nasdaq, DefiLlama and Coin Metrics.</p></div>
-                    <div><h3>Calculations</h3><p>The totals, growth rates and correlation are calculated by the author from those sources. India's money supply and Russia's balance sheet are estimates. Money supply is M2, or M3 for Australia, which does not publish M2. Hong Kong's includes deposits in other currencies.</p></div>
-                    <div><h3>On TradingView</h3><p>The <a href="https://www.tradingview.com/script/1MQTgPMe-DECODE-Global-Liquidity-Index/" target="_blank" rel="noopener noreferrer">TradingView indicator</a> works on any chart and is free as well. Its readings differ, as it covers ten of these economies and uses TradingView's own data.</p></div>
+                    <div><h3>Calculations</h3><p>Worked out by the author from those sources. India's money supply and Russia's balance sheet are estimates. Money supply is M2 (M3 for Australia), and Hong Kong's includes deposits in other currencies.</p></div>
+                    <div><h3>On TradingView</h3><p>The <a href="https://www.tradingview.com/script/1MQTgPMe-DECODE-Global-Liquidity-Index/" target="_blank" rel="noopener noreferrer">free indicator</a> works on any chart. Its readings differ, because it covers ten of these economies with TradingView's own data.</p></div>
                 </div>
-                <details class="mt-8"><summary>Last 52 weeks as a table</summary><table class="gl-table"><thead><tr><th>Week of</th><th id="priceHead">Bitcoin</th><th>Growth</th><th>Normal</th><th>Correlation</th></tr></thead><tbody id="weeks"></tbody></table></details>
             </div>
         </section>
     </main>
@@ -398,8 +396,6 @@ async function copy(size) {
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i];
     $('now').innerHTML = `<span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span>Week of ${date(times[i])}</span>`;
-    $('weeks').innerHTML = times.map((_, j) => j).slice(-52).reverse().map(j => `<tr><td>${date(times[j])}</td><td>${money(price[j])}</td><td>${percent(growth[j])}</td><td>${percent(normal[j])}</td><td>${two(corr[j])}</td></tr>`).join('');
-    $('priceHead').textContent = coin() ? 'Bitcoin' : 'NASDAQ';
     for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
 }
 
