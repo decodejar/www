@@ -99,20 +99,22 @@
 #feeds[hidden]{display:none}#feeds .gl-text{display:block}.gl-feeds{align-items:start;display:grid;font-size:.875rem;gap:2rem 3rem}.gl-feeds table{font-variant-numeric:tabular-nums;width:100%}.gl-feeds th{color:var(--soft);font-weight:400;padding:.25rem 0;text-align:left}.gl-feeds thead th{color:var(--ink);font-weight:700}.gl-feeds td{color:var(--ink);padding:.25rem 0;white-space:nowrap}.gl-feeds :is(th,td)+:is(th,td){padding-left:.5rem}
 @media (min-width:768px){.gl-feeds{grid-template-columns:1.6fr 1fr}}
 @media (max-width:374.98px){.gl-feeds{font-size:.75rem}.gl-feeds td{white-space:normal}}
-.gl-screen{display:flex;flex-direction:column;min-height:calc(100svh - 4rem - 1px)}#stage{flex:1 0 31rem;position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;inset:0;outline:none;position:absolute;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;width:100%}#chart *{pointer-events:none}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}#chart .mark{fill:var(--mark);font-weight:600}
+.gl-screen{display:flex;flex-direction:column;min-height:calc(100svh - 4rem - 1px)}#stage{flex:1 0 21rem;position:relative}#chart{border-radius:.25rem;cursor:crosshair;height:100%;inset:0;outline:none;position:absolute;touch-action:pan-y;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;width:100%}#chart *{pointer-events:none}#chart text{fill:var(--soft);font-family:Inter,sans-serif;font-size:.6875rem;font-variant-numeric:tabular-nums}#chart .name{fill:var(--ink);font-size:.75rem;font-weight:600}#chart .tag{fill:#fff;font-weight:600}#chart .tag-ink{fill:var(--page)}#chart .mark{fill:var(--mark);font-weight:600}
 /* The Auto button, the same as on taotensorlaw.com, in the corner between the two axes */
 #autoBtn{background:var(--page);border:1px solid var(--edge);border-radius:.375rem;bottom:0;color:#374151;font-size:.75rem;font-weight:500;line-height:1;padding:.1875rem .4375rem;position:absolute;right:0;transition:color .15s,background-color .15s,border-color .15s;z-index:16}#autoBtn[hidden]{display:none}#autoBtn:hover{color:var(--ink)}#autoBtn[aria-pressed=true]{background:#dfeafb;border-color:rgb(var(--blue));color:#1557c0}.dark #autoBtn{background:#171717;color:#d4d4d4}.dark #autoBtn[aria-pressed=true]{background:#182e51;color:#a8cbff}
 #readout{background:rgb(250 250 250 / .94);border:1px solid var(--rule);border-radius:.5rem;box-shadow:0 4px 6px -1px rgb(0 0 0 / .08);color:var(--soft);font-size:.75rem;font-variant-numeric:tabular-nums;font-weight:500;line-height:1.5;padding:.4375rem .625rem;pointer-events:none;position:absolute;white-space:nowrap;width:12rem;z-index:20}.dark #readout{background:rgb(23 23 23 / .94)}#readout p{display:flex;justify-content:space-between}#readout b{color:var(--ink);font-weight:600}
 #message{align-items:center;color:var(--soft);display:flex;flex-direction:column;font-size:.875rem;font-weight:500;gap:.75rem;inset:0;justify-content:center;position:absolute}#message button{background:rgb(var(--blue));border-radius:.5rem;color:#fff;padding:.5rem 1rem}
 .gl-row{border-top:1px solid var(--edge);display:grid;gap:1rem;margin:3rem auto 0;max-width:68rem;padding:3rem 0 0}.dark .gl-row{border-color:#2e2e2e}.gl-text{display:grid;gap:1.5rem 3rem}.gl-text h3{color:var(--ink);font-weight:700}.gl-text p{color:var(--soft);font-size:.875rem;line-height:1.625;margin-top:.25rem}.gl-text a{color:var(--ink);text-decoration:underline}
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
-@media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}#stage{flex-basis:21rem}}
+@media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}}
 @media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1;margin-right:auto}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
 @media (min-width:1000px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}}
 @media (min-width:1000px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
 @media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}#autoBtn::before{content:"";inset:-13px -4px;position:absolute}.gl-text a{padding:.75rem 0}}
 /* The button at the foot of the chart, which moves the page down to the text */
 #moreBtn{align-items:center;align-self:flex-start;color:#374151;display:flex;font-size:.8125rem;font-weight:500;gap:.5rem;height:2.75rem;line-height:1;transition:color .15s}#moreBtn>span{align-items:center;background:#e5e7eb;border-radius:.375rem;display:flex;height:1.5rem;justify-content:center;transition:background-color .15s;width:1.5rem}#moreBtn svg{height:1rem;width:1rem}#moreBtn:hover{color:#111827}#moreBtn:hover>span{background:#d1d5db}#moreBtn:focus-visible{border-radius:.375rem;box-shadow:0 0 0 2px rgb(var(--blue)/.35);outline:none}.dark #moreBtn{color:#d4d4d4}.dark #moreBtn>span{background:#2e2e2e}.dark #moreBtn:hover{color:#fafafa}.dark #moreBtn:hover>span{background:#454545}.full #moreBtn{display:none}.gl-row{scroll-margin-top:4rem}
+/* The page is held at the chart. The space for the scrollbar is kept, so that nothing moves when it is let go */
+html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflow:hidden}.held #chart{touch-action:none}.short .gl-row,.short footer{display:none}
 /* Full screen, as on taotensorlaw.com. .laid is for iPhones, which only allow it for videos, and .side is a phone held sideways. The title and logo come down from the top bar, which full screen does not show */
 .gl-logo,#rotate,.gl-screen .less,.full .more{display:none}.gl-screen.full .less{display:block}
 .full{background:var(--page);height:100%;min-height:0;overflow:hidden;padding:0 2rem .75rem;width:100%}.laid{height:100dvh;inset:0;position:fixed;z-index:9999}.full #stage{flex:1 1 0;min-height:0}.full #chart{touch-action:none}
@@ -522,7 +524,7 @@ const chart = $('chart');
 const dates = () => span || [view.t0, view.t1], axis = k => stretch[k] || view.fits[k], width = () => view.w - view.right - view.left;
 const where = e => { const r = chart.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; return y > view.h - view.bottom ? 'dates' : y > (view.b1 + view.c0) / 2 ? 'chart' : x < view.left ? 'L' : x > view.w - view.right ? 'R' : 'chart'; };
 const cursors = { chart: 'crosshair', dates: 'ew-resize', L: 'ns-resize', R: 'ns-resize' };
-let queued = 0, grip = null, glide = 0, trail = [], tapped = { t: -1e4 }, rolled = -1e4; const fingers = new Map();
+let queued = 0, grip = null, glide = 0, trail = [], tapped = { t: -1e4 }, rolled = -1e4, paged = false; const fingers = new Map();
 // However many changes come in, the chart is drawn once a frame
 function redraw() { queued ||= requestAnimationFrame(() => { queued = 0; if (!rows) return; draw(); words(); if ($('readout').hidden) tell(within(at < 0 ? view.to : at)); else point(at); }); }
 function setDates(a, b) { span = limit([a, b]); const fitted = period(settings.range); if (span.every((t, i) => Math.abs(t - fitted[i]) < 1e6)) span = null; redraw(); }
@@ -583,19 +585,18 @@ const release = e => {
 chart.addEventListener('pointerup', release); chart.addEventListener('pointercancel', release);
 chart.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch') leave(); }); chart.addEventListener('blur', leave);
 document.addEventListener('pointerdown', e => { if (e.target !== chart) leave(); });
-// Swiping up and down the chart still scrolls the page. A pinch, or a drag on a scale, does not
+// Unless the page is held at the chart, swiping up and down it scrolls the page. A pinch, or a drag on a scale, does not
 chart.addEventListener('touchstart', e => { if (view && e.cancelable && (e.targetTouches.length > 1 || /[LR]/.test(where(e.targetTouches[0])))) e.preventDefault(); }, { passive: false });
-// The page scrolls instead once the chart cannot zoom out any further, or if it was already scrolling when it reached the chart
-addEventListener('wheel', e => { if (!e.defaultPrevented) rolled = e.timeStamp; }, { passive: true });
+// At the top of the page every scroll belongs to the chart, except the end of one that brought the page there. Further down, and for anything but a pinch, the page has it
+addEventListener('wheel', e => { if (!e.deltaY && !e.deltaX) return; rolled = e.timeStamp; paged = !e.defaultPrevented; }, { passive: true });
 chart.addEventListener('wheel', e => {
-    if (!view || grip || !e.ctrlKey && e.timeStamp - rolled < 250) return;
+    if (!view || grip || !e.ctrlKey && !isFull() && (scrollY > 0 || paged && e.timeStamp - rolled < 250)) return;
     const unit = [1, 33, 400][e.deltaMode], part = where(e); let down = e.deltaY * unit, across = e.deltaX * unit;
     if (e.shiftKey && !across) [across, down] = [down, 0]; if (e.ctrlKey) down *= 6; // a pinch on a trackpad
-    cancelAnimationFrame(glide); let used = true;
+    e.preventDefault(); leave(); cancelAnimationFrame(glide);
     if (Math.abs(across) > Math.abs(down)) { const [a, b] = dates(), by = across * (b - a) / width(); setDates(a + by, b + by); }
     else if (part === 'L' || part === 'R') widen(part, Math.exp(down * .001));
-    else used = zoom(Math.min(Math.max((e.clientX - chart.getBoundingClientRect().left - view.left) / width(), 0), 1), Math.exp(down * .001)) || down < 0 || e.ctrlKey;
-    if (used) { e.preventDefault(); leave(); }
+    else zoom(Math.min(Math.max((e.clientX - chart.getBoundingClientRect().left - view.left) / width(), 0), 1), Math.exp(down * .001));
 }, { passive: false });
 chart.addEventListener('keydown', e => {
     if (!view || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -632,10 +633,22 @@ function arrange() {
     sideways = full && flat;
     shell.classList.toggle('full', full); shell.classList.toggle('laid', laid); shell.classList.toggle('side', sideways && innerWidth < 1024);
     document.body.style.overflow = laid ? 'hidden' : '';
-    $('fullBtn').title = title; $('fullBtn').setAttribute('aria-label', title);
+    $('fullBtn').title = title; $('fullBtn').setAttribute('aria-label', title); stay();
 }
+// The page stays at the chart until the button below it is used, as on taotensorlaw.com, and again once it is back at the top.
+// A screen too short to show the button can scroll as far as that, but no further. The Tab key and a search on the page can still get to the text
+function stay() {
+    if (isFull()) return;
+    const page = document.body.classList, fits = shell.offsetTop + shell.offsetHeight <= innerHeight + 2, open = scrollY > 0 && (fits || !page.contains('short'));
+    page.toggle('held', fits && !open); page.toggle('short', !fits && !open);
+}
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual'; // a reload starts at the chart
+addEventListener('scroll', stay, { passive: true }); new ResizeObserver(stay).observe(shell);
 for (const b of [$('fullBtn'), $('rotate').querySelector('button')]) b.addEventListener('click', toggleFull);
-$('moreBtn').addEventListener('click', () => document.querySelector('.gl-row').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+$('moreBtn').addEventListener('click', () => {
+    document.body.classList.remove('held', 'short');
+    document.querySelector('.gl-row').scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+});
 for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, arrange);
 addEventListener('resize', arrange); if (screen.orientation) screen.orientation.addEventListener('change', arrange);
 
