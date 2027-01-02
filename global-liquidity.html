@@ -307,7 +307,7 @@ function calculate() {
 // The change in the total over the last 30 days. The point 30 days back falls between two weeks, so it is read off the line between them
 function month() {
     const i = rows.length - 1, v = 100 * (level[i] / (level[i - 4] + (level[i - 5] - level[i - 4]) * 2 / 7) - 1), size = Math.abs(v).toFixed(2);
-    return [+size ? v > 0 ? 'Rising' : 'Falling' : 'Flat', size + '%', 'in 30 days'];
+    return [+size ? v > 0 ? 'Up' : 'Down' : 'Flat', size + '%', 'in 30 days'];
 }
 
 // How growth went on from the same point after each past peak. A peak is the highest smoothed growth for 78 weeks either side
@@ -378,7 +378,7 @@ function render(svg, w, h, rem, picture) {
     const over = .05 + Math.max(0, ...also.map(v => (v - hi) / (hi - lo))), under = .05 + Math.max(0, ...also.map(v => (lo - v) / (hi - lo))), fit = (a, z) => [a - under * (z - a), z + over * (z - a)];
 
     // The watermark, behind everything, between the 0% line and the correlation
-    const plot = w - right - left, mark = Math.min(Math.max(30, Math.min(113, (w - (picture ? 49 : 0)) / 14)), plot / 8, .3 * (b1 - b0)); // the same letter size as on taotensorlaw.com
+    const plot = w - right - left, mark = Math.min(Math.max(30, Math.min(113, (w - (picture ? 49 : 0)) / (picture && h > w ? 9.5 : 14))), plot / 8, .3 * (b1 - b0)); // the same letter size as on taotensorlaw.com. Bigger on the upright picture, where it runs close to the sides
     out += `<text class="mark" x="${left + plot / 2}" y="${b1 - (picture ? .275 : .262) * (b1 - b0) + .35 * mark}" text-anchor="middle" data-size="${mark}" style="font-size:${mark}px">decodejar.com</text>`;
 
     // The price, or its growth
@@ -437,14 +437,17 @@ function picture(size) {
     if ('letterSpacing' in ctx) ctx.letterSpacing = '-.6px';
     let x = write('Global Liquidity Index', pad, line, font(24, 700), ink), y = base;
     if ('letterSpacing' in ctx) ctx.letterSpacing = '0px';
-    ctx.font = font(figure, 500); write(day, w - pad - ctx.measureText(day).width, line, ctx.font, soft);
+    ctx.font = font(figure, 500); const dated = w - pad - ctx.measureText(day).width; write(day, dated, line, ctx.font, soft);
     if (stacked) { x = pad; y = head / 2 + 18.5; } else x += 32;
-    const [way, size30, over] = month();
-    x = write(way, x, y, font(figure, 500), soft) + figure * .35; x = write(size30, x, y, font(stacked ? 16 : 18, 500), ink) + figure * .35; x = write(over, x, y, font(figure, 500), soft) + 14;
-    x = write('Growth', x, y, font(figure, 500), soft) + figure * .35;
-    x = write(percent(growth[i]), x, y, font(stacked ? 16 : 18, 500), ink) + 14;
-    ctx.fillStyle = colour(`var(--${above ? 'up' : 'down'})`); ctx.beginPath(); ctx.arc(x + 4, y - figure * .36, 4, 0, Math.PI * 2); ctx.fill();
-    write(`${Math.abs(growth[i] - normal[i]).toFixed(2)} points ${above ? 'above' : 'below'} normal`, x + 14, y, font(figure, 500), soft);
+    const [way, size30, over] = month(), figures = (x, k) => {
+        const small = font(figure * k, 500), big = font((stacked ? 16 : 18) * k, 500), gap = figure * .35 * k;
+        x = write(way, x, y, small, soft) + gap; x = write(size30, x, y, big, ink) + gap; x = write(over, x, y, small, soft) + 14 * k;
+        x = write('Growth', x, y, small, soft) + gap; x = write(percent(growth[i]), x, y, big, ink) + 14 * k;
+        ctx.fillStyle = colour(`var(--${above ? 'up' : 'down'})`); ctx.beginPath(); ctx.arc(x + 4 * k, y - figure * .36 * k, 4 * k, 0, Math.PI * 2); ctx.fill();
+        return write(`${Math.abs(growth[i] - normal[i]).toFixed(2)} ${stacked ? 'pts' : 'points'} ${above ? 'above' : 'below'} normal`, x + 14 * k, y, small, soft);
+    };
+    // Drawn unseen first, to measure it. If the line would come within 12 of the date, it is made a little smaller
+    ctx.globalAlpha = 0; const long = figures(x, 1) - x; ctx.globalAlpha = 1; figures(x, Math.min(1, (dated - 12 - x) / long));
     ctx.fillStyle = dark ? '#2e2e2e' : '#e5e7eb'; ctx.fillRect(0, head, w, 1); ctx.fillRect(0, h - foot, w, 1);
 
     // Decode and the web address at the foot
