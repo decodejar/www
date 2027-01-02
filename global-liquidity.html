@@ -215,7 +215,7 @@
                 <div><h3>Growth</h3><p>The change over a year. Green is faster than the average of the last 200 weeks, and red is slower. Rising or falling is the change in the total over 30 days.</p></div>
                 <div><h3>Correlation</h3><p>How closely the yearly growth of the two has moved together, from 1 (together) to -1 (opposite). Positive is the share of the weeks on the chart when it was above zero. It does not show that one caused the other.</p></div>
                 <div><h3>Dollar strength</h3><p>The US part is scaled by the dollar index (DXY), because a stronger dollar tightens conditions elsewhere.</p></div>
-                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. The dashed line adds the average change that followed to the latest figure. The dotted lines show the same if this cycle is running three months earlier or later. There have only been a few peaks since 2011 and they turned out very differently, so it shows what happened before, not what will happen.</p></div>
+                <div><h3>Past cycles projection</h3><p>This counts the weeks since the last big peak in growth and finds the same point after each earlier peak. The dashed line adds the average change that followed to the latest figure. The dotted lines show the same if this cycle is running three months earlier or later. The peaks go back to 1992, the oldest on fewer countries' data. They turned out very differently, and at past dates this method did no better than assuming no change, so it shows what happened before, not what will happen.</p></div>
                 <div><h3>Early years</h3><p>The NASDAQ view goes back to 1995. Some of China's, Hong Kong's and Russia's figures start between then and 2000, and each is joined on so that it does not look like a jump in growth. Before 1999, the eurozone's central bank is its five largest countries combined, at the German mark's exchange rate.</p></div>
                 <div><h3>Recent weeks</h3><p>These can change, because some central banks publish months late and revise their figures.</p></div>
             </div>
@@ -253,7 +253,7 @@
     <script>
 {
 const $ = id => document.getElementById(id), YEAR = 52, DAY = 864e5;
-const settings = { asset: 'btc', mode: 'growth', range: 'all', dxy: 'on', cycles: 'on', win: '20', scale: 'log', show: 'price' };
+const settings = { asset: 'btc', mode: 'growth', range: '10', dxy: 'on', cycles: 'on', win: '20', scale: 'log', show: 'price' };
 let rows, sources, times, price, gain, growth, normal, corr, level, ahead, view, place = {}, at = -1;
 const date = (t, o = { day: 'numeric', month: 'short', year: 'numeric' }) => new Date(t).toLocaleDateString('en-GB', { ...o, timeZone: 'UTC' }).replace('Sept', 'Sep');
 const percent = v => v == null ? 'n/a' : v.toFixed(2) + '%', two = v => v == null ? 'n/a' : v.toFixed(2);
@@ -285,7 +285,7 @@ function month() {
 
 // How growth went on from the same point after each past peak. A peak is the highest smoothed growth for 78 weeks either side
 function project() {
-    const n = rows.length, first = rows.findIndex(r => r[0] >= '2010-04-12') + YEAR + 1, mean = (i, k) => { let s = 0, c = 0; for (let j = Math.max(first, i - k); j <= Math.min(n - 1, i + k); j++) { s += growth[j]; c++; } return s / c; };
+    const n = rows.length, first = YEAR + 1, mean = (i, k) => { let s = 0, c = 0; for (let j = Math.max(first, i - k); j <= Math.min(n - 1, i + k); j++) { s += growth[j]; c++; } return s / c; };
     const smooth = growth.map((v, i) => i < first ? null : mean(i, 13)), peaks = [];
     for (let i = first + 26; i < n; i++) if (smooth.slice(Math.max(0, i - 78), i + 79).every(v => v == null || v <= smooth[i])) peaks.push(i);
     const since = n - 1 - peaks.pop(), H = settings.range === '1' ? 26 : 52, SHIFT = 13, past = peaks.filter(p => p + since + H + SHIFT < n);
