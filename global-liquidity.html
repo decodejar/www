@@ -107,21 +107,21 @@
 .gl-row{border-top:1px solid var(--edge);display:grid;gap:1rem;margin:3rem auto 0;max-width:68rem;padding:3rem 0 0}.dark .gl-row{border-color:#2e2e2e}.gl-text{display:grid;gap:1.5rem 3rem}.gl-text h3{color:var(--ink);font-weight:700}.gl-text p{color:var(--soft);font-size:.875rem;line-height:1.625;margin-top:.25rem}.gl-text a{color:var(--ink);text-decoration:underline}
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
 @media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}}
-@media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1;margin-right:auto}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
+@media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
 @media (min-width:1000px) and (max-width:1399.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}}
 @media (min-width:1000px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
-@media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}#autoBtn::before{content:"";inset:-13px -4px;position:absolute}#moreBtn::before{content:"";inset:-6px 0;position:absolute}.gl-text a{padding:.75rem 0}}
+@media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}#autoBtn::before{content:"";inset:-13px -4px;position:absolute}#moreBtn::before{content:"";inset:-6px 0;position:absolute}.gl-q::before{inset:-14px}.gl-text a{padding:.75rem 0}}
 /* The button at the foot of the chart, which moves the page down to the text */
 #moreBtn{align-items:center;align-self:flex-start;background:#fff;border:1px solid var(--edge);border-radius:.5rem;color:var(--ink);display:flex;font-size:.875rem;font-weight:500;gap:.375rem;height:2rem;line-height:1;margin:.875rem 0 .5rem;padding:0 .625rem 0 .75rem;position:relative;transition:border-color .15s}#moreBtn svg{height:1rem;width:1rem}#moreBtn:hover{border-color:var(--mid)}#moreBtn:focus-visible{box-shadow:0 0 0 2px rgb(var(--blue)/.35);outline:none}.dark #moreBtn{background:#171717}.full #moreBtn{display:none}.gl-row{scroll-margin-top:4rem}
 /* The page is held at the chart. The space for the scrollbar is kept, so that nothing moves when it is let go */
-html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflow:hidden}.held #chart{touch-action:none}.short .gl-row,.short footer{display:none}footer{cursor:pointer;-webkit-tap-highlight-color:transparent}
+html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflow:hidden}.held #chart{touch-action:none}.gl-q{color:var(--mid);height:max(.9375rem,.75em);margin-left:.375rem;position:relative;transition:color .15s;vertical-align:baseline;width:max(.9375rem,.75em)}.gl-q svg{display:block;height:100%;width:100%}.gl-q:hover{color:var(--ink)}.gl-q:focus-visible{border-radius:50%;box-shadow:0 0 0 2px rgb(var(--blue)/.35);outline:none}.gl-q::before{content:"";inset:-6px;position:absolute}.gl-name+.gl-q{display:none}@media (min-width:768px){.gl-bar .gl-q{display:none}.gl-name+.gl-q{display:block;height:1.125rem;margin-right:auto;top:-.03125rem;width:1.125rem}}.full .gl-q{display:none}.short .gl-row,.short footer{display:none}footer{cursor:pointer;-webkit-tap-highlight-color:transparent}
 /* Full screen, as on taotensorlaw.com. .laid is for iPhones, which only allow it for videos, and .side is a phone held sideways. The title and logo come down from the top bar, which full screen does not show */
 .gl-logo,#rotate,.gl-screen .less,.full .more{display:none}.gl-screen.full .less{display:block}
 .full{background:var(--page);height:100%;min-height:0;overflow:hidden;padding:0 2rem .75rem;width:100%}.laid{height:100dvh;inset:0;position:fixed;z-index:9999}.full #stage{flex:1 1 0;min-height:0}.full #chart{touch-action:none}
 .full .gl-bar h1{clip-path:none;height:auto;overflow:visible;position:static;width:auto}.full .gl-logo{border-radius:50%;display:inline-block;height:1.75rem;margin-right:.5rem;vertical-align:-.4375rem;width:1.75rem}
 .side{padding:0 .75rem .25rem}.side .gl-bar{align-items:center;display:flex;gap:.5rem;padding:.25rem 0}.side .gl-title{display:block;margin-right:auto}.side .gl-bar h1{font-size:1rem;line-height:1.25rem;white-space:nowrap}.side .gl-logo{height:1.25rem;margin-right:.375rem;vertical-align:-.3125rem;width:1.25rem}.side .gl-bar .gl-now{column-gap:.5rem;flex-wrap:nowrap;font-size:.6875rem;line-height:.875rem;min-height:0;white-space:nowrap}.side .gl-now>:first-child{display:none}
 .side .gl-tools{flex-wrap:nowrap;gap:.375rem;margin:0}.side .gl-tools .seg,.side #range{flex:none}.side .gl-tools .seg button,.side #range button{font-size:.6875rem;padding:.375rem}.side .gl-icons{align-self:center;gap:0;margin:0}.side .gl-bar #settings{max-height:calc(100svh - 4rem);top:calc(100% - .25rem)}
-@media (max-width:359.98px){.gl-bar h1{font-size:1.125rem}.gl-icons{gap:.25rem}}
+@media (max-width:359.98px){.gl-bar h1{font-size:1.0625rem;white-space:nowrap}.gl-bar .gl-q{margin-left:.25rem}.gl-icons{gap:.25rem}}
 @media (max-width:739.98px){.side .gl-bar{flex-wrap:wrap;gap:.25rem .5rem}.side .gl-tools{flex:1 0 100%;order:1}.side .gl-tools .seg,.side .gl-tools #range{flex:auto}.side .gl-tools .seg button{flex:auto}}
 @media (min-width:1440px){.full .gl-title{align-items:baseline;display:flex;flex-wrap:wrap;gap:0 1.5rem}.full .gl-bar h1,.full .gl-bar .gl-now{white-space:nowrap}}
 @media (min-width:1440px) and (max-width:1599.98px){.full .gl-title{column-gap:1rem}.full .gl-tools{gap:.5rem}.full .gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}.full #range button{padding-left:.375rem;padding-right:.375rem}.full .gl-bar .gl-now{column-gap:.625rem}}
@@ -157,6 +157,7 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
                 </a>
                 <!-- The page title, from 768px. The heading below is then hidden from view but still there for screen readers -->
                 <p class="gl-name text-2xl font-bold tracking-tight text-gray-900" aria-hidden="true">Global Liquidity Index</p>
+                <button type="button" class="gl-q" title="About this index" aria-label="About this index"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="2 2 20 20" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.9 9.3a2.2 2.2 0 1 1 3.2 2c-.7.4-1.1.9-1.1 1.7v.3M12 16.4h.01"/></svg></button>
                 <!-- Newsletter and follow buttons. The newsletter keeps its label from 375px and its full name from sm up. The follow buttons are icons only, so that it stands out -->
                 <div class="flex items-center">
                     <a href="https://newsletter.decodejar.com" target="_blank" rel="noopener noreferrer" aria-label="Decode Newsletter" class="inline-flex items-center gap-2 px-3 py-2 rounded-lg border border-brand-orange bg-brand-orange text-sm font-medium text-white hover:brightness-110 transition-all shadow-sm">
@@ -179,7 +180,7 @@ html{scrollbar-gutter:stable}html:has(.full){scrollbar-gutter:auto}.held{overflo
         <div class="gl-screen">
         <div class="gl-bar">
             <div class="gl-title">
-                <h1 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight"><img src="/decode-logo.png" alt="" width="28" height="28" class="gl-logo">Global Liquidity Index</h1>
+                <h1 class="text-2xl font-bold tracking-tight text-gray-900 leading-tight"><img src="/decode-logo.png" alt="" width="28" height="28" class="gl-logo">Global Liquidity Index<button type="button" class="gl-q" title="About this index" aria-label="About this index"><svg fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" viewBox="2 2 20 20" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.9 9.3a2.2 2.2 0 1 1 3.2 2c-.7.4-1.1.9-1.1 1.7v.3M12 16.4h.01"/></svg></button></h1>
                 <p id="now" class="gl-now"></p>
             </div>
             <div class="gl-tools">
@@ -647,6 +648,7 @@ addEventListener('scroll', stay, { passive: true }); new ResizeObserver(stay).ob
 for (const b of [$('fullBtn'), $('rotate').querySelector('button')]) b.addEventListener('click', toggleFull);
 const pace = () => matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
 $('moreBtn').addEventListener('click', () => { document.body.classList.remove('held', 'short'); document.querySelector('.gl-row').scrollIntoView({ behavior: pace() }); });
+for (const q of document.querySelectorAll('.gl-q')) q.addEventListener('click', () => $('moreBtn').click()); // the ? after the title, which is in the top bar on wider screens
 // A tap on the disclaimer goes back up to the chart, as on taotensorlaw.com. Its link still works, and its text can be selected
 document.querySelector('footer').addEventListener('click', e => { if (!e.target.closest('a, button') && getSelection().isCollapsed) scrollTo({ top: 0, behavior: pace() }); });
 for (const e of ['fullscreenchange', 'webkitfullscreenchange']) document.addEventListener(e, arrange);
