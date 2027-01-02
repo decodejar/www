@@ -84,7 +84,7 @@
 .dark ::-webkit-scrollbar-track{background:#0a0a0a}.dark ::-webkit-scrollbar-thumb{background:#404040}.dark ::-webkit-scrollbar-thumb:hover{background:#5c5c5c}
 /* This page: the chart, its controls and the settings panel. Sizes are in rem so that they grow on very wide screens */
 :root{--price:#1a73ff;--ink:#111827;--soft:#6b7280;--rule:#e5e7eb;--edge:#d1d5db;--page:#fafafa;--up:#0d9488;--down:#dc2626;--mid:#9ca3af}.dark{--ink:#fafafa;--soft:#a3a3a3;--rule:#262626;--edge:#454545;--page:#0a0a0a;--up:#2dd4bf;--down:#f87171;--mid:#737373}
-/* Laid out like taotensorlaw.com: title and figures on the left, switches then icons on the right, all on one line of text. Below 1200px the switches have their own row. Below 768px the title comes down from the top bar, with the icons beside it */
+/* Laid out like taotensorlaw.com: title and figures on the left, switches then icons on the right, all on one line of text. Below 1000px the switches have their own row. Below 768px the title comes down from the top bar, with the icons beside it */
 .gl-name{display:none}
 .gl-bar{align-items:baseline;display:grid;gap:0 .5rem;grid-template-columns:1fr auto;padding:.75rem 0 .5rem;position:relative}.gl-title{display:contents}.gl-bar h1{line-height:1.75rem}.gl-icons{align-self:center;display:flex;gap:.5rem;grid-column:-2;grid-row:1;margin:-.25rem 0}.gl-tools{grid-column:1/-1;justify-self:end;margin-top:.5rem}.gl-bar .gl-now{grid-column:1/-1;margin-top:0}.gl-bar #settings{top:2.75rem}.gl-now{color:var(--soft);display:flex;flex-wrap:wrap;font-size:.875rem;font-variant-numeric:tabular-nums;font-weight:500;gap:0 .875rem;line-height:1.25rem;margin-top:.25rem;min-height:1.25rem}.gl-now b{color:var(--ink);font-weight:600}
 .gl-tools{display:flex;gap:.875rem}.dot{border-radius:50%;display:inline-block;flex:none;height:.5rem;margin-right:.375rem;width:.5rem}.dot-g{background:#22c55e}.dot-y{background:#eab308}.dot-r{background:#ef4444}
@@ -101,7 +101,8 @@
 @media (min-width:640px){.gl-text{grid-template-columns:1fr 1fr}}@media (min-width:1024px){.gl-row{gap:4rem;grid-template-columns:15rem 1fr;padding-top:4rem}}
 @media (max-width:639.98px){.gl-bar h1{font-size:1.25rem}.gl-tools{flex-wrap:wrap;gap:.5rem;justify-self:stretch}.gl-tools .seg{flex:1 1 40%}.gl-tools .seg button{flex:auto;padding-left:.25rem;padding-right:.25rem}#range{flex-basis:100%}#stage{flex-basis:30rem}}
 @media (min-width:768px){.gl-name{align-items:center;display:flex;line-height:1;margin-right:auto}.gl-name::before{background:var(--edge);content:"";height:1.5rem;margin:0 1rem;width:1px}.gl-bar h1{clip-path:inset(50%);height:1px;overflow:hidden;position:absolute;white-space:nowrap;width:1px}.gl-bar .gl-now{grid-column:1}}
-@media (min-width:1199.02px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
+@media (min-width:1000px) and (max-width:1139.98px){.gl-tools{gap:.5rem}.gl-tools .seg button{padding-left:.5rem;padding-right:.5rem}#range button{padding-left:.375rem;padding-right:.375rem}.gl-bar .gl-now{column-gap:.625rem}.gl-week{display:none}}
+@media (min-width:1000px){.gl-bar{align-items:flex-end;align-items:last baseline;display:flex;gap:.75rem}.gl-title{display:block;margin-right:auto}.gl-tools{margin-top:0}.gl-icons{align-self:flex-end;margin:0 0 -.125rem}.gl-bar #settings{top:calc(100% - .25rem)}}
 @media (any-pointer:coarse){.seg button::before,.gl-icon::before{content:"";height:44px;left:0;position:absolute;right:0;top:calc(50% - 22px)}}
 /* From the homepage's footer */
 .bg-brand-50{background-color:#f9fafb}:where(.dark) .bg-brand-50{background-color:#111}.border-t{border-top-width:1px}.mt-3{margin-top:.75rem}.mt-16{margin-top:4rem}.pt-8{padding-top:2rem}.pb-12{padding-bottom:3rem}.text-xs{font-size:.75rem;line-height:1rem}.text-left{text-align:left}
@@ -301,7 +302,7 @@ function render(svg, w, h, rem, picture) {
     const at = lhs => lhs ? `x="${left - 6 * rem}" text-anchor="end"` : `x="${label}"`;
     const grid = (Y, list, show, now, lhs, bare) => list.map(v => (bare ? '' : `<line x1="${left}" x2="${w - right}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/>`) + (now != null && Math.abs(Y(v) - Y(now)) < (picture ? 13 : 16) * rem ? '' : `<text ${at(lhs)} y="${Y(v) + 4 * rem}">${show(v)}</text>`)).join('');
     const tag = (y, text, colour, ink, lhs) => (picture ? `<rect x="${lhs ? left - 10 - picture(text) : w - right + 2}" y="${y - 7}" width="${picture(text) + 8}" height="14" rx="3" fill="${colour}"/>` : `<rect x="${lhs ? 0 : w - right + 3 * rem}" y="${y - 9 * rem}" width="${(lhs ? left - 2 * rem : right - 4 * rem)}" height="${18 * rem}" rx="${3 * rem}" fill="${colour}"/>`) + `<text class="tag${ink ? ' tag-ink' : ''}" ${at(lhs)} y="${y + 4 * rem}">${text}</text>`;
-    const name = (y, text, rhs) => `<text class="name" ${rhs ? `x="${picture ? w - 12 : w}" text-anchor="end"` : 'x="0"'} y="${y - 7 * rem}" style="fill:var(--${rhs ? 'price' : 'ink'})">${text}</text>`;
+    const name = (y, text) => `<text class="name" x="0" y="${y - 7 * rem}">${text}</text>`;
     const last = a => a[to], grows = settings.mode === 'growth';
     let out = '';
 
@@ -315,7 +316,7 @@ function render(svg, w, h, rem, picture) {
     // Liquidity
     const v = grows ? [...seen(growth), ...seen(normal), ...(ahead || []).flat(), 0] : [...seen(level), ...(ahead || []).flat()], lo = Math.min(...v), hi = Math.max(...v), q = (hi - lo) * .05, Yg = scale(lo - q, hi + q, b0, b1);
     const main = grows ? growth : level, list = ticks(lo - q, hi + q, 5);
-    out += name(b0, grows ? 'Liquidity growth' : 'Liquidity, US$ trillions') + name(b0, coin() ? 'Bitcoin' : 'NASDAQ', true) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
+    out += name(b0, `${grows ? 'Liquidity growth' : 'Liquidity, US$tn'} (${document.documentElement.classList.contains('dark') ? 'white' : 'black'}) vs ${coin() ? 'Bitcoin' : 'NASDAQ'} (blue)`) + grid(Yg, list, x => grows ? x + '%' : '$' + x, last(main), true) + grid(Yp, marks, short, last(price), false, true);
     if (grows) out += between(growth, normal, Yg) + `<line x1="${left}" x2="${w - right}" y1="${Yg(0)}" y2="${Yg(0)}" stroke="var(--mid)"/>` + line(normal, Yg, 'var(--mid)', 1.25, true);
     if (ahead) { const p = k => ahead.map((a, j) => XT(times[to] + j * 7 * DAY).toFixed(1) + ' ' + Yg(a[k]).toFixed(1)); out += `<path d="M${p(2).join('L')}L${p(0).reverse().join('L')}Z" fill="var(--mid)" fill-opacity=".2"/><path d="M${p(1).join('L')}" fill="none" stroke="var(--ink)" stroke-width="${1.5 * rem}" stroke-dasharray="${4 * rem} ${3 * rem}"/>`; }
     const latest = grows ? percent(last(main)) : '$' + last(main).toFixed(1);
@@ -371,7 +372,7 @@ function picture(size) {
     ctx.translate(pad, head + 2);
     for (const e of svg.children) {
         const a = name => e.getAttribute(name), v = name => +a(name); if (a('visibility') === 'hidden') continue;
-        if (e.tagName === 'text') { const named = a('class') === 'name', tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (named || e.textContent === '' ? 0 : .4), named ? font(12, 600) : font(10), named ? colour(e.style.fill) : tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
+        if (e.tagName === 'text') { const named = a('class') === 'name', tag = /^tag/.test(a('class')); ctx.textAlign = { middle: 'center', end: 'right' }[a('text-anchor')] || 'left'; write(e.textContent, v('x'), v('y') - (named || e.textContent === '' ? 0 : .4), named ? font(12, 600) : font(10), named ? ink : tag ? /tag-ink/.test(a('class')) ? colour('var(--page)') : '#fff' : soft); continue; }
         const p = new Path2D(e.tagName === 'path' ? a('d') : undefined);
         if (e.tagName === 'line') { p.moveTo(v('x1'), v('y1')); p.lineTo(v('x2'), v('y2')); }
         if (e.tagName === 'rect') p.roundRect ? p.roundRect(v('x'), v('y'), v('width'), v('height'), v('rx')) : p.rect(v('x'), v('y'), v('width'), v('height'));
@@ -393,7 +394,7 @@ async function copy(size) {
 
 function words() {
     const i = rows.length - 1, gap = growth[i] - normal[i];
-    $('now').innerHTML = `<span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span>Week of ${date(times[i])}</span>`;
+    $('now').innerHTML = `<span>Growth <b>${percent(growth[i])}</b></span><span><span class="dot" style="background:var(--${gap >= 0 ? 'up' : 'down'})"></span>${Math.abs(gap).toFixed(2)} points ${gap >= 0 ? 'above' : 'below'} normal</span><span><span class="gl-week">Week of </span>${date(times[i])}</span>`;
     for (const id of ['asset', 'mode', 'range', 'dxy', 'cycles', 'win']) for (const b of $(id).children) b.setAttribute('aria-pressed', b.value === settings[id]);
 }
 
@@ -442,6 +443,7 @@ async function load() {
         const r = await fetch('/global-liquidity.json?t=' + Date.now()); if (!r.ok) throw new Error(r.status);
         const d = await r.json(); rows = d.rows; sources = d.sources; times = rows.map(r => Date.parse(r[0] + 'T00:00:00Z'));
         status(); update(); new ResizeObserver(() => { if (view && chart.clientWidth) { leave(); draw(); } }).observe(chart);
+        new MutationObserver(() => { if (view) { leave(); draw(); } }).observe(document.documentElement, { attributeFilter: ['class'] }); // the heading names the line's colour
     } catch (error) {
         console.error('Error loading the data:', error); rows = null;
         $('stage').insertAdjacentHTML('beforeend', '<div id="message" role="alert"><p>The data did not load</p><button type="button">Try again</button></div>');
